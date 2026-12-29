@@ -57,13 +57,21 @@ if(gK==2.){ // suelos
   float enc=step(.52,h21(id+43.+sem*7.))*uNoche;gEmi=ven*(1.-par)*enc*mix(vec3(1.,.62,.3),vec3(.75,.88,1.),step(.78,az))*(.5+.8*h21(id+4.))*(1.1-.5*f.y);
 }else if(gK==3.){ // vitrina
   vec2 q=vM/vVen,f=fract(q),w=fwidth(q)+1e-4;float mar=1.-smoothstep(.03,.03+w.x,min(f.x,1.-f.x));mar=max(mar,1.-smoothstep(.02,.02+w.y,min(f.y,1.-f.y)));
-  float an=.25+.75*fbm(vec2(vM.x*2.3+sem*9.,floor(vM.y*2.2)*3.));diffuseColor.rgb=mix(vec3(.05,.06,.065)*(.6+an),vec3(.45),mar);gRug=mix(.05,.35,mar);gNt=vec3(0,0,1);gEmi=(1.-mar)*tin*an*(.12+1.6*uNoche);
+  float an=.25+.75*fbm(vec2(vM.x*2.3+sem*9.,floor(vM.y*2.2)*3.));diffuseColor.rgb=mix(vec3(.05,.06,.065)*(.6+an),vec3(.45),mar);gRug=mix(.05,.35,mar);gNt=vec3(0,0,1);gEmi=(1.-mar)*tin*an*(.12+1.6*uNoche)*step(0.,sem);
 }else if(gK==4.){diffuseColor.rgb=tin;gRug=.4;gNt=vec3(0,0,1);gEmi=tin*uNoche*sem;
 }else if(gK==5.){ // agua de rios y canales: baja turbia y con espuma leve
   vec2 p=vWp.xz;float t=uT*.55;vec2 e=vec2(.12,0);
   #define OLA(q) (fbm((q)*1.1+vec2(t,t*.4))+.5*fbm((q)*3.1-vec2(t*.7,t*1.3)))
   float o=OLA(p);gNt=normalize(vec3(o-OLA(p+e.xy),o-OLA(p+e.yx),.9+7.*lej));diffuseColor.rgb=mix(vec3(.075,.085,.045),vec3(.17,.15,.09),fbm(p*.2))+smoothstep(1.12,1.5,o)*.05;gRug=.06;gAgua=1.;
 }else if(gK==6.){float g=smoothstep(.25,.55,fbm(vWp.xz*1.7)+.18);diffuseColor.rgb=mix(uMed[0]*.8,tin,.35+.6*g);gRug=.55;
+}else if(gK==8.){ // vidrio con un cuarto detras (interior mapping): paralaje real sin geometria
+  vec3 V=normalize(vWp-cameraPosition),Nw=normalize(vWn),Tw=normalize(cross(vec3(0,1,0),Nw));vec3 rd=vec3(dot(V,Tw),V.y,-dot(V,Nw));rd.z=max(rd.z,.02);rd+=vec3(1e-4);
+  float z1=h21(vec2(sem,3.)),z2=h21(vec2(sem,8.)),z3=h21(vec2(sem,14.));vec3 a0=vec3(-.7-z1,-1.,0.),a1=vec3(vVen.x+.7+z2,vVen.y+.45,2.6+2.*z3),o3=vec3(vM,0.);vec3 q3=(mix(a0,a1,step(vec3(0),rd))-o3)/rd;float tt=min(q3.x,min(q3.y,q3.z));vec3 h3=o3+rd*tt;
+  vec3 pin=mix(vec3(.62,.58,.5),vec3(.42,.5,.52),z1)*mix(.75,1.1,z2);vec3 cu;if(tt==q3.y)cu=rd.y>0.?vec3(.7):vec3(.24,.16,.1);else if(tt==q3.z){cu=pin;vec2 w2=h3.xy-vec2(vVen.x*z2,.55);if(abs(w2.x)<.55&&abs(w2.y)<.4)cu=mix(vec3(.16,.2,.26),vec3(.5,.28,.14),z3);if(h3.y<-.15&&abs(h3.x-vVen.x*z3)<1.)cu=vec3(.13,.1,.09)+.12*z1;}else cu=pin*.8;
+  float lam=1./(1.+.35*dot(h3-vec3(vVen.x*.5,a1.y,1.6),h3-vec3(vVen.x*.5,a1.y,1.6)));bool tie=sem>999.5;if(tie&&tt==q3.z){vec2 g3=vec2(h3.x*2.2,h3.y*2.6),gi=floor(g3),gf=fract(g3);cu=gf.y<.12?vec3(.35,.3,.25):mix(vec3(.62,.58,.5),mix(vec3(.5,.44,.36),.15+.75*vec3(h21(gi*3.+sem),h21(gi*3.+5.)*.8,h21(gi*3.+9.)*.7),.45),step(.12,gf.x)*step(gf.y,.4+.55*h21(gi+floor(gf.x*4.))));}else if(tie)cu=mix(cu,vec3(.75,.73,.68),.6);float enc=tie?uNoche*1.15:step(.45,h21(vec2(sem,21.)))*uNoche;float dia=(1.-uNoche)*(.30/(1.+h3.z*.8)+(tie?.16:.04));
+  // cortina
+  float ab=z3<.35?.0:(z3<.7?.28:.5);float dx=min(vM.x,vVen.x-vM.x)/vVen.x;float cor=tie?0.:step(dx,ab)*step(.25,z1);vec3 tela=mix(vec3(.72,.68,.6),vec3(.5,.42,.36),z2)*(.72+.28*sin(vM.x*38.+sin(vM.y*2.)*1.2));
+  vec3 luzc=mix(vec3(1.,.68,.38),vec3(.82,.92,1.),step(.75,z2));gEmi=mix(cu*(lam*1.5*enc*luzc+dia),tela*(.35*enc*luzc+dia*1.3),cor);diffuseColor.rgb=mix(vec3(.012),tela*.10,cor);gRug=.045;gNt=vec3(0,0,1);gMet=0.;
 }else if(gK==7.){diffuseColor.rgb=tin;gMet=.85;gRug=.35+.3*n1.b;gNt.xy*=.3;
 }else diffuseColor.rgb=tin*mix(vec3(1),rel,.85);
 // lluvia: lo expuesto se oscurece y brilla; en el piso se forman charcos

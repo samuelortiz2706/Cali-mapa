@@ -51,7 +51,7 @@ function rotulo(g: CanvasRenderingContext2D, t: string, x: number, y: number, w:
 export interface Trozo { g: T.Group; x: number; y: number; libera(): void }
 const LT = D.t, lets: Record<string, any[]> = {}, dirs: Record<string, any[]> = {};
 for (const l of D.let) (lets[`${Math.floor(l[3] / LT)},${Math.floor(l[4] / LT)}`] ??= []).push(l); for (const l of D.dir) (dirs[`${Math.floor(l[1] / LT)},${Math.floor(l[2] / LT)}`] ??= []).push(l);
-export const OMITIR = new Set<number>(); // edificios que se construyen con detalle aparte
+import { edificioDetalle, enMuestra, calleDetalle, MUESTRA } from './detalle';
 let mS: T.Material, mE: T.Material, mP: T.Material, plano: T.PlaneGeometry;
 export function materiales() { mS = matMundo(); mS.depthWrite = false; mS.depthTest = false; mE = matMundo(); mP = new T.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 8 }); plano = new T.PlaneGeometry(LT, LT).rotateX(-Math.PI / 2) as any; return { mS, mE }; }
 export function trozo(k: string): Trozo {
@@ -72,9 +72,10 @@ export function trozo(k: string): Trozo {
   const e = new Malla();
   for (const r of c.s.anden ?? []) { e.usa(K.SUELO, C.AND, V.anden).plano(r, .15); e.usa(K.LISO, C.CON, V.bordillo); for (const q of r) e.borde(q, -.05, .15); }
   for (const r of c.s.separador ?? []) { e.usa(K.SUELO, C.PAS, V.separador).plano(r, .19); e.usa(K.LISO, C.CON, V.bordillo); for (const q of r) e.borde(q, -.05, .19); }
-  for (const i of c.e) if (!OMITIR.has(i)) edificioSimple(e, edif(i));
-  // letreros y fachadas de los negocios
   const L = lets[k] ?? [], Q = dirs[k] ?? [];
+  for (const i of c.e) { const q = edif(i); enMuestra(q) ? edificioDetalle(e, q, L.filter(l => l[0] === 'f' && q.r[0].some((_: any, j: number) => j % 2 === 0 && Math.hypot(q.r[0][j] / 100 - l[3], q.r[0][j + 1] / 100 - l[4]) < 9))) : edificioSimple(e, q); }
+  if (Math.floor(MUESTRA.x / LT) === ci && Math.floor(MUESTRA.y / LT) === cj) { const l = calleDetalle(e); G.add(l); basura.push(l.geometry); }
+  // letreros y fachadas de los negocios
   if (L.length || Q.length) {
     const fil = Math.ceil(L.length / 2), alto = Math.max(64, fil * 64) + Q.length * 1024, cv = document.createElement('canvas'); cv.width = 1024; cv.height = alto; const g = cv.getContext('2d'), P: number[] = [], N: number[] = [], UV: number[] = [], I: number[] = [];
     const cartel = (x: number, y: number, h: number, nx: number, ny: number, w: number, al: number, u0: number, v0: number, u1: number, v1: number, dos = false) => { for (const sg of dos ? [1, -1] : [1]) { const a = nx * sg, b = -ny * sg, tx = b, tz = -a, o = P.length / 3; for (const [q, r] of [[-1, 0], [1, 0], [1, 1], [-1, 1]]) { P.push(x + tx * w / 2 * q + a * .09, h + al * r, -y + tz * w / 2 * q + b * .09); N.push(a, 0, b); UV.push(q < 0 ? u0 : u1, r ? v0 : v1); } I.push(o, o + 1, o + 2, o, o + 2, o + 3); } };
@@ -83,10 +84,10 @@ export function trozo(k: string): Trozo {
       const zx = nx, zz = -ny, tx = zz, tz = -zx;
       if (t === 'f') {
         const h = f * 3 + 2.55, X = x + zx * .06, Z = -y + zz * .06; e.usa(K.METAL, 0, hex('#33383b')).caja(x + zx * .02, h - .03, -y + zz * .02, tx, tz, w + .08, al + .06, .1, true); cartel(x, y, h, nx, ny, w, al, ...uv);
-        const v = w * .94, a = (q: number, r: number) => [X + tx * v / 2 * q, f * 3 + (f ? .7 : .15) + (f ? 1.7 : 2.25) * r, Z + tz * v / 2 * q]; const cv2 = hex(co[2]); e.usa(K.VIDRIO, 0, [.55 + cv2[0] * .4, .48 + cv2[1] * .4, .36 + cv2[2] * .4], i * .37 % 1, [Math.min(1.5, v / 2), f ? 1.7 : 2.25]).quad([a(-1, 0), a(1, 0), a(1, 1), a(-1, 1)]);
+        const v = w * .94, a = (q: number, r: number) => [X + tx * v / 2 * q, f * 3 + (f ? .7 : .15) + (f ? 1.7 : 2.25) * r, Z + tz * v / 2 * q]; const cv2 = hex(co[2]); e.usa(K.CUARTO, 0, [1, 1, 1], 1000 + i * 7 + ci * 13, [v, f ? 1.7 : 2.25]).quad([a(-1, 0), a(1, 0), a(1, 1), a(-1, 1)]); e.usa(K.METAL, 0, hex('#2b2f31')); for (let q = 0, n = Math.max(2, Math.round(v / 1.3)); q <= n; q++) { const o = -v / 2 + v * q / n; e.caja(X + tx * o, f * 3 + (f ? .7 : .15), Z + tz * o, tx, tz, .05, f ? 1.7 : 2.25, .06); }
         if (!f && w > 2.2 && !['banco', 'cajero', 'taller', 'servicios', 'gimnasio'].includes(cat)) { const b = (q: number, d: number, h: number) => [x + tx * w / 2 * q + zx * d, h, -y + tz * w / 2 * q + zz * d]; e.usa(K.LISO, C.EST, cv2); e.quad([b(-1, 1.15, 2.12), b(1, 1.15, 2.12), b(1, .1, 2.52), b(-1, .1, 2.52)]); e.quad([b(-1, .1, 2.5), b(1, .1, 2.5), b(1, 1.15, 2.1), b(-1, 1.15, 2.1)]); e.quad([b(-1, 1.15, 1.92), b(1, 1.15, 1.92), b(1, 1.15, 2.12), b(-1, 1.15, 2.12)]); e.quad([b(1, 1.14, 1.92), b(-1, 1.14, 1.92), b(-1, 1.14, 2.12), b(1, 1.14, 2.12)]); }
         if (cat === 'drogueria') { e.usa(K.LUZ, 0, hex('#19d17a'), 3); const cx = x + tx * (w / 2 - .3) + zx * .55, cz = -y + tz * (w / 2 - .3) + zz * .55; e.caja(cx, h + al + .35, cz, zx, zz, .75, .25, .16, true); e.caja(cx, h + al + .1, cz, zx, zz, .25, .75, .16, true); }
-        if (!f && ['restaurante', 'cafe', 'comida_rapida', 'bar', 'panaderia'].includes(cat) && w > 3) for (const q of [-.28, .28]) { const mx = x + tx * w * q + zx * 1.9, mz = -y + tz * w * q + zz * 1.9; e.usa(K.LISO, C.EST, hex('#7a4b2a')); e.tubo(mx, .84, mz, .36, .36, .04, 14); e.usa(K.METAL, 0, hex('#2b2b2b')); e.tubo(mx, .15, mz, .035, .035, .7, 6, false); e.usa(K.LISO, C.EST, cv2); for (const a of [-1, 1]) { const sx = mx + tx * .62 * a, sz = mz + tz * .62 * a; e.caja(sx, .55, sz, tx, tz, .4, .05, .4, true); e.caja(sx + tx * .19 * a, .6, sz + tz * .19 * a, tx, tz, .04, .45, .4); for (const [j, r] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) e.caja(sx + tx * .17 * j - tz * .17 * r, .15, sz + tz * .17 * j + tx * .17 * r, tx, tz, .035, .4, .035); } }
+        if (!f && ['restaurante', 'cafe', 'comida_rapida', 'bar', 'panaderia'].includes(cat) && w > 3) for (const q of [-.28, .28]) { const mx = x + tx * w * q + zx * 1.9, mz = -y + tz * w * q + zz * 1.9; e.usa(K.LISO, C.EST, hex('#7a4b2a')); e.tubo(mx, .84, mz, .36, .36, .04, 14); e.usa(K.METAL, 0, hex('#2b2b2b')); e.tubo(mx, 0, mz, .035, .035, .85, 6, false); e.usa(K.LISO, C.EST, cv2); for (const a of [-1, 1]) { const sx = mx + tx * .62 * a, sz = mz + tz * .62 * a; e.caja(sx, .55, sz, tx, tz, .4, .05, .4, true); e.caja(sx + tx * .19 * a, .6, sz + tz * .19 * a, tx, tz, .04, .45, .4); for (const [j, r] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) e.caja(sx + tx * .17 * j - tz * .17 * r, 0, sz + tz * .17 * j + tx * .17 * r, tx, tz, .035, .56, .035); } }
       } else {
         const h = cat === 'centro_comercial' ? 4 : 2.1; e.usa(K.LISO, C.HOR, hex('#8a857b')).caja(x, 0, -y, tx, tz, w * .5, .35, .5); e.usa(K.METAL, 0, hex('#3a4043')); for (const q of [-.4, .4]) e.caja(x + tx * w * q, .1, -y + tz * w * q, tx, tz, .1, h, .1); e.caja(x, h - .05, -y, tx, tz, w + .12, al + .1, .15, true); cartel(x, y, h, nx, ny, w, al, ...uv, true);
         if (cat === 'gasolinera') { const cx = x - nx * 11, cz = -y + ny * 11; e.usa(K.LISO, C.ZIN, hex('#e8e8e4')); e.caja(cx, 4.9, cz, tx, tz, 15, .7, 9, true); e.usa(K.LUZ, 0, hex('#c2261b'), .6); e.caja(cx + zx * 4.55, 5, cz + zz * 4.55, tx, tz, 15, .5, .06); e.usa(K.LUZ, 0, hex('#fff6df'), 4); for (const q of [-4, 0, 4]) e.caja(cx + tx * q, 4.86, cz + tz * q, tx, tz, 1.2, .05, .5, true); for (const q of [-4, 4]) { e.usa(K.METAL, 0, hex('#d9d9d9')); e.tubo(cx + tx * q, 0, cz + tz * q, .22, .22, 4.9, 12, false); e.usa(K.LISO, C.CON, V.bordillo); e.caja(cx + tx * q, 0, cz + tz * q, zx, zz, 4.6, .16, 1.1); for (const a of [-1.3, 1.3]) { e.usa(K.LISO, C.EST, hex('#c2261b')); e.caja(cx + tx * q + zx * a, .16, cz + tz * q + zz * a, zx, zz, .8, 1.75, .5); e.usa(K.LUZ, 0, hex('#bfe6ff'), 1.5); e.caja(cx + tx * q + zx * a, 1.2, cz + tz * q + zz * a, zx, zz, .5, .35, .54); } } }
@@ -109,7 +110,7 @@ export function puentes() {
   D.ele.forEach((v: any, k: number) => {
     const pie = ['footway', 'cycleway', 'steps', 'path'].includes(v.t), h = v.h.map((q: number) => q + .03 + (k % 7) * .004), [I, R] = bordes(v.p, v.a, h);
     for (let i = 0; i + 1 < I.length; i++) {
-      const a = R[i], b = R[i + 1], c = I[i + 1], d = I[i], al = Math.max(v.h[i], v.h[i + 1]); m.usa(K.SUELO, pie ? C.CON : C.ASF, pie ? V.concreto : V.asfalto).quad([a, b, c, d]);
+      const a = R[i], b = R[i + 1], c = I[i + 1], d = I[i], al = Math.max(v.h[i], v.h[i + 1]); m.usa(K.SUELO, pie ? C.ADO : C.ASF, pie ? V.sendero : V.asfalto).quad([a, b, c, d]);
       if (al < .25) continue; const y = (q: number[], o: number) => [q[0], v.b || pie ? q[1] - o : -.1, q[2]]; m.usa(K.LISO, C.HOR, V.bordillo); m.quad([y(a, .7), y(b, .7), b, a]); m.quad([y(c, .7), y(d, .7), d, c]); if (v.b || pie) { m.quad([y(d, .7), y(c, .7), y(b, .7), y(a, .7)]); }
       if (v.b || pie || al > 1.2) { baranda(a, b); baranda(c, d); }
     }

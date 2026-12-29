@@ -4,9 +4,11 @@ import { U, cargarTexturas, sombra } from './material';
 import { Cielo, LUZ, hacerCerros } from './cielo';
 import { D, trozo, materiales, puentes, type Trozo } from './mundo';
 import { Props } from './props';
+import { cesped } from './detalle';
+import { hacerMuestra } from './muestra';
 import { Post, hacerLluvia } from './post';
 const $ = (i: string) => document.getElementById(i), H = new URLSearchParams(location.hash.slice(1));
-const NIV: any = { Baja: { esc: .7, dist: 700, som: 0, arb: .45, ao: 0, ssr: 0, bloom: 0, msaa: 0 }, Media: { esc: .85, dist: 1100, som: 1024, arb: .7, ao: 1, ssr: 0, bloom: 1, msaa: 0 }, Alta: { esc: 1, dist: 1600, som: 2048, arb: 1, ao: 1, ssr: 1, bloom: 1, msaa: 4 }, Ultra: { esc: 1, dist: 2600, som: 4096, arb: 1.6, ao: 1, ssr: 1, bloom: 1, msaa: 4 } };
+const NIV: any = { Baja: { esc: .7, dist: 700, som: 0, arb: .45, ao: 0, ssr: 0, bloom: 0, msaa: 0 }, Media: { esc: .85, dist: 1100, som: 1024, arb: .7, ao: 1, ssr: 0, bloom: 1, msaa: 0 }, Alta: { esc: 1, dist: 1600, som: 2048, arb: 1, ao: 1, ssr: 1, bloom: 1, msaa: 0 }, Ultra: { esc: 1, dist: 2600, som: 4096, arb: 1.6, ao: 1, ssr: 1, bloom: 1, msaa: 4 } };
 export const op: any = { cal: H.get('q') ?? 'Alta', ...NIV[H.get('q') ?? 'Alta'], dinamica: H.has('p') ? 0 : 1, niebla: 1 };
 const r = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); document.body.prepend(r.domElement); r.info.autoReset = false; r.toneMapping = T.NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
 const esc = new T.Scene(), cam = new T.PerspectiveCamera(62, 1, .3, 32000); cam.rotation.order = 'YXZ';
@@ -52,9 +54,9 @@ function cuadro(t: number) {
 }
 async function arranca() {
   const b = $('barra'), p = $('paso'), di = async (t: string, f: number) => { p.textContent = t; b.style.width = f * 100 + '%'; await new Promise(q => setTimeout(q, 0)); };
-  await di('Cargando texturas', .05); await cargarTexturas(r.capabilities.getMaxAnisotropy() >= 8 ? 8 : 4, f => b.style.width = 5 + f * 35 + '%'); await di('Sembrando árboles y postes', .42); materiales(); props = new Props(); esc.add(props.g, puentes(), hacerCerros(), lluvia);
-  if (H.has('p')) { const a = H.get('p').split(',').map(Number); cam.position.set(a[0], a[2], -a[1]); cam.rotation.set(a[4] ?? 0, a[3] ?? 0, 0); $('cred').style.zIndex = '1'; } else ir(0);
+  await di('Cargando texturas', .05); await cargarTexturas(r.capabilities.getMaxAnisotropy() >= 8 ? 8 : 4, f => b.style.width = 5 + f * 35 + '%'); await di('Sembrando árboles y postes', .42); materiales(); props = new Props(); const mu = hacerMuestra(esc); extra.push(mu.paso); (window as any).muestra = mu; const cs = cesped(); extra.push(() => cs.ve(cam.position)); esc.add(cs.g, props.g, puentes(), hacerCerros(), lluvia);
+  if (H.has('p')) { const a = H.get('p').split(',').map(Number); cam.position.set(a[0], a[2], -a[1]); cam.rotation.set(a[4] ?? 0, a[3] ?? 0, 0); $('cred').style.zIndex = '1'; } else { cam.position.set(351.2, 1.9, -3399.5); cam.rotation.set(.03, -.42, 0); }
   U.uLluvia.value = U.uMojado.value = LUZ.uGris.value = llueve; tam(); luz(true); let f = 1, t0 = 0; while ((f = chunks(60))) { t0 ||= f; await di('Levantando el barrio', .5 + .48 * (1 - f / t0)); }
-  pinta(); (window as any).juego = { estado, cam, esc, op, r, post, props, vivos, D, ir, menu, get fps() { return fps; }, get falta() { return falta; }, tam, csm, extra, listo: true }; requestAnimationFrame(q => { ta = q; cuadro(q); }); $('carga').style.opacity = '0'; setTimeout(() => $('carga').remove(), 600);
+  pinta(); (window as any).juego = { estado, cam, esc, op, r, post, props, vivos, D, ir, menu, get fps() { return fps; }, get falta() { return falta; }, tam, csm, extra, T, listo: true }; requestAnimationFrame(q => { ta = q; cuadro(q); }); $('carga').style.opacity = '0'; setTimeout(() => $('carga').remove(), 600);
 }
 addEventListener('resize', () => { if (props) tam(); }); arranca().catch(e => { $('paso').textContent = 'Error: ' + e.message; console.error(e); });

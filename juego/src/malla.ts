@@ -2,7 +2,7 @@ import * as T from 'three';
 export type Col = [number, number, number];
 export const hex = (h: string): Col => { const c = new T.Color(h); return [c.r, c.g, c.b]; };  // sRGB -> lineal
 /** Clases de superficie que entiende el material del mundo. */
-export const K = { LISO: 0, MURO: 1, SUELO: 2, VIDRIO: 3, LUZ: 4, AGUA: 5, PINTURA: 6, METAL: 7 };
+export const K = { LISO: 0, MURO: 1, SUELO: 2, VIDRIO: 3, LUZ: 4, AGUA: 5, PINTURA: 6, METAL: 7, CUARTO: 8 };
 /** Capas de textura (tex/info.json). */
 export const C = { ASF: 0, CON: 1, AND: 2, PAS: 3, BOS: 4, TIE: 5, ADO: 6, LAD: 7, EST: 8, TEJ: 9, ZIN: 10, HOR: 11, COR: 12 };
 /** Acumulador de geometria: todo un chunk acaba en una sola llamada de dibujo. */
