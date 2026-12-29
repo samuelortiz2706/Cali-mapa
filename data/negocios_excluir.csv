@@ -1,0 +1,11 @@
+nombre,motivo
+Aeropuerto de Cali,no esta en la zona
+Bogota Ciudad Capital,no esta en la zona
+Hotel Irotama En Santa Marta,no esta en la zona
+Ipuc Zarzal Central,no esta en la zona
+Estacion MIO Universidades,es una estacion (ya viene en la capa del MIO)
+"Valle de Lili,Cali,Colombia",es un barrio y no un negocio
+Barrio Ciudad Jardín,es un barrio y no un negocio
+Avenidas Cañas Gordas,es una via y no un negocio
+Centro Comercial Chipichape,no esta en la zona
+San Andresito - South Shopping Mall,duplicado de Centro Comercial Sanandresito del Sur

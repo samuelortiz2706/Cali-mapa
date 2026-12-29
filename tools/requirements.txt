@@ -1,0 +1,5 @@
+duckdb
+shapely
+pyproj
+rasterio
+numpy

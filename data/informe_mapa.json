@@ -1,0 +1,296 @@
+{
+ "vias": {
+  "tramos": 3777,
+  "por_tipo": {
+   "service": 1363,
+   "residential": 861,
+   "footway": 692,
+   "tertiary": 293,
+   "secondary": 272,
+   "secondary_link": 58,
+   "cycleway": 52,
+   "primary": 49,
+   "tertiary_link": 48,
+   "path": 25,
+   "primary_link": 17,
+   "steps": 16,
+   "trunk": 15,
+   "trunk_link": 9,
+   "pedestrian": 5,
+   "bridleway": 2
+  },
+  "vehiculares": 1622,
+  "sin_nombre": 227,
+  "carriles_por_defecto": 678,
+  "ancho_calculado": 1619,
+  "sin_superficie": 611,
+  "puentes": 46,
+  "tuneles": 28,
+  "glorietas": 9,
+  "omitidas": {
+   "pedestrian": 5,
+   "construction": 10
+  }
+ },
+ "areas": {
+  "residencial": 103,
+  "parque": 81,
+  "parqueadero": 65,
+  "cancha": 61,
+  "piscina": 61,
+  "comercio": 19,
+  "agua": 14,
+  "pasto": 12,
+  "centro_comercial": 11,
+  "plaza": 7,
+  "colegio": 6,
+  "deporte": 6,
+  "juegos": 5,
+  "universidad": 4,
+  "salud": 3,
+  "bosque": 3,
+  "pista": 3,
+  "arena": 3,
+  "cultivo": 2,
+  "industrial": 1,
+  "religioso": 1,
+  "golf": 1,
+  "obra": 1,
+  "humedal": 1
+ },
+ "lineas": {
+  "arboles": 21,
+  "canal": 16,
+  "rio": 11,
+  "muro": 11,
+  "reja": 10,
+  "tren_abandoned": 5,
+  "cable_alta": 5,
+  "quebrada": 5
+ },
+ "puntos": {
+  "porteria": 321,
+  "cruce_peatonal": 309,
+  "semaforo": 107,
+  "cruce_semaforo": 107,
+  "paradero": 88,
+  "arbol": 33,
+  "reductor": 28,
+  "camara": 13,
+  "barrio": 12,
+  "torre_electrica": 12,
+  "retorno": 6,
+  "pare": 3,
+  "banca": 1,
+  "fuente": 1
+ },
+ "barrios": 22,
+ "mio": {
+  "total": 13,
+  "nombres": [
+   "Buitrera",
+   "Terminal MIO - Simón Bolívar",
+   "Univalle",
+   "Universidades"
+  ]
+ },
+ "control_alturas": {
+  "50": {
+   "n": 118,
+   "error_mediano_m": 3.0,
+   "sesgo_mediano_m": 1.5
+  },
+  "75": {
+   "n": 118,
+   "error_mediano_m": 3.0,
+   "sesgo_mediano_m": 2.5
+  },
+  "90": {
+   "n": 118,
+   "error_mediano_m": 3.25,
+   "sesgo_mediano_m": 3.0
+  }
+ },
+ "control_alturas_por_pisos_p75": {
+  "1-1": [
+   31,
+   3.5
+  ],
+  "2-2": [
+   21,
+   1.0
+  ],
+  "3-4": [
+   30,
+   0.5
+  ],
+  "5-7": [
+   24,
+   -1.5
+  ],
+  "8-12": [
+   11,
+   7.5
+  ],
+  "13-40": [
+   1,
+   31.0
+  ]
+ },
+ "edificios": {
+  "total": 8627,
+  "por_fuente": {
+   "OSM": 854,
+   "Google": 2085,
+   "Microsoft": 5688
+  },
+  "por_uso": {
+   "sin_dato": 6021,
+   "residencial": 1666,
+   "universidad": 284,
+   "comercio": 247,
+   "colegio": 129,
+   "torre": 94,
+   "casa": 66,
+   "bodega": 49,
+   "salud": 26,
+   "cubierta": 15,
+   "mio": 12,
+   "iglesia": 9,
+   "oficina": 7,
+   "parqueadero": 1,
+   "hotel": 1
+  },
+  "origen_altura": {
+   "satelite": 6813,
+   "pisos_osm": 117,
+   "altura_osm": 2,
+   "estimada_tipo": 1695
+  },
+  "pct": {
+   "satelite": 79.0,
+   "pisos_osm": 1.4,
+   "altura_osm": 0.0,
+   "estimada_tipo": 19.6
+  },
+  "descartados": {
+   "duplicado de OSM": 2,
+   "duplicado entre Google y Microsoft": 5
+  },
+  "poligonos_osm_invalidos": 0,
+  "medianas_por_tipo_m": {
+   "bodega c<400": 5.5,
+   "casa c<400": 3.0,
+   "casa d400+": 5.5,
+   "colegio a<40": 4.8,
+   "colegio b<120": 4.8,
+   "colegio c<400": 6.0,
+   "colegio d400+": 7.5,
+   "comercio a<40": 6.0,
+   "comercio b<120": 6.5,
+   "comercio c<400": 7.0,
+   "comercio d400+": 9.0,
+   "cubierta c<400": 7.2,
+   "iglesia d400+": 9.2,
+   "residencial a<40": 6.5,
+   "residencial b<120": 7.5,
+   "residencial c<400": 7.5,
+   "residencial d400+": 9.0,
+   "salud d400+": 19.8,
+   "sin_dato a<40": 5.5,
+   "sin_dato b<120": 6.5,
+   "sin_dato c<400": 7.0,
+   "sin_dato d400+": 8.0,
+   "torre c<400": 16.0,
+   "torre d400+": 12.0,
+   "universidad a<40": 5.8,
+   "universidad b<120": 5.0,
+   "universidad c<400": 6.0,
+   "universidad d400+": 9.0
+  },
+  "pct_area_estimada": 4.5,
+  "mas_altos": [
+   [
+    74.0,
+    "satelite",
+    "salud",
+    "Torre 2"
+   ],
+   [
+    63.5,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    60.0,
+    "satelite",
+    "residencial",
+    null
+   ],
+   [
+    58.0,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    57.2,
+    "satelite",
+    "residencial",
+    null
+   ],
+   [
+    57.0,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    56.0,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    53.0,
+    "satelite",
+    "residencial",
+    null
+   ],
+   [
+    50.0,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    45.9,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    45.5,
+    "satelite",
+    "sin_dato",
+    null
+   ],
+   [
+    44.4,
+    "satelite",
+    "residencial",
+    null
+   ]
+  ]
+ },
+ "zona": {
+  "sur": 3.33398,
+  "oeste": -76.54246,
+  "norte": 3.40212,
+  "este": -76.52063,
+  "area_km2": 10.85,
+  "largo_m": 7534,
+  "ancho_m": 2425
+ }
+}

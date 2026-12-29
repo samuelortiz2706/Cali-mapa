@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sur de Cali: mapa de datos (fase 1)</title>
+<style>
+:root{--bg:#fbfaf7;--tx:#24292b;--mu:#667073;--li:#d9d8d2;--ac:#0b6e4f}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:14px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:#e9e7e0}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas.g{cursor:grabbing}
+#p{position:absolute;left:12px;top:12px;bottom:12px;width:300px;background:var(--bg);border:1px solid var(--li);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+#p>*{padding:10px 12px;border-bottom:1px solid var(--li)}h1{font-size:15px;margin:0}
+input[type=search]{width:100%;padding:8px 10px;border:1px solid #b9bab4;border-radius:6px;font:inherit;background:#fff;color:inherit}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#res{max-height:240px;overflow:auto;padding:0!important}#res:empty{display:none}#res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eceae4;background:none;padding:7px 12px;font:inherit;cursor:pointer;color:inherit}#res button:hover{background:#eef4f0}small{color:var(--mu)}
+#cap label,#cat label{display:flex;gap:7px;align-items:center;padding:2px 0;cursor:pointer}#cap{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+#cw{flex:1;overflow:auto;min-height:0}#cat span:last-child{margin-left:auto;color:var(--mu);font-variant-numeric:tabular-nums}.d{width:11px;height:11px;border-radius:50%;flex:none}
+.b{border:1px solid #b9bab4;background:#fff;border-radius:5px;padding:3px 9px;font:inherit;font-size:13px;cursor:pointer;color:inherit}
+#inf{position:absolute;right:12px;top:12px;width:300px;background:var(--bg);border:1px solid var(--li);border-radius:8px;padding:12px 14px;display:none;max-height:70%;overflow:auto;overflow-wrap:anywhere}#inf h2{font-size:16px;margin:0 24px 4px 0}#inf table{border-collapse:collapse;width:100%;font-size:13px}#inf td{padding:3px 0;vertical-align:top}#inf td:first-child{color:var(--mu);padding-right:10px;white-space:nowrap}#inf a{color:var(--ac)}#x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:18px;cursor:pointer;color:inherit}
+#pie{position:absolute;right:12px;bottom:10px;background:#fbfaf7e8;padding:4px 9px;border-radius:5px;font-size:12px;text-align:right}#esc{display:inline-block;border:solid var(--tx);border-width:0 1.5px 1.5px;height:6px;margin-left:8px}
+#p.c{bottom:auto}#p.c>:nth-child(n+4){display:none!important}
+@media(max-width:760px){#p{width:auto;right:12px;bottom:auto;max-height:60%}#p:not(.c) #cw{min-height:90px}#inf{top:auto;bottom:50px;left:12px;width:auto;max-height:36%}#pie{left:12px}}
+</style></head><body><canvas id="c"></canvas>
+<div id="p"><div style="position:relative"><h1>Sur de Cali, mapa de datos</h1><small id="tot"></small><button class="b" id="pl" style="position:absolute;right:10px;top:9px" aria-expanded="true">Ocultar</button></div><div><input id="q" type="search" placeholder="Buscar negocio o calle" aria-label="Buscar negocio o calle"></div><div id="res"></div>
+<div id="cap"></div><div style="display:flex;gap:6px;align-items:center"><b style="margin-right:auto">Categorías</b><button class="b" id="to">Todas</button><button class="b" id="na">Ninguna</button></div><div id="cw"><div id="cat"></div></div></div>
+<div id="inf"><button id="x" aria-label="Cerrar">×</button><div id="ic"></div></div>
+<div id="pie"><span id="pos"></span><span id="esc"></span> <span id="et"></span><br>© OpenStreetMap contributors (ODbL) · Overture Maps Foundation · Google Open Buildings (CC BY 4.0) · Microsoft (ODbL) · Foursquare</div>
+<script id="datos" type="application/json">/*DATOS*/</script>
+<script>
+'use strict';const D=JSON.parse(document.getElementById('datos').textContent),$=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),nrm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// Inversa de la proyeccion por interpolacion: error < 1 cm en la zona (comprobado al generar)
+const I=D.inv,ll=(x,y)=>[I.lat0+I.a*y+I.b*x*x+I.e*y*y,I.lon0+I.c*x+I.d*x*y];
+const CAT={restaurante:['Restaurantes','#d1495b'],comida_rapida:['Comida rápida','#e76f51'],cafe:['Cafés y heladerías','#8d5a34'],panaderia:['Panaderías','#c98a1b'],bar:['Bares','#8e3b8a'],discoteca:['Discotecas','#6a2c91'],supermercado:['Supermercados','#2a7f3f'],tienda:['Tiendas','#4c9a5b'],licores:['Licores','#7b2d43'],ropa:['Ropa y calzado','#c2559d'],belleza:['Peluquerías y estética','#e07aa9'],drogueria:['Droguerías','#009b72'],clinica:['Clínicas','#c1121f'],consultorio:['Consultorios','#e05656'],odontologia:['Odontología','#4aa3a2'],optica:['Ópticas','#3c7a89'],mascotas:['Mascotas','#a3752c'],banco:['Bancos','#1d4e89'],cajero:['Cajeros','#4a7fb5'],gimnasio:['Gimnasios','#f08a24'],deporte:['Deporte y canchas','#5b8c2a'],taller:['Talleres','#5c5c5c'],vehiculos:['Vehículos','#7d7f86'],gasolinera:['Gasolineras','#b08900'],lavadero:['Lavaderos','#3aa0c9'],hotel:['Hoteles','#355c9a'],colegio:['Colegios','#c77d0a'],universidad:['Universidades','#7a4b12'],educacion:['Academias','#a58a3a'],iglesia:['Iglesias','#6d6875'],centro_comercial:['Centros comerciales','#b5179e'],hogar:['Hogar y ferreterías','#9a6b4f'],tecnologia:['Tecnología','#3a6ea5'],papeleria:['Papelerías y librerías','#827397'],servicios:['Servicios y oficinas','#64748b'],gobierno:['Entidades','#334155'],cultura:['Cultura y ocio','#9d4edd'],parque:['Parques','#3f8f3a'],conjunto_residencial:['Conjuntos residenciales','#94765a'],otro:['Sin clasificar','#999999']};
+const CO={agua:'#9ecbe0',bosque:'#b4d3a4',matorral:'#c8dbb0',pasto:'#d3e5bf',arena:'#ecdfb5',humedal:'#b9d8cc',parque:'#c4e0b0',cancha:'#a5d0a0',juegos:'#cfe2ad',golf:'#bfdfa8',piscina:'#7fc4e0',pista:'#e0b59a',deporte:'#cfe5c0',residencial:'#efece5',comercio:'#f5e5dd',centro_comercial:'#f6d7e6',industrial:'#e2dfe6',cultivo:'#e4e4bd',obra:'#ddd3bd',militar:'#e3d5cd',religioso:'#e2dde8',parqueadero:'#e6e6e6',universidad:'#f3ecd0',colegio:'#f5edc9',salud:'#f7dcdc',gasolinera:'#ead9b5',plaza:'#e7e2da',separador:'#d3e5bf'};
+const OV={trunk:7,primary:6,secondary:5,tertiary:4,residential:3,unclassified:3,living_street:3,service:2,pedestrian:1,footway:0,path:0,cycleway:0,steps:0,track:0,bridleway:0};
+const orden=t=>OV[t]??(OV[t.replace('_link','')]||0)-.5,COV=t=>{const b=t.replace('_link','');return{trunk:'#f0a35e',primary:'#f5c26b',secondary:'#f9e08c',tertiary:'#fff5c4'}[b]||(orden(t)<=1?'#d8c7b0':'#fff')};
+const cam={x:0,y:0,s:.1};let W,H,dpr,sel=null,pend=false;
+const CP={ed:['Edificios',1],pun:['Negocios',1],nom:['Nombres de calles',1],pie:['Andenes y senderos',1],mob:['Semáforos y paraderos',1],arb:['Árboles',1],bar:['Barrios',1],alt:['Color por altura',0],rut:['Ruta a la Icesi',0],ver:['15 cruces de control',0]};
+const on=new Set(Object.keys(CAT));
+const hacer=r=>{const p=new Path2D;for(const a of r){for(let i=0;i<a.length;i+=2)i?p.lineTo(a[i],a[i+1]):p.moveTo(a[0],a[1]);p.closePath()}return p};
+const caja=r=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<r.length;i+=2){a=Math.min(a,r[i]);c=Math.max(c,r[i]);b=Math.min(b,r[i+1]);d=Math.max(d,r[i+1])}return[a,b,c,d]};
+const lin=p=>{const q=new Path2D;for(let i=0;i<p.length;i+=2)i?q.lineTo(p[i],p[i+1]):q.moveTo(p[0],p[1]);return q};
+for(const a of D.areas){a.P=hacer(a.r);a.B=caja(a.r[0])}for(const e of D.edificios){e.P=hacer(e.r);e.B=caja(e.r[0])}for(const b of D.barrios){b.P=hacer(b.r);b.B=caja(b.r[0])}
+for(const v of D.vias){v.P=lin(v.p);v.B=caja(v.p)}for(const l of D.lineas){l.P=lin(l.p);l.B=caja(l.p)}for(const m of D.mio)if(m.r){m.P=hacer(m.r)}
+D.vias.sort((a,b)=>(a.ly||0)-(b.ly||0)||orden(a.t)-orden(b.t));const ZP=hacer([D.zona]),RP=lin(D.ruta);
+const aw=x=>(x-cam.x)*cam.s+W/2,ah=y=>H/2-(y-cam.y)*cam.s,inv=(px,py)=>[(px-W/2)/cam.s+cam.x,(H/2-py)/cam.s+cam.y];
+let V;const ve=B=>B[0]<V[2]&&B[2]>V[0]&&B[1]<V[3]&&B[3]>V[1];
+const rampa=h=>`hsl(${Math.max(0,210-h*5)} 60% ${Math.max(35,78-h)}%)`;
+function dibujar(){pend=false;const s=cam.s;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#e9e7e0';g.fillRect(0,0,W,H);const a=inv(0,H),b=inv(W,0);V=[a[0],a[1],b[0],b[1]];
+ const M=()=>g.setTransform(dpr*s,0,0,-dpr*s,dpr*(W/2-cam.x*s),dpr*(H/2+cam.y*s));M();g.fillStyle='#f4f2ec';g.fill(ZP);g.lineJoin=g.lineCap='round';
+ for(const q of D.areas)if(ve(q.B)){g.fillStyle=CO[q.t]||'#eee';g.fill(q.P,'evenodd')}
+ for(const l of D.lineas)if(ve(l.B)){const w={rio:12,quebrada:5,canal:4}[l.t];if(w){g.strokeStyle=l.tu?'#c5dbe4':'#8fc1da';g.lineWidth=l.a||w;g.stroke(l.P)}else if(l.t.startsWith('tren')){g.strokeStyle='#777';g.lineWidth=Math.max(1.5,1.2/s);g.setLineDash([8,6]);g.stroke(l.P);g.setLineDash([])}else if(l.t!='arboles'&&s>.6){g.strokeStyle='#a49a8c';g.lineWidth=.5;g.stroke(l.P)}}
+ const vs=D.vias.filter(v=>ve(v.B)&&(orden(v.t)>1||CP.pie[1]&&s>.35)&&(s>.12||orden(v.t)>=3.4||v.t=='residential'));
+ const an=v=>Math.max(v.a,(orden(v.t)>=3.4?2:orden(v.t)>=3?1:.5)/s);
+ const niveles=[...new Set(vs.map(v=>v.ly||0))];for(const n of niveles){const u=vs.filter(v=>(v.ly||0)==n);if(s>.15)for(const v of u){g.strokeStyle=v.br?'#555':'#bdb6a8';g.lineWidth=an(v)+(v.br?2.5:1.6/s);g.stroke(v.P)}for(const v of u){g.strokeStyle=COV(v.t);g.lineWidth=an(v);g.globalAlpha=v.tu&&v.tu!='building_passage'?.45:1;if(v.t=='steps')g.setLineDash([1,1]);g.stroke(v.P);g.setLineDash([]);g.globalAlpha=1}
+  if(n==0&&CP.ed[1]&&s>.12)for(const e of D.edificios)if(ve(e.B)){g.fillStyle=CP.alt[1]?rampa(e.h):e.f=='OSM'?'#cbb9a4':'#d9cdbd';g.fill(e.P,'evenodd');if(s>.5){g.strokeStyle=e.hf=='estimada_tipo'?'#d07a4a':'#a8977f';g.lineWidth=.8/s;g.stroke(e.P)}}}
+ if(CP.ed[1]&&!niveles.includes(0))for(const e of D.edificios)if(ve(e.B)){g.fillStyle='#d9cdbd';g.fill(e.P,'evenodd')}
+ for(const m of D.mio)if(m.P){g.fillStyle='#2f6fb3';g.fill(m.P)}
+ if(CP.bar[1]){g.strokeStyle='#7a5ea8';g.lineWidth=1.4/s;g.setLineDash([10/s,6/s]);for(const q of D.barrios)g.stroke(q.P);g.setLineDash([])}
+ g.strokeStyle='#5b6467';g.lineWidth=2/s;g.stroke(ZP);if(CP.rut[1]){g.strokeStyle='#1565d8';g.lineWidth=Math.max(5,5/s);g.globalAlpha=.75;g.stroke(RP);g.globalAlpha=1}
+ g.setTransform(dpr,0,0,dpr,0,0);g.textAlign='center';g.textBaseline='middle';
+ const pt=(x,y,r,c)=>{g.beginPath();g.arc(aw(x),ah(y),r,0,7);g.fillStyle=c;g.fill()};
+ if(s>.35)for(const p of D.puntos){const[x,y]=p.p;if(x<V[0]||x>V[2]||y<V[1]||y>V[3])continue;if(p.t=='arbol'){if(CP.arb[1])pt(x,y,Math.max(2,2.5*s),'#5f9e4ccc')}else if(CP.mob[1]){if(p.t=='semaforo'||p.t=='cruce_semaforo')pt(x,y,2.6,'#c0392b');else if(p.t=='paradero'){g.fillStyle='#2f6fb3';g.fillRect(aw(x)-3,ah(y)-3,6,6)}}}
+ if(CP.arb[1])for(const l of D.lineas)if(l.t=='arboles'&&ve(l.B)){M();g.strokeStyle='#5f9e4c99';g.lineWidth=Math.max(4,1.5/s);g.stroke(l.P);g.setTransform(dpr,0,0,dpr,0,0)}
+ const oc=[],libre=(x,y,w,h)=>{for(const o of oc)if(Math.abs(o[0]-x)<(o[2]+w)/2&&Math.abs(o[1]-y)<(o[3]+h)/2)return false;oc.push([x,y,w,h]);return true},tx=(t,x,y,c,f)=>{g.font=f;g.lineWidth=3.5;g.strokeStyle='#fffdf8e6';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
+ if(CP.bar[1]&&s<1.2)for(const q of D.barrios){const x=aw((q.B[0]+q.B[2])/2),y=ah((q.B[1]+q.B[3])/2),f='600 13px "Segoe UI",sans-serif';g.font=f;if(libre(x,y,g.measureText(q.n).width+8,18))tx(q.n,x,y,'#5d4392',f)}
+ if(CP.nom[1]){const c=[];for(const v of vs){if(!v.n||orden(v.t)<2||s<.12&&orden(v.t)<4||s<.45&&orden(v.t)<3.4)continue;let m=0,k=0;for(let i=0;i<v.p.length-2;i+=2){const d=Math.hypot(v.p[i+2]-v.p[i],v.p[i+3]-v.p[i+1]),mx=(v.p[i]+v.p[i+2])/2,my=(v.p[i+1]+v.p[i+3])/2;if(d>m&&mx>V[0]&&mx<V[2]&&my>V[1]&&my<V[3]){m=d;k=i}}if(m)c.push([orden(v.t)*1000+m,v,k,m])}c.sort((a,b)=>b[0]-a[0]);const us={};
+  for(const[,v,k,m]of c){const t=v.alt&&s<3?v.alt:v.n,f=(orden(v.t)>=4?'600 12px':'11px')+' "Segoe UI",sans-serif';g.font=f;const w=g.measureText(t).width;if(m*s<w*(orden(v.t)>=4?.25:.55))continue;const x=aw((v.p[k]+v.p[k+2])/2),y=ah((v.p[k+1]+v.p[k+3])/2);if((us[t]||[]).some(o=>Math.hypot(o[0]-x,o[1]-y)<260))continue;let r=Math.atan2(-(v.p[k+3]-v.p[k+1]),v.p[k+2]-v.p[k]);if(r>Math.PI/2)r-=Math.PI;if(r<=-Math.PI/2)r+=Math.PI;const bw=Math.abs(Math.cos(r))*w+14*Math.abs(Math.sin(r))+4,bh=Math.abs(Math.sin(r))*w+14*Math.abs(Math.cos(r))+4;if(!libre(x,y,bw,bh))continue;(us[t]??=[]).push([x,y]);g.save();g.translate(x,y);g.rotate(r);tx(t,0,0,'#3c4144',f);g.restore()}}
+ if(CP.pun[1]){const L=[];for(const n of D.negocios){if(!on.has(n.categoria)||n.x<V[0]||n.x>V[2]||n.y<V[1]||n.y>V[3])continue;const r=s<.25?2:s<.8?3.2:5;pt(n.x,n.y,r,CAT[n.categoria][1]);if(s>.8){g.strokeStyle='#fff';g.lineWidth=1.2;g.stroke()}L.push(n)}
+  if(s>1.1)for(const n of L){g.font='11.5px "Segoe UI",sans-serif';const t=n.nombre.length>34?n.nombre.slice(0,33)+'…':n.nombre,w=g.measureText(t).width,x=aw(n.x),y=ah(n.y)-12;if(libre(x,y,w+4,13))tx(t,x,y,CAT[n.categoria][1],g.font)}}
+ for(const m of D.mio)if(m.n&&s>.25){const x=aw(m.p[0]),y=ah(m.p[1]);if(libre(x,y,120,16))tx(m.n.startsWith('Term')||m.n.startsWith('Est')?m.n:'MIO '+m.n,x,y,'#1d4e89','600 12px "Segoe UI",sans-serif')}
+ if(CP.ver[1])D.control.forEach((c,i)=>{pt(c.x,c.y,11,'#111');g.fillStyle='#fff';g.font='600 12px "Segoe UI",sans-serif';g.fillText(i+1,aw(c.x),ah(c.y))});
+ if(sel){g.beginPath();g.arc(aw(sel[0]),ah(sel[1]),13,0,7);g.strokeStyle='#111';g.lineWidth=3;g.stroke()}
+ const n=[5,10,20,50,100,200,500,1000,2000].find(q=>q*s>60)||2000;$('esc').style.width=n*s+'px';$('et').textContent=n+' m'}
+const pinta=()=>{if(!pend){pend=true;requestAnimationFrame(dibujar)}};
+function tam(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;pinta()}
+function todo(){const b=caja(D.zona),iz=W>760?320:0;cam.s=Math.min((W-iz)/(b[2]-b[0]),H/(b[3]-b[1]))*.94;cam.x=(b[0]+b[2])/2-iz/2/cam.s;cam.y=(b[1]+b[3])/2}
+const ir=(x,y,s)=>{cam.s=Math.max(cam.s,s);cam.x=x;cam.y=y;sel=[x,y];pinta()};
+function enl(x,y){const[a,o]=ll(x,y),c=a.toFixed(6)+','+o.toFixed(6);return`<p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${c}">Ver este punto en Google Maps</a><br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${a.toFixed(6)}&mlon=${o.toFixed(6)}#map=19/${a.toFixed(6)}/${o.toFixed(6)}">Ver en OpenStreetMap</a></p><small>${c}</small>`}
+const fic=(t,f,x,y)=>{$('ic').innerHTML=`<h2>${esc(t)}</h2><table>${f.filter(r=>r[1]!==''&&r[1]!=null).map(r=>`<tr><td>${r[0]}<td>${esc(r[1])}`).join('')}</table>`+enl(x,y);$('inf').style.display='block'};
+const HF={altura_osm:'altura medida en OSM',pisos_osm:'pisos de OSM × 3 m',satelite:'modelo satelital de Google, 2023',estimada_tipo:'ESTIMADA por tipo y tamaño'};
+const verN=n=>{ir(n.x,n.y,2);fic(n.nombre,[['Categoría',CAT[n.categoria][0]],['Dirección',n.direccion],['Dentro de',n.centro_comercial],['Fuente',n.fuente+(n.tambien_en?' (también '+n.tambien_en.join(', ')+')':'')],['Confianza',n.confianza??'OSM no la publica']],n.x,n.y)};
+const verV=(v,x,y)=>fic(v.n||'Vía sin nombre en OSM',[['También',v.alt],['Tipo',v.t],['Carriles',v.c?v.c+(v.ce?' (por defecto)':''):''],['Ancho',v.a+' m'+(v.ae?' (calculado)':'')],['Sentido',v.u?'único':'doble'],['Superficie',v.sf],['Nivel',v.br?'puente':v.tu?'túnel':''],['OSM',v.id]],x,y);
+function clic(px,py){const[x,y]=inv(px,py);if(CP.pun[1]){let m=12/cam.s,h=null;for(const n of D.negocios)if(on.has(n.categoria)){const d=Math.hypot(n.x-x,n.y-y);if(d<m){m=d;h=n}}if(h){sel=[h.x,h.y];const s=cam.s,cx=cam.x,cy=cam.y;verN(h);cam.s=s;cam.x=cx;cam.y=cy;return}}
+ sel=[x,y];let m=8/cam.s,h=null;for(const v of D.vias)for(let i=0;i<v.p.length-2;i+=2){const ax=v.p[i],ay=v.p[i+1],dx=v.p[i+2]-ax,dy=v.p[i+3]-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(x-ax-t*dx,y-ay-t*dy)-v.a/2;if(d<m){m=d;h=v}}
+ if(h&&m<0)verV(h,x,y);else{g.setTransform(1,0,0,1,0,0);const e=D.edificios.find(e=>x>e.B[0]&&x<e.B[2]&&y>e.B[1]&&y<e.B[3]&&g.isPointInPath(e.P,x,y,'evenodd'));if(e&&CP.ed[1])fic(e.n||'Edificio',[['Uso',e.u=='sin_dato'?'sin dato':e.u],['Altura',e.h+' m'],['Origen',HF[e.hf]],['Pisos',e.pi],['Contorno',e.f]],x,y);else if(h)verV(h,x,y);else{const b=[...D.areas].reverse().find(a=>x>a.B[0]&&x<a.B[2]&&y>a.B[1]&&y<a.B[3]&&g.isPointInPath(a.P,x,y,'evenodd'));fic(b?.n||(b?b.t:'Punto'),b?[['Zona',b.t]]:[],x,y)}}pinta()}
+const pun=new Map;let mov=0,dist=0;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pun.set(e.pointerId,[e.clientX,e.clientY]);mov=0;dist=0;cv.classList.add('g')};
+cv.onpointermove=e=>{const[x,y]=inv(e.clientX,e.clientY),q=ll(x,y);$('pos').textContent=q[0].toFixed(5)+', '+q[1].toFixed(5);const p=pun.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];mov+=Math.abs(dx)+Math.abs(dy);pun.set(e.pointerId,[e.clientX,e.clientY]);if(pun.size==2){const[a,b]=[...pun.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(dist)zoom((a[0]+b[0])/2,(a[1]+b[1])/2,d/dist);dist=d}else{cam.x-=dx/cam.s;cam.y+=dy/cam.s}pinta()};
+cv.onpointerup=e=>{const u=pun.size==1;pun.delete(e.pointerId);cv.classList.remove('g');if(u&&mov<5)clic(e.clientX,e.clientY)};cv.onpointercancel=e=>pun.delete(e.pointerId);
+function zoom(px,py,k){const a=inv(px,py);cam.s=Math.max(.04,Math.min(20,cam.s*k));const b=inv(px,py);cam.x+=a[0]-b[0];cam.y+=a[1]-b[1];pinta()}
+cv.onwheel=e=>{e.preventDefault();zoom(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))};
+for(const k in CP){const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${CP[k][1]?'checked':''}>${CP[k][0]}`;l.firstChild.onchange=e=>{CP[k][1]=+e.target.checked;pinta()};$('cap').append(l)}
+const cu={};for(const n of D.negocios)cu[n.categoria]=(cu[n.categoria]||0)+1;for(const n in cu)if(!CAT[n]){CAT[n]=[n,'#555'];on.add(n)}
+const chk=[];for(const k of Object.keys(CAT).filter(k=>cu[k]).sort((a,b)=>cu[b]-cu[a])){const l=document.createElement('label');l.innerHTML=`<input type="checkbox" checked><span class="d" style="background:${CAT[k][1]}"></span><span>${esc(CAT[k][0])}</span><span>${cu[k]}</span>`;l.firstChild.onchange=e=>{e.target.checked?on.add(k):on.delete(k);pinta()};chk.push([l.firstChild,k]);$('cat').append(l)}
+$('to').onclick=()=>{chk.forEach(([c,k])=>{c.checked=true;on.add(k)});pinta()};$('na').onclick=()=>{chk.forEach(([c])=>c.checked=false);on.clear();pinta()};
+$('x').onclick=()=>{$('inf').style.display='none';sel=null;pinta()};
+const cal={};for(const v of D.vias)for(const n of[v.n,v.alt])if(n&&orden(v.t)>=2&&(!cal[n]||cal[n].p.length<v.p.length))cal[n]=v;
+$('q').oninput=e=>{const q=nrm(e.target.value.trim()),R=$('res');R.textContent='';if(q.length<2)return;const c=Object.keys(cal).filter(n=>nrm(n).includes(q)).sort((a,b)=>a.length-b.length).slice(0,6).map(n=>[n,'calle',()=>{const v=cal[n],i=(v.p.length>>2)*2;ir(v.p[i],v.p[i+1],1.2);verV(v,v.p[i],v.p[i+1])}]),b=D.negocios.filter(n=>nrm(n.nombre).includes(q)).sort((a,b)=>nrm(b.nombre).startsWith(q)-nrm(a.nombre).startsWith(q)||a.nombre.length-b.nombre.length).slice(0,40).map(n=>[n.nombre,CAT[n.categoria][0]+(n.centro_comercial?', '+n.centro_comercial:''),()=>{if(!on.has(n.categoria)){on.add(n.categoria);chk.find(c=>c[1]==n.categoria)[0].checked=true}verN(n)}]);
+ for(const[t,s,f]of[...c,...b]){const k=document.createElement('button');k.innerHTML=esc(t)+'<br><small>'+esc(s)+'</small>';k.onclick=f;R.append(k)}if(!R.children.length)R.innerHTML='<div style="padding:8px 12px"><small>Sin resultados. Si falta, agrégalo en data/negocios_extra.csv</small></div>'};
+$('tot').textContent=`${D.negocios.length.toLocaleString('es-CO')} lugares, ${D.edificios.length.toLocaleString('es-CO')} edificios, datos del ${D.meta.osm}`;
+const plegar=c=>{$('p').classList.toggle('c',c);$('pl').textContent=c?'Filtros':'Ocultar';$('pl').setAttribute('aria-expanded',!c)};$('pl').onclick=()=>plegar(!$('p').classList.contains('c'));
+let tocado=false;for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>tocado=true,true);
+onresize=()=>{tam();if(!tocado){todo();plegar(W<=760)}};tam();todo();plegar(W<=760);pinta();
+</script></body></html>

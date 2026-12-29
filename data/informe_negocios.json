@@ -1,0 +1,235 @@
+{
+ "total": 2244,
+ "por_fuente": {
+  "Overture/Meta": 1692,
+  "OpenStreetMap": 406,
+  "Overture/Foursquare": 58,
+  "Overture/Microsoft": 57,
+  "Overture/AllThePlaces": 19,
+  "Overture/Uberall": 7,
+  "Overture/DAC": 3,
+  "Overture/PinMeTo": 2
+ },
+ "en_dos_fuentes": 162,
+ "en_centro_comercial": {
+  "Unicentro Cali": 189,
+  "Jardín Plaza": 108,
+  "Centro Comercial Holguines Trade Center": 67,
+  "Centro Comercial Sanandresito del Sur": 28,
+  "Centro Comercial Acuarela": 22,
+  "Centro Comercial Aventura Plaza": 16,
+  "Plaza 80": 11,
+  "Marial Mall": 8,
+  "Natura Plaza": 6,
+  "Lyrata pance": 5,
+  "Hacienda Campestre": 4,
+  "Puerto 125 Zona Comercial": 3
+ },
+ "categoria_y_fuente": {
+  "restaurante": {
+   "OpenStreetMap": 44,
+   "Overture": 231
+  },
+  "belleza": {
+   "OpenStreetMap": 3,
+   "Overture": 182
+  },
+  "servicios": {
+   "OpenStreetMap": 14,
+   "Overture": 171
+  },
+  "ropa": {
+   "OpenStreetMap": 1,
+   "Overture": 122
+  },
+  "conjunto_residencial": {
+   "OpenStreetMap": 75,
+   "Overture": 40
+  },
+  "comida_rapida": {
+   "OpenStreetMap": 12,
+   "Overture": 77
+  },
+  "odontologia": {
+   "OpenStreetMap": 3,
+   "Overture": 81
+  },
+  "consultorio": {
+   "OpenStreetMap": 1,
+   "Overture": 71
+  },
+  "otro": {
+   "OpenStreetMap": 0,
+   "Overture": 72
+  },
+  "hotel": {
+   "OpenStreetMap": 6,
+   "Overture": 62
+  },
+  "deporte": {
+   "OpenStreetMap": 12,
+   "Overture": 55
+  },
+  "tienda": {
+   "OpenStreetMap": 11,
+   "Overture": 56
+  },
+  "hogar": {
+   "OpenStreetMap": 10,
+   "Overture": 53
+  },
+  "cultura": {
+   "OpenStreetMap": 9,
+   "Overture": 52
+  },
+  "gimnasio": {
+   "OpenStreetMap": 8,
+   "Overture": 45
+  },
+  "vehiculos": {
+   "OpenStreetMap": 10,
+   "Overture": 42
+  },
+  "bar": {
+   "OpenStreetMap": 5,
+   "Overture": 45
+  },
+  "educacion": {
+   "OpenStreetMap": 3,
+   "Overture": 47
+  },
+  "cafe": {
+   "OpenStreetMap": 9,
+   "Overture": 36
+  },
+  "universidad": {
+   "OpenStreetMap": 5,
+   "Overture": 37
+  },
+  "iglesia": {
+   "OpenStreetMap": 8,
+   "Overture": 28
+  },
+  "mascotas": {
+   "OpenStreetMap": 6,
+   "Overture": 29
+  },
+  "drogueria": {
+   "OpenStreetMap": 20,
+   "Overture": 14
+  },
+  "parque": {
+   "OpenStreetMap": 22,
+   "Overture": 11
+  },
+  "taller": {
+   "OpenStreetMap": 5,
+   "Overture": 28
+  },
+  "clinica": {
+   "OpenStreetMap": 16,
+   "Overture": 14
+  },
+  "gobierno": {
+   "OpenStreetMap": 4,
+   "Overture": 26
+  },
+  "centro_comercial": {
+   "OpenStreetMap": 12,
+   "Overture": 17
+  },
+  "tecnologia": {
+   "OpenStreetMap": 1,
+   "Overture": 28
+  },
+  "supermercado": {
+   "OpenStreetMap": 18,
+   "Overture": 9
+  },
+  "banco": {
+   "OpenStreetMap": 19,
+   "Overture": 5
+  },
+  "colegio": {
+   "OpenStreetMap": 5,
+   "Overture": 11
+  },
+  "papeleria": {
+   "OpenStreetMap": 3,
+   "Overture": 12
+  },
+  "panaderia": {
+   "OpenStreetMap": 13,
+   "Overture": 1
+  },
+  "discoteca": {
+   "OpenStreetMap": 0,
+   "Overture": 11
+  },
+  "gasolinera": {
+   "OpenStreetMap": 8,
+   "Overture": 1
+  },
+  "optica": {
+   "OpenStreetMap": 0,
+   "Overture": 9
+  },
+  "licores": {
+   "OpenStreetMap": 3,
+   "Overture": 5
+  },
+  "cajero": {
+   "OpenStreetMap": 1,
+   "Overture": 2
+  },
+  "lavadero": {
+   "OpenStreetMap": 1,
+   "Overture": 0
+  }
+ },
+ "sin_direccion": 318,
+ "descartados": {
+  "confianza menor a 0.5": 1854,
+  "duplicado de": 267,
+  "la direccion no coincide con el punto": 100,
+  "no es un negocio": 6,
+  "excluido a mano: no esta en la zona": 5,
+  "coordenada generica compartida": 4,
+  "excluido a mano: es un barrio y no un negocio": 2,
+  "nombre no valido": 1,
+  "excluido a mano: duplicado de Centro Comercial Sanandresito del Sur": 1,
+  "excluido a mano: es una via y no un negocio": 1,
+  "excluido a mano: es una estacion": 1
+ },
+ "osm_sin_nombre": {
+  "consultorio": 6,
+  "taller": 2,
+  "hotel": 2,
+  "vehiculos": 7,
+  "licores": 2,
+  "drogueria": 1,
+  "supermercado": 2,
+  "panaderia": 1,
+  "cajero": 2,
+  "hogar": 1,
+  "restaurante": 6,
+  "belleza": 1,
+  "papeleria": 4,
+  "lavadero": 3,
+  "bar": 1,
+  "otro": 1,
+  "cultura": 3,
+  "tienda": 1,
+  "deporte": 121,
+  "clinica": 1,
+  "gobierno": 2,
+  "parque": 46,
+  "gasolinera": 2,
+  "cafe": 1,
+  "centro_comercial": 1,
+  "ropa": 1
+ },
+ "overture_en_zona": 4056,
+ "foursquare_directo": false,
+ "umbral": 0.5
+}
