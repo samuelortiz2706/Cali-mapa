@@ -60,53 +60,68 @@ Total: 8627 (OSM: 854, Google: 2085, Microsoft: 5688).
 
 ## Negocios y lugares
 
-Total: **2244**. 162 aparecen en OSM y en Overture. 467 están dentro de un centro comercial. En La Hacienda (con sus bordes) hay 86.
+Total: **1269**. 162 aparecen en OSM y en Overture. 248 están dentro de un centro comercial. En La Hacienda (con sus bordes) hay 53.
 
 | Categoría | OpenStreetMap | Overture | Total |
 |---|--:|--:|--:|
-| restaurante | 44 | 231 | 275 |
-| belleza | 3 | 182 | 185 |
-| servicios | 14 | 171 | 185 |
-| ropa | 1 | 122 | 123 |
-| conjunto residencial | 75 | 40 | 115 |
-| comida rapida | 12 | 77 | 89 |
-| odontologia | 3 | 81 | 84 |
-| consultorio | 1 | 71 | 72 |
-| otro | 0 | 72 | 72 |
-| hotel | 6 | 62 | 68 |
-| deporte | 12 | 55 | 67 |
-| tienda | 11 | 56 | 67 |
-| hogar | 10 | 53 | 63 |
-| cultura | 9 | 52 | 61 |
-| gimnasio | 8 | 45 | 53 |
-| vehiculos | 10 | 42 | 52 |
-| bar | 5 | 45 | 50 |
-| educacion | 3 | 47 | 50 |
-| cafe | 9 | 36 | 45 |
-| universidad | 5 | 37 | 42 |
-| iglesia | 8 | 28 | 36 |
-| mascotas | 6 | 29 | 35 |
-| drogueria | 20 | 14 | 34 |
-| parque | 22 | 11 | 33 |
-| taller | 5 | 28 | 33 |
-| clinica | 16 | 14 | 30 |
-| gobierno | 4 | 26 | 30 |
-| centro comercial | 12 | 17 | 29 |
-| tecnologia | 1 | 28 | 29 |
-| supermercado | 18 | 9 | 27 |
-| banco | 19 | 5 | 24 |
-| colegio | 5 | 11 | 16 |
-| papeleria | 3 | 12 | 15 |
-| panaderia | 13 | 1 | 14 |
-| discoteca | 0 | 11 | 11 |
-| gasolinera | 8 | 1 | 9 |
-| optica | 0 | 9 | 9 |
-| licores | 3 | 5 | 8 |
-| cajero | 1 | 2 | 3 |
+| restaurante | 29 | 143 | 172 |
+| conjunto residencial | 75 | 21 | 96 |
+| belleza | 2 | 78 | 80 |
+| servicios | 6 | 66 | 72 |
+| ropa | 1 | 58 | 59 |
+| comida rapida | 9 | 46 | 55 |
+| hotel | 5 | 46 | 51 |
+| odontologia | 2 | 46 | 48 |
+| otro | 0 | 39 | 39 |
+| vehiculos | 9 | 27 | 36 |
+| consultorio | 1 | 34 | 35 |
+| deporte | 8 | 27 | 35 |
+| cultura | 1 | 33 | 34 |
+| gimnasio | 5 | 28 | 33 |
+| bar | 3 | 29 | 32 |
+| parque | 22 | 8 | 30 |
+| tienda | 8 | 22 | 30 |
+| centro comercial | 12 | 16 | 28 |
+| educacion | 2 | 25 | 27 |
+| hogar | 7 | 19 | 26 |
+| cafe | 2 | 22 | 24 |
+| clinica | 14 | 9 | 23 |
+| iglesia | 8 | 13 | 21 |
+| supermercado | 16 | 5 | 21 |
+| universidad | 5 | 14 | 19 |
+| taller | 3 | 15 | 18 |
+| drogueria | 11 | 6 | 17 |
+| mascotas | 4 | 13 | 17 |
+| gobierno | 3 | 12 | 15 |
+| banco | 8 | 5 | 13 |
+| colegio | 5 | 7 | 12 |
+| papeleria | 1 | 9 | 10 |
+| tecnologia | 0 | 9 | 9 |
+| panaderia | 8 | 0 | 8 |
+| optica | 0 | 7 | 7 |
+| discoteca | 0 | 6 | 6 |
+| licores | 2 | 3 | 5 |
+| gasolinera | 3 | 1 | 4 |
 | lavadero | 1 | 0 | 1 |
-| **Total** | **406** | **1838** | **2244** |
+| **Total** | **301** | **967** | **1268** |
 
-Origen dentro de Overture: Meta 1692, Foursquare 58, Microsoft 57, AllThePlaces 19, Uberall 7, DAC 3, PinMeTo 2.
+Origen dentro de Overture: Meta 832, Foursquare 58, Microsoft 46, AllThePlaces 19, Uberall 7, DAC 3, PinMeTo 2.
+
+### Vigencia
+
+Otros **970** lugares están en `data/negocios_sin_confirmar.json`: no salen en el juego y en el visor se ven con la capa «Sin confirmar».
+
+| Resultado | Respaldo | Lugares |
+|---|---|--:|
+| En el mapa | confianza alta | 957 |
+| En el mapa | dos fuentes | 172 |
+| En el mapa | editado en OSM | 74 |
+| En el mapa | lugar estable en OSM | 65 |
+| En el mapa | agregado a mano | 1 |
+| Sin confirmar | una sola ficha con confianza menor a 0.7 | 855 |
+| Sin confirmar | sin cambios en OSM | 102 |
+| Sin confirmar | ficha sin actualizar | 11 |
+| Sin confirmar | entidad en liquidacion | 2 |
 
 Apartados en `data/negocios_descartados.json`:
 
@@ -116,6 +131,7 @@ Apartados en `data/negocios_descartados.json`:
 | duplicado de | 267 |
 | la direccion no coincide con el punto | 100 |
 | no es un negocio | 6 |
+| excluido a mano: cadena liquidada | 5 |
 | excluido a mano: no esta en la zona | 5 |
 | coordenada generica compartida | 4 |
 | excluido a mano: es un barrio y no un negocio | 2 |
@@ -123,6 +139,7 @@ Apartados en `data/negocios_descartados.json`:
 | excluido a mano: duplicado de Centro Comercial Sanandresito del Sur | 1 |
 | excluido a mano: es una via y no un negocio | 1 |
 | excluido a mano: es una estacion | 1 |
+| excluido a mano: ya no existe en Carrera 66 con Calle 16 | 1 |
 
 ## Lo que falta en los datos
 

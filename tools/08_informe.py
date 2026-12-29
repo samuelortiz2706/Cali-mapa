@@ -21,6 +21,7 @@ w('## Negocios y lugares\n'); w(f"Total: **{n['total']}**. {n['en_dos_fuentes']}
 T = [0, 0]
 for k, q in n['categoria_y_fuente'].items(): a, b = q.get('OpenStreetMap', 0), q.get('Overture', 0); T[0] += a; T[1] += b; w(f'| {k.replace("_", " ")} | {a} | {b} | {a + b} |')
 w(f'| **Total** | **{T[0]}** | **{T[1]}** | **{sum(T)}** |\n'); w('Origen dentro de Overture: ' + ', '.join(f"{k.split('/')[1]} {q}" for k, q in n['por_fuente'].items() if '/' in k) + '.\n')
+w(f"### Vigencia\n\nOtros **{n['sin_confirmar']}** lugares están en `data/negocios_sin_confirmar.json`: no salen en el juego y en el visor se ven con la capa «Sin confirmar».\n\n| Resultado | Respaldo | Lugares |\n|---|---|--:|"); [w(f'| {t} | {k} | {q} |') for t, D_ in (('En el mapa', n['respaldo']), ('Sin confirmar', n['motivo_sin_confirmar'])) for k, q in D_.items()]; w('')
 w('Apartados en `data/negocios_descartados.json`:\n\n| Motivo | Fichas |\n|---|--:|'); [w(f'| {k} | {q} |') for k, q in n['descartados'].items()]
 P = m['puntos']; w('\n## Lo que falta en los datos\n')
 for t in [f"**Foursquare completo:** exige cuenta y aceptar condiciones. Solo están los {n['por_fuente'].get('Overture/Foursquare', 0)} que trae Overture.", '**`referencia.png`:** no estaba en la carpeta.', '**Cerrados:** ninguna ficha de la zona viene marcada como cerrada, así que puede haber negocios que ya no existen.',

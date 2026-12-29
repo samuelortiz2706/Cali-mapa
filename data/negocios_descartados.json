@@ -21260,6 +21260,26 @@
 "motivo": "excluido a mano: no esta en la zona"
 },
 {
+"nombre": "AFE GYM",
+"categoria": "gimnasio",
+"lat": 3.3972003,
+"lon": -76.5272034,
+"direccion": "Carrera 66 16-08",
+"fuente": "Overture/Meta",
+"confianza": 0.573,
+"motivo": "excluido a mano: ya no existe en Carrera 66 con Calle 16 (reportado por el usuario el 2026-12-29)"
+},
+{
+"nombre": "Almacenes La 14 S.A.",
+"categoria": "supermercado",
+"lat": 3.385658,
+"lon": -76.538744,
+"direccion": "Calle 13 80-60",
+"fuente": "Overture/Meta",
+"confianza": 0.692,
+"motivo": "excluido a mano: cadena liquidada"
+},
+{
 "nombre": "Avenidas Cañas Gordas",
 "categoria": "gimnasio",
 "lat": 3.3406886,
@@ -21300,6 +21320,26 @@
 "motivo": "excluido a mano: no esta en la zona"
 },
 {
+"nombre": "Centro Comercial La 14 de Pasoancho",
+"categoria": "supermercado",
+"lat": 3.3852187,
+"lon": -76.5394798,
+"direccion": "",
+"fuente": "OpenStreetMap",
+"confianza": null,
+"motivo": "excluido a mano: cadena liquidada"
+},
+{
+"nombre": "Droguería La 14",
+"categoria": "drogueria",
+"lat": 3.3753534,
+"lon": -76.5380627,
+"direccion": "",
+"fuente": "OpenStreetMap",
+"confianza": null,
+"motivo": "excluido a mano: cadena liquidada"
+},
+{
 "nombre": "Estacion MIO Universidades",
 "categoria": "bar",
 "lat": 3.367043,
@@ -21328,6 +21368,26 @@
 "fuente": "Overture/Meta",
 "confianza": 0.733,
 "motivo": "excluido a mano: no esta en la zona"
+},
+{
+"nombre": "La 14 Hipermercado",
+"categoria": "supermercado",
+"lat": 3.3859039,
+"lon": -76.5390277,
+"direccion": "Paso Ancho #80-60",
+"fuente": "Overture/Meta",
+"confianza": 0.985,
+"motivo": "excluido a mano: cadena liquidada"
+},
+{
+"nombre": "Mercadería Justo & Bueno",
+"categoria": "tienda",
+"lat": 3.3689821,
+"lon": -76.5369951,
+"direccion": "Calle 13 101-59",
+"fuente": "Overture/Meta",
+"confianza": 0.543,
+"motivo": "excluido a mano: cadena liquidada"
 },
 {
 "nombre": "San Andresito - South Shopping Mall",

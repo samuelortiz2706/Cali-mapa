@@ -1,205 +1,257 @@
 {
- "total": 2244,
+ "total": 1269,
+ "sin_confirmar": 970,
+ "respaldo": {
+  "confianza alta": 957,
+  "dos fuentes": 172,
+  "editado en OSM": 74,
+  "lugar estable en OSM": 65,
+  "agregado a mano": 1
+ },
+ "motivo_sin_confirmar": {
+  "una sola ficha con confianza menor a 0.7": 855,
+  "sin cambios en OSM": 102,
+  "ficha sin actualizar": 11,
+  "entidad en liquidacion": 2
+ },
  "por_fuente": {
-  "Overture/Meta": 1692,
-  "OpenStreetMap": 406,
+  "Overture/Meta": 832,
+  "OpenStreetMap": 301,
   "Overture/Foursquare": 58,
-  "Overture/Microsoft": 57,
+  "Overture/Microsoft": 46,
   "Overture/AllThePlaces": 19,
   "Overture/Uberall": 7,
   "Overture/DAC": 3,
-  "Overture/PinMeTo": 2
+  "Overture/PinMeTo": 2,
+  "manual": 1
  },
  "en_dos_fuentes": 162,
  "en_centro_comercial": {
-  "Unicentro Cali": 189,
-  "Jardín Plaza": 108,
-  "Centro Comercial Holguines Trade Center": 67,
-  "Centro Comercial Sanandresito del Sur": 28,
-  "Centro Comercial Acuarela": 22,
-  "Centro Comercial Aventura Plaza": 16,
-  "Plaza 80": 11,
-  "Marial Mall": 8,
-  "Natura Plaza": 6,
+  "Unicentro Cali": 105,
+  "Jardín Plaza": 68,
+  "Centro Comercial Holguines Trade Center": 25,
+  "Centro Comercial Acuarela": 11,
+  "Centro Comercial Aventura Plaza": 10,
+  "Centro Comercial Sanandresito del Sur": 9,
   "Lyrata pance": 5,
-  "Hacienda Campestre": 4,
-  "Puerto 125 Zona Comercial": 3
+  "Plaza 80": 4,
+  "Hacienda Campestre": 3,
+  "Natura Plaza": 3,
+  "Marial Mall": 3,
+  "Puerto 125 Zona Comercial": 2
  },
  "categoria_y_fuente": {
   "restaurante": {
-   "OpenStreetMap": 44,
-   "Overture": 231
-  },
-  "belleza": {
-   "OpenStreetMap": 3,
-   "Overture": 182
-  },
-  "servicios": {
-   "OpenStreetMap": 14,
-   "Overture": 171
-  },
-  "ropa": {
-   "OpenStreetMap": 1,
-   "Overture": 122
+   "OpenStreetMap": 29,
+   "Overture": 143,
+   "manual": 0
   },
   "conjunto_residencial": {
    "OpenStreetMap": 75,
-   "Overture": 40
+   "Overture": 21,
+   "manual": 1
+  },
+  "belleza": {
+   "OpenStreetMap": 2,
+   "Overture": 78,
+   "manual": 0
+  },
+  "servicios": {
+   "OpenStreetMap": 6,
+   "Overture": 66,
+   "manual": 0
+  },
+  "ropa": {
+   "OpenStreetMap": 1,
+   "Overture": 58,
+   "manual": 0
   },
   "comida_rapida": {
-   "OpenStreetMap": 12,
-   "Overture": 77
+   "OpenStreetMap": 9,
+   "Overture": 46,
+   "manual": 0
+  },
+  "hotel": {
+   "OpenStreetMap": 5,
+   "Overture": 46,
+   "manual": 0
   },
   "odontologia": {
-   "OpenStreetMap": 3,
-   "Overture": 81
-  },
-  "consultorio": {
-   "OpenStreetMap": 1,
-   "Overture": 71
+   "OpenStreetMap": 2,
+   "Overture": 46,
+   "manual": 0
   },
   "otro": {
    "OpenStreetMap": 0,
-   "Overture": 72
-  },
-  "hotel": {
-   "OpenStreetMap": 6,
-   "Overture": 62
-  },
-  "deporte": {
-   "OpenStreetMap": 12,
-   "Overture": 55
-  },
-  "tienda": {
-   "OpenStreetMap": 11,
-   "Overture": 56
-  },
-  "hogar": {
-   "OpenStreetMap": 10,
-   "Overture": 53
-  },
-  "cultura": {
-   "OpenStreetMap": 9,
-   "Overture": 52
-  },
-  "gimnasio": {
-   "OpenStreetMap": 8,
-   "Overture": 45
+   "Overture": 39,
+   "manual": 0
   },
   "vehiculos": {
-   "OpenStreetMap": 10,
-   "Overture": 42
+   "OpenStreetMap": 9,
+   "Overture": 27,
+   "manual": 0
+  },
+  "consultorio": {
+   "OpenStreetMap": 1,
+   "Overture": 34,
+   "manual": 0
+  },
+  "deporte": {
+   "OpenStreetMap": 8,
+   "Overture": 27,
+   "manual": 0
+  },
+  "cultura": {
+   "OpenStreetMap": 1,
+   "Overture": 33,
+   "manual": 0
+  },
+  "gimnasio": {
+   "OpenStreetMap": 5,
+   "Overture": 28,
+   "manual": 0
   },
   "bar": {
-   "OpenStreetMap": 5,
-   "Overture": 45
-  },
-  "educacion": {
    "OpenStreetMap": 3,
-   "Overture": 47
-  },
-  "cafe": {
-   "OpenStreetMap": 9,
-   "Overture": 36
-  },
-  "universidad": {
-   "OpenStreetMap": 5,
-   "Overture": 37
-  },
-  "iglesia": {
-   "OpenStreetMap": 8,
-   "Overture": 28
-  },
-  "mascotas": {
-   "OpenStreetMap": 6,
-   "Overture": 29
-  },
-  "drogueria": {
-   "OpenStreetMap": 20,
-   "Overture": 14
+   "Overture": 29,
+   "manual": 0
   },
   "parque": {
    "OpenStreetMap": 22,
-   "Overture": 11
+   "Overture": 8,
+   "manual": 0
   },
-  "taller": {
-   "OpenStreetMap": 5,
-   "Overture": 28
-  },
-  "clinica": {
-   "OpenStreetMap": 16,
-   "Overture": 14
-  },
-  "gobierno": {
-   "OpenStreetMap": 4,
-   "Overture": 26
+  "tienda": {
+   "OpenStreetMap": 8,
+   "Overture": 22,
+   "manual": 0
   },
   "centro_comercial": {
    "OpenStreetMap": 12,
-   "Overture": 17
+   "Overture": 16,
+   "manual": 0
   },
-  "tecnologia": {
-   "OpenStreetMap": 1,
-   "Overture": 28
+  "educacion": {
+   "OpenStreetMap": 2,
+   "Overture": 25,
+   "manual": 0
+  },
+  "hogar": {
+   "OpenStreetMap": 7,
+   "Overture": 19,
+   "manual": 0
+  },
+  "cafe": {
+   "OpenStreetMap": 2,
+   "Overture": 22,
+   "manual": 0
+  },
+  "clinica": {
+   "OpenStreetMap": 14,
+   "Overture": 9,
+   "manual": 0
+  },
+  "iglesia": {
+   "OpenStreetMap": 8,
+   "Overture": 13,
+   "manual": 0
   },
   "supermercado": {
-   "OpenStreetMap": 18,
-   "Overture": 9
+   "OpenStreetMap": 16,
+   "Overture": 5,
+   "manual": 0
+  },
+  "universidad": {
+   "OpenStreetMap": 5,
+   "Overture": 14,
+   "manual": 0
+  },
+  "taller": {
+   "OpenStreetMap": 3,
+   "Overture": 15,
+   "manual": 0
+  },
+  "drogueria": {
+   "OpenStreetMap": 11,
+   "Overture": 6,
+   "manual": 0
+  },
+  "mascotas": {
+   "OpenStreetMap": 4,
+   "Overture": 13,
+   "manual": 0
+  },
+  "gobierno": {
+   "OpenStreetMap": 3,
+   "Overture": 12,
+   "manual": 0
   },
   "banco": {
-   "OpenStreetMap": 19,
-   "Overture": 5
+   "OpenStreetMap": 8,
+   "Overture": 5,
+   "manual": 0
   },
   "colegio": {
    "OpenStreetMap": 5,
-   "Overture": 11
+   "Overture": 7,
+   "manual": 0
   },
   "papeleria": {
-   "OpenStreetMap": 3,
-   "Overture": 12
+   "OpenStreetMap": 1,
+   "Overture": 9,
+   "manual": 0
+  },
+  "tecnologia": {
+   "OpenStreetMap": 0,
+   "Overture": 9,
+   "manual": 0
   },
   "panaderia": {
-   "OpenStreetMap": 13,
-   "Overture": 1
-  },
-  "discoteca": {
-   "OpenStreetMap": 0,
-   "Overture": 11
-  },
-  "gasolinera": {
    "OpenStreetMap": 8,
-   "Overture": 1
+   "Overture": 0,
+   "manual": 0
   },
   "optica": {
    "OpenStreetMap": 0,
-   "Overture": 9
+   "Overture": 7,
+   "manual": 0
+  },
+  "discoteca": {
+   "OpenStreetMap": 0,
+   "Overture": 6,
+   "manual": 0
   },
   "licores": {
-   "OpenStreetMap": 3,
-   "Overture": 5
+   "OpenStreetMap": 2,
+   "Overture": 3,
+   "manual": 0
   },
-  "cajero": {
-   "OpenStreetMap": 1,
-   "Overture": 2
+  "gasolinera": {
+   "OpenStreetMap": 3,
+   "Overture": 1,
+   "manual": 0
   },
   "lavadero": {
    "OpenStreetMap": 1,
-   "Overture": 0
+   "Overture": 0,
+   "manual": 0
   }
  },
- "sin_direccion": 318,
+ "sin_direccion": 188,
  "descartados": {
   "confianza menor a 0.5": 1854,
   "duplicado de": 267,
   "la direccion no coincide con el punto": 100,
   "no es un negocio": 6,
+  "excluido a mano: cadena liquidada": 5,
   "excluido a mano: no esta en la zona": 5,
   "coordenada generica compartida": 4,
   "excluido a mano: es un barrio y no un negocio": 2,
   "nombre no valido": 1,
   "excluido a mano: duplicado de Centro Comercial Sanandresito del Sur": 1,
   "excluido a mano: es una via y no un negocio": 1,
-  "excluido a mano: es una estacion": 1
+  "excluido a mano: es una estacion": 1,
+  "excluido a mano: ya no existe en Carrera 66 con Calle 16": 1
  },
  "osm_sin_nombre": {
   "consultorio": 6,

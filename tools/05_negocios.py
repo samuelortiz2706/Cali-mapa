@@ -5,6 +5,13 @@ from shapely import wkt, STRtree
 from shapely.geometry import Point
 from comun import *
 UMBRAL = 0.5
+# Vigencia: que respaldo minimo necesita un lugar para salir en el mapa
+CONF_SOLA = 0.7          # ficha de Overture sin otra fuente que la respalde
+FECHA_OSM = '2024-01-01'  # ultima edicion en OSM (aprox. 3 anos)
+FECHA_OV = '2025-01-01'   # solo Microsoft y Foursquare; la fecha de Meta es la de publicacion, no de verificacion
+ESTABLES = {'conjunto_residencial', 'parque', 'universidad', 'colegio', 'iglesia', 'centro_comercial'}
+DUDOSOS = ('saludcoop',)  # entidades en liquidacion cuya sede puede haber cambiado de nombre
+FEC = json.loads((RAW / 'osm_fechas.json').read_text(encoding='utf8'))
 els = cargar(); Z = zona(els); C = collections.Counter
 # ---------- categorias ----------
 O = {}
@@ -112,7 +119,7 @@ for id_, n, bc, tax, conf, ad, src, st, w in duckdb.sql(f"select id,names.primar
     p = wkt.loads(w); g = Point(xy(p.x, p.y))
     if not n or not Z.contains(g): continue
     nov += 1; ds = src[0]['dataset']
-    c = dict(nombre=n.strip(), categoria=cat_overture(bc, tax, n), lat=round(p.y, 7), lon=round(p.x, 7), direccion=((ad or [{}])[0] or {}).get('freeform') or '', fuente='Overture/' + {'meta': 'Meta'}.get(ds, ds), confianza=round(conf or 0, 3), g=g, pr=1, id=id_)
+    c = dict(nombre=n.strip(), categoria=cat_overture(bc, tax, n), lat=round(p.y, 7), lon=round(p.x, 7), direccion=((ad or [{}])[0] or {}).get('freeform') or '', fuente='Overture/' + {'meta': 'Meta'}.get(ds, ds), confianza=round(conf or 0, 3), g=g, pr=1, id=id_, fecha=(src[0]['update_time'] or '')[:10] if ds != 'meta' else '')
     c['direccion'] = c['direccion'].strip()
     if st and st not in ('open',): fuera(c, 'marcado como cerrado')
     elif bc in NO_NEGOCIO: fuera(c, 'no es un negocio')
@@ -183,7 +190,7 @@ for c in ok:
     if not hit:  # mismo nombre y misma direccion con el punto corrido
         hit = next((f for f in fin if f['k'] == c['k'] and misma_dir(f, c)), None)
     if hit:
-        hit.setdefault('tambien', []).append(c['fuente'])
+        hit.setdefault('tambien', []).append(c['fuente']); hit['fecha'] = max(hit.get('fecha') or '', c.get('fecha') or '')
         if not hit['direccion']: hit['direccion'] = c['direccion']
         if hit['categoria'] == 'otro': hit['categoria'] = c['categoria']
         if hit['confianza'] is None and c['confianza']: hit['confianza_overture'] = c['confianza']
@@ -191,6 +198,17 @@ for c in ok:
     fin.append(c); a, b, u, v = c['g'].bounds
     for x in range(int(a // 200), int(u // 200) + 1):
         for y in range(int(b // 200), int(v // 200) + 1): rej[x, y].append(c)
+def vigencia(c):
+    if c['pr'] == 3: return 'confirmado', 'agregado a mano'
+    if any(d in norm(c['nombre']) for d in DUDOSOS): return 'sin_confirmar', 'entidad en liquidacion'
+    if len({c['fuente'], *c.get('tambien', [])}) > 1: return 'confirmado', 'dos fuentes'
+    if c['pr'] == 2:
+        f = FEC.get(c['id'], '')
+        if f >= FECHA_OSM: return 'confirmado', 'editado en OSM el ' + f
+        if c['categoria'] in ESTABLES: return 'confirmado', 'lugar estable en OSM'
+        return 'sin_confirmar', 'sin cambios en OSM desde ' + (f or 'fecha desconocida')
+    if c.get('fecha') and c['fecha'] < FECHA_OV: return 'sin_confirmar', 'ficha sin actualizar desde ' + c['fecha'][:7]
+    return ('confirmado', 'confianza alta') if c['confianza'] >= CONF_SOLA else ('sin_confirmar', f'una sola ficha con confianza menor a {CONF_SOLA}')
 sal = []
 for n, c in enumerate(fin):
     r = {k: c[k] for k in ('nombre', 'categoria', 'lat', 'lon', 'direccion', 'fuente', 'confianza')}
@@ -198,13 +216,17 @@ for n, c in enumerate(fin):
     if c.get('confianza_overture'): r['confianza_overture'] = c['confianza_overture']
     p = c['g'].representative_point(); m = next((n for g, n in malls if g.buffer(5).contains(p) and n != c['nombre']), None)
     if m: r['centro_comercial'] = m
+    r['vigencia'], r['respaldo'] = vigencia(c)
     r['id'] = c.get('id', f'manual{n}'); r['x'], r['y'] = round(p.x, 2), round(p.y, 2); sal.append(r)
 sal.sort(key=lambda r: (r['categoria'], norm(r['nombre'])))
+todos, dud = len(sal), [r for r in sal if r['vigencia'] != 'confirmado']; sal = [r for r in sal if r['vigencia'] == 'confirmado']
+(DATA / 'negocios_sin_confirmar.json').write_text(json.dumps(dud, ensure_ascii=False, indent=0), encoding='utf8')
 (DATA / 'negocios.json').write_text(json.dumps(sal, ensure_ascii=False, indent=0), encoding='utf8')
 (DATA / 'negocios_descartados.json').write_text(json.dumps(sorted(desc, key=lambda r: (r['motivo'][:12], norm(r['nombre']))), ensure_ascii=False, indent=0), encoding='utf8')
 F = lambda r: r['fuente'].split('/')[0]
 fu = sorted({F(r) for r in sal})
-inf = dict(total=len(sal), por_fuente=dict(C(r['fuente'] for r in sal).most_common()), en_dos_fuentes=sum('tambien_en' in r and any(F(r) != t.split('/')[0] for t in r['tambien_en']) for r in sal), en_centro_comercial=dict(C(r['centro_comercial'] for r in sal if 'centro_comercial' in r).most_common()),
+G = lambda V: dict(C(re.sub(r' (el |desde |de )?\d{4}.*| desde fecha.*', '', r['respaldo']) for r in V).most_common())
+inf = dict(total=len(sal), sin_confirmar=len(dud), respaldo=G(sal), motivo_sin_confirmar=G(dud), por_fuente=dict(C(r['fuente'] for r in sal).most_common()), en_dos_fuentes=sum('tambien_en' in r and any(F(r) != t.split('/')[0] for t in r['tambien_en']) for r in sal), en_centro_comercial=dict(C(r['centro_comercial'] for r in sal if 'centro_comercial' in r).most_common()),
     categoria_y_fuente={c: {f: sum(r['categoria'] == c and F(r) == f for r in sal) for f in fu} for c, _ in C(r['categoria'] for r in sal).most_common()}, sin_direccion=sum(not r['direccion'] for r in sal),
     descartados=dict(C(re.sub(r'\(.*|".*|por \d+.*', '', d['motivo']).strip() for d in desc).most_common()), osm_sin_nombre=dict(sin_nombre), overture_en_zona=nov, foursquare_directo=fsq.exists(), umbral=UMBRAL)
 (DATA / 'informe_negocios.json').write_text(json.dumps(inf, ensure_ascii=False, indent=1), encoding='utf8')
