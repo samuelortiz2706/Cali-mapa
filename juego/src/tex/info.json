@@ -1,0 +1,132 @@
+[
+ {
+  "n": "asphalt_04",
+  "med": [
+   0.2344,
+   0.2187,
+   0.2069
+  ],
+  "m": 4.04,
+  "autor": "Jenelle van Heerden, Sergej Majboroda"
+ },
+ {
+  "n": "concrete_floor_worn_001",
+  "med": [
+   0.0869,
+   0.0879,
+   0.0827
+  ],
+  "m": 3.0,
+  "autor": "Dimitrios Savva, Rico Cilliers"
+ },
+ {
+  "n": "concrete_pavement",
+  "med": [
+   0.1743,
+   0.143,
+   0.1085
+  ],
+  "m": 1.8,
+  "autor": "Charlotte Baglioni"
+ },
+ {
+  "n": "leafy_grass",
+  "med": [
+   0.2338,
+   0.1721,
+   0.0752
+  ],
+  "m": 2.0,
+  "autor": "Charlotte Baglioni"
+ },
+ {
+  "n": "forrest_ground_01",
+  "med": [
+   0.148,
+   0.1243,
+   0.061
+  ],
+  "m": 2.0,
+  "autor": "Rob Tuytel"
+ },
+ {
+  "n": "dry_ground_01",
+  "med": [
+   0.1257,
+   0.1049,
+   0.0768
+  ],
+  "m": 4.0,
+  "autor": "Rob Tuytel"
+ },
+ {
+  "n": "pavement_06",
+  "med": [
+   0.1227,
+   0.0828,
+   0.0561
+  ],
+  "m": 1.8,
+  "autor": "Jan Martens"
+ },
+ {
+  "n": "brick_wall_003",
+  "med": [
+   0.277,
+   0.1874,
+   0.1236
+  ],
+  "m": 4.0,
+  "autor": "Rob Tuytel, Dimitrios Savva"
+ },
+ {
+  "n": "painted_plaster_wall",
+  "med": [
+   0.3939,
+   0.3544,
+   0.3399
+  ],
+  "m": 2.0,
+  "autor": "Amal Kumar"
+ },
+ {
+  "n": "clay_roof_tiles_02",
+  "med": [
+   0.2561,
+   0.0689,
+   0.0189
+  ],
+  "m": 2.5,
+  "autor": "Amal Kumar"
+ },
+ {
+  "n": "corrugated_iron_02",
+  "med": [
+   0.0831,
+   0.0816,
+   0.0684
+  ],
+  "m": 2.7,
+  "autor": "Jenelle van Heerden, Sergej Majboroda"
+ },
+ {
+  "n": "brushed_concrete",
+  "med": [
+   0.13,
+   0.1108,
+   0.0856
+  ],
+  "m": 2.5,
+  "autor": "Dario Barresi, Dimitrios Savva"
+ },
+ {
+  "n": "bark_brown_02",
+  "med": [
+   0.08,
+   0.0651,
+   0.0387
+  ],
+  "m": 1.0,
+  "autor": "Rob Tuytel"
+ }
+]
