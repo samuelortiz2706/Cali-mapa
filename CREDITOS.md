@@ -33,7 +33,7 @@ Texturas PBR de [Poly Haven](https://polyhaven.com), licencia **CC0 1.0**, reduc
 | [brushed_concrete](https://polyhaven.com/a/brushed_concrete) | Dario Barresi, Dimitrios Savva |
 | [bark_brown_02](https://polyhaven.com/a/bark_brown_02) | Rob Tuytel |
 
-Persona de base, esqueleto y pesos: [MakeHuman](https://github.com/makehumancommunity/makehuman), datos publicados como **CC0 1.0**.
+Persona de base, esqueleto y pesos: [MakeHuman](https://github.com/makehumancommunity/makehuman), datos publicados como **CC0 1.0**. El rostro del personaje principal se ajustó a fotos aportadas por la propia persona; las fotos originales no se incluyen. Los puntos de la cara se midieron con [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0), que no forma parte del juego.
 
 Relieve de los cerros: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/AWS). Incluye datos de SRTM y NASADEM (cortesía de USGS y NASA), y ETOPO1 (NOAA).
 

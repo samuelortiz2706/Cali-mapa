@@ -16,9 +16,9 @@ def tgt(n, w):
         if len(a) == 4 and a[0] != '#': V[int(a[0])] += w * np.array([float(x) for x in a[1:]])
 # personaje principal: rostro ancho y lleno, mandibula redonda, sonrisa abierta y cuerpo macizo, segun la foto de referencia
 RASGOS = {'caucasian-male-young': .72, 'african-male-young': .08, 'asian-male-young': .20, 'universal-male-young-averagemuscle-averageweight': .45, 'universal-male-young-averagemuscle-maxweight': .25, 'universal-male-young-maxmuscle-averageweight': .30,
-  'l-cheek-volume-incr': .35, 'r-cheek-volume-incr': .35, 'chin-width-incr': .25, 'chin-bones-incr': .25, 'head-square': .20, 'head-round': .35, 'head-fat-incr': .15, 'head-scale-horiz-incr': .15,
-  'nose-width2-incr': .20, 'nose-width3-incr': .25, 'nose-point-width-incr': .10, 'nose-scale-vert-incr': .15, 'nose-hump-decr': .25, 'mouth-scale-horiz-incr': .25, 'mouth-upperlip-volume-decr': .3, 'neck-scale-horiz-incr': .35, 'eyebrows-trans-down': .25,
-  'mouth-corner-puller': .62, 'mouth-parling': .34, 'mouth-upward-retraction': .08, 'mouth-angles-up': .20, 'mouth-lowerlip-volume-decr': .5, 'l-eye-corner2-up': .55, 'r-eye-corner2-up': .55, 'l-eye-scale-incr': .15, 'r-eye-scale-incr': .15, 'l-eye-bag-decr': .5, 'r-eye-bag-decr': .5, 'chin-prominent-incr': .25}
+  'neck-scale-horiz-incr': .35}
+# rasgos de la cabeza ajustados por minimos cuadrados a puntos medidos en la foto de frente
+RASGOS.update(json.load(open(RAIZ / 'tools/rostro.json')))
 for n, w in RASGOS.items(): tgt(n, w)
 sk = json.load(open(S / 'default.mhskel', encoding='utf8')); W = json.load(open(S / 'default_weights.mhw', encoding='utf8'))['weights']; J = {k: V[v].mean(0) for k, v in sk['joints'].items()}; B = sk['bones']
 H = [('cadera', None, 'spine05'), ('col1', 'cadera', 'spine04'), ('col2', 'col1', 'spine02'), ('cuello', 'col2', 'neck01'), ('cabeza', 'cuello', 'head')]
@@ -100,7 +100,7 @@ def dentro(f):
 piel = [f for f in cu if not all(i in ocu for i in f) and not all(i in pie_ for i in f) and not dentro(f)]
 col = np.ones((N0, 3)); pieza('piel', piel, V)
 idx = lambda f: sorted({i for q in f for i in q})
-def reduce_(X, f, meta):
+def reduce_(X, f, meta, quieto=()):
     """Colapsa aristas (cuadricas) sin crear vertices: se conservan pesos y normales originales. El borde queda fijo."""
     import heapq
     T = [t for q in f for t in ([(q[0], q[1], q[2])] + ([(q[0], q[2], q[3])] if len(q) == 4 else []))]; viva = [True] * len(T); de = collections.defaultdict(set); ar = collections.Counter(); Q = collections.defaultdict(lambda: np.zeros((4, 4)))
@@ -109,7 +109,7 @@ def reduce_(X, f, meta):
         n = nn(t); l = np.linalg.norm(n) + 1e-12; p = np.append(n / l, -(n / l) @ X[t[0]])
         for i in t: de[i].add(k); Q[i] += np.outer(p, p) * l
         for a, b in ((0, 1), (1, 2), (2, 0)): ar[frozenset((t[a], t[b]))] += 1
-    fijo = {i for e, c in ar.items() if c != 2 for i in e}; ver = collections.Counter(); h = []
+    fijo = {i for e, c in ar.items() if c != 2 for i in e} | set(quieto); ver = collections.Counter(); h = []
     def mete(a, b):
         if a in fijo: return
         v = np.append(X[b], 1); heapq.heappush(h, (float(v @ (Q[a] + Q[b]) @ v) + 1e-4 * float(((X[a] - X[b]) ** 2).sum()) + 2e-3 * float(np.abs(P[a] - P[b]).sum()), a, b, ver[a], ver[b]))
@@ -132,11 +132,13 @@ def reduce_(X, f, meta):
         del de[a]; Q[b] = Q[b] + Q[a]; ver[a] += 1; ver[b] += 1
         for j in vecs(b): mete(b, j); mete(j, b)
     return [t for t, v in zip(T, viva) if v]
-k_, f_, X_, n_, c_ = OUT[0]; OUT[0] = (k_, reduce_(X_, f_, 9600), X_, n_, c_)
+# parpados y labios se conservan completos
+_o = [V[idx([f for f, q in zip(F, gr) if q == g])].mean(0) for g in ('helper-l-eye', 'helper-r-eye')]; rasgo = [i for i in idx0 if ca[i] > .9 and V[i, 2] > cz + .3 and (min(((V[i, 0] - o[0]) / .24) ** 2 + ((V[i, 1] - o[1]) / .16) ** 2 for o in _o) < 1 or (V[i, 0] / .36) ** 2 + ((V[i, 1] - _o[0][1] + .76) / .16) ** 2 < 1)]; print('fijos', len(rasgo))
+k_, f_, X_, n_, c_ = OUT[0]; OUT[0] = (k_, reduce_(X_, f_, 8300, rasgo), X_, n_, c_)
 C1 = alisa(V, idx(camF), 7) + NB * .11; tor = np.clip(1 - np.abs(y - (cint - .1)) / 1.6, 0, 1)[:, None]; C1 += NB * .09 * tor; C1 += NB * (.06 * np.clip((bz - .1) * 2, 0, 1) * (br > .4))[:, None]
 P1 = alisa(V, idx(panF), 4) + NB * .13; baja = np.clip((cint - 1.2 - y) / 3.2, 0, 1)[:, None]; P1 += NB * .42 * baja * np.array([1, .25, 1])
 Z1 = alisa(V, idx(zapF), 22, .6) + NB * .15; Z1[:, 1] = np.maximum(Z1[:, 1], piso + .0)
-pieza('camisa', camF, C1); pieza('pantalon', panF, P1); H1 = alisa(V, idx(pelF), 3) + NB * .13; pieza('pelo', pelF, H1); pieza('ojo', ojos, V); pieza('pestana', pes, V); dien = [f for f, q in zip(F, gr) if q in ('helper-upper-teeth', 'helper-lower-teeth')]; pieza('diente', dien, V)
+pieza('camisa', camF, C1); pieza('pantalon', panF, P1); H1 = alisa(V, idx(pelF), 3) + NB * .13; pieza('pelo', pelF, H1); pieza('ojo', ojos, V); dien = [f for f, q in zip(F, gr) if q in ('helper-upper-teeth', 'helper-lower-teeth')]
 def zapato(s):
     a, t = pj[ix['pie' + s]], pj[ix['punta' + s]]; d = np.array([t[0] - a[0], 0, t[2] - a[2]]); d /= np.linalg.norm(d); lat = np.array([d[2], 0, -d[0]]); X, Q, w, tipo = [], [], [], []; nz, nt = 26, 22
     for i in range(nz + 1):
