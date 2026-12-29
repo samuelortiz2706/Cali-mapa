@@ -14,7 +14,12 @@ def tgt(n, w):
     for l in open(S / f'{n}.target', encoding='utf8'):
         a = l.split()
         if len(a) == 4 and a[0] != '#': V[int(a[0])] += w * np.array([float(x) for x in a[1:]])
-for n, w in (('caucasian-male-young', .45), ('african-male-young', .35), ('asian-male-young', .2), ('universal-male-young-averagemuscle-averageweight', 1)): tgt(n, w)
+# personaje principal: rostro ancho y lleno, mandibula redonda, sonrisa abierta y cuerpo macizo, segun la foto de referencia
+RASGOS = {'caucasian-male-young': .72, 'african-male-young': .08, 'asian-male-young': .20, 'universal-male-young-averagemuscle-averageweight': .45, 'universal-male-young-averagemuscle-maxweight': .25, 'universal-male-young-maxmuscle-averageweight': .30,
+  'l-cheek-volume-incr': .35, 'r-cheek-volume-incr': .35, 'chin-width-incr': .25, 'chin-bones-incr': .25, 'head-square': .20, 'head-round': .35, 'head-fat-incr': .15, 'head-scale-horiz-incr': .15,
+  'nose-width2-incr': .20, 'nose-width3-incr': .25, 'nose-point-width-incr': .10, 'nose-scale-vert-incr': .15, 'nose-hump-decr': .25, 'mouth-scale-horiz-incr': .25, 'mouth-upperlip-volume-decr': .3, 'neck-scale-horiz-incr': .35, 'eyebrows-trans-down': .25,
+  'mouth-corner-puller': .62, 'mouth-parling': .34, 'mouth-upward-retraction': .08, 'mouth-angles-up': .20, 'mouth-lowerlip-volume-decr': .5, 'l-eye-corner2-up': .55, 'r-eye-corner2-up': .55, 'l-eye-scale-incr': .15, 'r-eye-scale-incr': .15, 'l-eye-bag-decr': .5, 'r-eye-bag-decr': .5, 'chin-prominent-incr': .25}
+for n, w in RASGOS.items(): tgt(n, w)
 sk = json.load(open(S / 'default.mhskel', encoding='utf8')); W = json.load(open(S / 'default_weights.mhw', encoding='utf8'))['weights']; J = {k: V[v].mean(0) for k, v in sk['joints'].items()}; B = sk['bones']
 H = [('cadera', None, 'spine05'), ('col1', 'cadera', 'spine04'), ('col2', 'col1', 'spine02'), ('cuello', 'col2', 'neck01'), ('cabeza', 'cuello', 'head')]
 for s, m in (('I', 'L'), ('D', 'R')): H += [(f'clav{s}', 'col2', f'clavicle.{m}'), (f'brazo{s}', f'clav{s}', f'upperarm01.{m}'), (f'ante{s}', f'brazo{s}', f'lowerarm01.{m}'), (f'mano{s}', f'ante{s}', f'wrist.{m}'), (f'dedos{s}', f'mano{s}', f'finger3-1.{m}'), (f'dedob{s}', f'dedos{s}', f'finger3-2.{m}'), (f'pulgar{s}', f'mano{s}', f'finger1-2.{m}'), (f'muslo{s}', 'cadera', f'upperleg01.{m}'), (f'pierna{s}', f'muslo{s}', f'lowerleg01.{m}'), (f'pie{s}', f'pierna{s}', f'foot.{m}'), (f'punta{s}', f'pie{s}', f'toe3-1.{m}')]
@@ -60,22 +65,22 @@ def lon(i, a, b): q = pj[ix[b]] - pj[ix[a]]; return ((V[i] - pj[ix[a]]) @ q) / (
 bz = np.array([max(lon(i, 'brazoI', 'anteI'), 0) if V[i, 0] > 0 else max(lon(i, 'brazoD', 'anteD'), 0) for i in range(N0)]); cint = pj[ix['cadera'], 1] + .55; cue = pj[ix['cuello'], 1]
 def region(c): return [f for f in cu if all(c(i) for i in f)]
 camF = region(lambda i: y[i] > cint - 1.45 and ca[i] < .93 and an[i] < .45 and not (br[i] > .5 and bz[i] > .80) and y[i] < cue + .75)
-panF = region(lambda i: y[i] < cint + .15 and pi[i] < .8 and br[i] + an[i] < .1); zapF = region(lambda i: pi[i] > .25 and y[i] < piso + 1.05)
+panF = region(lambda i: y[i] < cint + .15 and y[i] > piso + 5.0 and br[i] + an[i] < .1); zapF = region(lambda i: pi[i] > .25 and y[i] < piso + 1.05)
 idx0 = {i for f in cu for i in f}; cab = pj[ix['cabeza']]; ctop = y[[i for f in cu for i in f]].max(); cz = V[[i for i in range(13380) if y[i] > ctop - 1.6]][:, 2].mean()
 _c = [i for i in idx0 if ca[i] > .8]; _e = max(_c, key=lambda i: V[i, 0]); ore = np.array([V[_e, 1], V[_e, 2]]) # oreja
 def linea_pelo(i): # dm por dentro del borde del pelo; el shader usa la misma funcion en metros
-    d = V[i, 2] - cz; h = ctop - y[i]; a = min(1, max(0, (.50 - d) / .35)); b = min(1, max(0, (-.05 - d) / .45)); L = .60 + .62 * a * a * (3 - 2 * a) + .45 * b * b * (3 - 2 * b)
+    d = V[i, 2] - cz; h = ctop - y[i]; a = min(1, max(0, (.50 - d) / .35)); b = min(1, max(0, (-.05 - d) / .45)); L = .60 + .62 * a * a * (3 - 2 * a) + .80 * b * b * (3 - 2 * b)
     o = 9 if abs(V[i, 0]) < .5 else np.hypot((y[i] - ore[0] + .02) / 1.15, V[i, 2] - ore[1] - .02) - .34
     return min(L - h, o)
 pelF = region(lambda i: ca[i] > .6 and linea_pelo(i) > -.18)
 idx = lambda f: sorted({i for q in f for i in q})
-OUT = []; K = dict(piel=0, camisa=1, pantalon=2, zapato=3, pelo=4, ojo=5, pestana=6, suela=7)
+OUT = []; K = dict(piel=0, camisa=1, pantalon=2, zapato=3, pelo=4, ojo=5, pestana=6, suela=7, diente=8)
 def pieza(k, f, X, col=None):
     OUT.append((K[k], f, X, normales(X, f), col))
 ocu = set()
 tapa = lambda i: (camb(i) or panb(i) or (ca[i] > .6 and linea_pelo(i) > .2) or pi[i] > .55)
 def camb(i): return i in S_c and y[i] > cint - .7 and y[i] < cue - .75 and not (br[i] > .5 and bz[i] > .42)
-def panb(i): return y[i] < cint + .05 and y[i] > piso + 1.05 and br[i] + an[i] < .1
+def panb(i): return y[i] < cint + .05 and y[i] > piso + 6.3 and br[i] + an[i] < .1
 S_c = {i for q in camF for i in q}
 def interior(f): # caras de piel tapadas por la ropa, con margen en los bordes
     v = {i for q in f for i in q}; b = {i for q in cu if tuple(q) not in S_ for i in q} & v; return v - b
@@ -127,11 +132,11 @@ def reduce_(X, f, meta):
         del de[a]; Q[b] = Q[b] + Q[a]; ver[a] += 1; ver[b] += 1
         for j in vecs(b): mete(b, j); mete(j, b)
     return [t for t, v in zip(T, viva) if v]
-k_, f_, X_, n_, c_ = OUT[0]; OUT[0] = (k_, reduce_(X_, f_, 11300), X_, n_, c_)
+k_, f_, X_, n_, c_ = OUT[0]; OUT[0] = (k_, reduce_(X_, f_, 9600), X_, n_, c_)
 C1 = alisa(V, idx(camF), 7) + NB * .11; tor = np.clip(1 - np.abs(y - (cint - .1)) / 1.6, 0, 1)[:, None]; C1 += NB * .09 * tor; C1 += NB * (.06 * np.clip((bz - .1) * 2, 0, 1) * (br > .4))[:, None]
-P1 = alisa(V, idx(panF), 4) + NB * .13; baja = np.clip((piso + 4.2 - y) / 4, 0, 1)[:, None]; P1 += NB * .16 * baja
+P1 = alisa(V, idx(panF), 4) + NB * .13; baja = np.clip((cint - 1.2 - y) / 3.2, 0, 1)[:, None]; P1 += NB * .42 * baja * np.array([1, .25, 1])
 Z1 = alisa(V, idx(zapF), 22, .6) + NB * .15; Z1[:, 1] = np.maximum(Z1[:, 1], piso + .0)
-pieza('camisa', camF, C1); pieza('pantalon', panF, P1); H1 = alisa(V, idx(pelF), 3) + NB * .13; pieza('pelo', pelF, H1); pieza('ojo', ojos, V); pieza('pestana', pes, V)
+pieza('camisa', camF, C1); pieza('pantalon', panF, P1); H1 = alisa(V, idx(pelF), 3) + NB * .13; pieza('pelo', pelF, H1); pieza('ojo', ojos, V); pieza('pestana', pes, V); dien = [f for f, q in zip(F, gr) if q in ('helper-upper-teeth', 'helper-lower-teeth')]; pieza('diente', dien, V)
 def zapato(s):
     a, t = pj[ix['pie' + s]], pj[ix['punta' + s]]; d = np.array([t[0] - a[0], 0, t[2] - a[2]]); d /= np.linalg.norm(d); lat = np.array([d[2], 0, -d[0]]); X, Q, w, tipo = [], [], [], []; nz, nt = 26, 22
     for i in range(nz + 1):
@@ -162,4 +167,9 @@ O = np.array([0, piso, 0]); vs = (np.array(vs) - O) * esc; pj = (pj - O) * esc; 
 b = b''.join([(vs * 10000).round().astype('<i2').tobytes(), (np.array(ns) * 127).round().astype('i1').tobytes(), np.array(ks, 'u1').tobytes(), np.array(bi, 'u1').tobytes(), np.array(bw, 'u1').tobytes()]); b += b'\0' * (len(b) % 2) + np.array(I, '<u2').tobytes()
 R = RAIZ / 'juego/src/datos'; (R / 'persona.bin').write_bytes(b)
 json.dump(dict(nv=len(vs), ni=len(I), huesos=[[h[0], ix[h[1]] if h[1] else -1, [round(float(x), 4) for x in q]] for h, q in zip(H, pj)], oreja=[round(float((ore[0] - piso) * esc), 4), round(float(ore[1] * esc), 4)], cz=round(float(cz * esc), 4), ojo=[round(float(x), 4) for x in (V[[i for f in ojos for i in f]].mean(0) - O) * esc], ojos=[[round(float(x), 4) for x in (V[idx([f for f, q in zip(F, gr) if q == g])].mean(0) - O) * esc] for g in ('helper-l-eye', 'helper-r-eye')]), open(R / 'persona.json', 'w'))
+cr = np.concatenate([V[idx(piel)], H1[idx(pelF)]])
+for h in (.0, .02, .04, .06, .08, .10, .12):
+    q = cr[np.abs((ctop - cr[:, 1]) * esc - h) < .008]
+    if len(q): print('corte', h, 'x', round(np.abs(q[:, 0]).max() * esc, 4), 'z', round(q[:, 2].min() * esc, 4), round(q[:, 2].max() * esc, 4))
+bo = V[idx(dien)]; print('dientes', len(dien), (bo.min(0) - O) * esc, (bo.max(0) - O) * esc)
 print('vertices', len(vs), 'triangulos', len(I) // 3, {n: len(f) for n, f in (('piel', piel), ('camisa', camF), ('pantalon', panF), ('zapato', zapF), ('pelo', pelF))}, 'MB', len(b) / 1e6); print({h[0]: q.round(2).tolist() for h, q in zip(H, pj)})
