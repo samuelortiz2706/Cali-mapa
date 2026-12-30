@@ -5,6 +5,8 @@ export const hex = (h: string): Col => { const c = new T.Color(h); return [c.r, 
 export const K = { LISO: 0, MURO: 1, SUELO: 2, VIDRIO: 3, LUZ: 4, AGUA: 5, PINTURA: 6, METAL: 7, CUARTO: 8 };
 /** Capas de textura (tex/info.json). */
 export const C = { ASF: 0, CON: 1, AND: 2, PAS: 3, BOS: 4, TIE: 5, ADO: 6, LAD: 7, EST: 8, TEJ: 9, ZIN: 10, HOR: 11, COR: 12 };
+/** Normales y colores a 4 componentes: Direct3D no tiene formatos de 3 bytes y convertirlos en el controlador causa tirones. */
+export const n4 = (n: number[]) => { const k = n.length / 3, a = new Int8Array(k * 4); for (let i = 0; i < k; i++) { a[i * 4] = Math.round(n[i * 3] * 127); a[i * 4 + 1] = Math.round(n[i * 3 + 1] * 127); a[i * 4 + 2] = Math.round(n[i * 3 + 2] * 127); } return new T.BufferAttribute(a, 4, true); };
 /** Acumulador de geometria: todo un chunk acaba en una sola llamada de dibujo. */
 export class Malla {
   p: number[] = []; n: number[] = []; u: number[] = []; c: number[] = []; d: number[] = []; w: number[] = []; i: number[] = [];
@@ -48,7 +50,7 @@ export class Malla {
   geo() {
     const g = new T.BufferGeometry(), f = (n: string, a: number[], s: number) => g.setAttribute(n, new T.BufferAttribute(new Float32Array(a), s));
     f('position', this.p, 3); f('uv', this.u, 2); f('color', this.c, 3); f('dat', this.d, 3); f('ven', this.w, 2);
-    g.setAttribute('normal', new T.BufferAttribute(Int8Array.from(this.n, q => Math.round(q * 127)), 3, true));
+    g.setAttribute('normal', n4(this.n));
     g.setIndex(this.p.length / 3 > 65535 ? new T.BufferAttribute(new Uint32Array(this.i), 1) : new T.BufferAttribute(new Uint16Array(this.i), 1)); g.computeBoundingSphere(); return g;
   }
   get vacia() { return !this.i.length; }
