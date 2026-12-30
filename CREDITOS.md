@@ -37,9 +37,10 @@ Persona de base, esqueleto y pesos: [MakeHuman](https://github.com/makehumancomm
 
 Relieve de los cerros: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/AWS). Incluye datos de SRTM y NASADEM (cortesía de USGS y NASA), y ETOPO1 (NOAA).
 
-Motor: [Three.js](https://threejs.org), licencia MIT. Árboles, postes, vehículos, letreros y shaders: hechos para este proyecto por código.
+Motor: [Three.js](https://threejs.org), licencia MIT. Reducción de mallas de las motos lejanas: [meshoptimizer](https://github.com/zeux/meshoptimizer), licencia MIT. Árboles, postes, vehículos, letreros y shaders: hechos para este proyecto por código.
 
 ## Qué es dato real y qué es aproximado
 
 - **Real:** trazado de vías, huella y altura de edificios, nombre y ubicación de negocios, zonas verdes, canchas y su deporte, parqueaderos, porterías, talanqueras, reductores y torres eléctricas.
 - **Aproximado:** los datos no traen fachadas, colores, balcones, ventanas ni interiores. El juego los genera por código según el uso, el tamaño y la altura de cada edificio. También son genéricos los puestos de cada parqueadero, el color de las canchas duras, las canecas y los cables entre postes. Un local sin letrero es un edificio comercial del que no hay un negocio confirmado.
+- **Vehículos estacionados:** los parqueaderos son reales; qué vehículo hay en cada puesto, su color y su placa son inventados. La aceleración, el frenado y el agarre son valores de juego, no de ficha técnica.
