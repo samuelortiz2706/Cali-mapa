@@ -41,7 +41,9 @@ Motor: [Three.js](https://threejs.org), licencia MIT. Reducción de mallas de la
 
 Fotos de Wikimedia Commons con licencia abierta. Se usaron para mirar formas, materiales y colores; ninguna foto va dentro del juego. No se usó Google Maps.
 
-El estilo general de los barrios (colores, tejas, rejas, setos, zócalos, garajes) está inspirado en recorridos a ojo por Google Street View, imágenes de 2019 en su mayoría. No se guardó, copió ni calcó ninguna imagen, y no se anotaron datos de ningún edificio. El espacio de cada antejardín sale del mapa abierto; la reja, el color y el garaje de cada casa son aproximados y no corresponden a la casa real.
+El estilo general de los barrios (colores, tejas, rejas, setos, zócalos, garajes) está inspirado en recorridos a ojo por Google Street View, imágenes de 2019 en su mayoría. No se guardó, copió ni calcó ninguna imagen, y no se anotaron datos de ningún edificio, salvo los dos sitios que siguen. El espacio de cada antejardín sale del mapa abierto; la reja, el color y el garaje de cada casa son aproximados y no corresponden a la casa real.
+
+La unidad El Parque y el edificio de Smart Fit y Dollarcity se modelaron por código a partir de dos capturas de Google Street View que aportó el autor del proyecto, usadas como referencia de formas, medidas aproximadas, colores y textos. Las capturas no se incluyen en el repositorio ni en el juego, y ninguna textura sale de ellas. Los nombres se escribieron con letra común, sin copiar los logotipos; las marcas son de sus dueños.
 
 | Edificio | Foto | Autoría | Licencia |
 |---|---|---|---|
@@ -58,6 +60,7 @@ El estilo general de los barrios (colores, tejas, rejas, setos, zócalos, garaje
 
 - **Real:** trazado de vías, huella y altura de edificios, nombre y ubicación de negocios, zonas verdes, canchas y su deporte, parqueaderos, porterías, talanqueras, reductores y torres eléctricas.
 - **Aproximado:** los datos no traen fachadas, colores, balcones, ventanas ni interiores. El juego los genera por código según el uso, el tamaño y la altura de cada edificio, salvo los edificios de la tabla anterior, que siguen una foto real. También son genéricos los puestos de cada parqueadero, el color de las canchas duras, las canecas y los cables entre postes. Un local sin letrero es un edificio comercial del que no hay un negocio confirmado.
+- **El Parque y Smart Fit:** el frente sigue las capturas de referencia; las medidas se estimaron a ojo. Los costados y la parte de atrás no se ven en ellas y son aproximados. Los ocho bloques de El Parque se unificaron en cuatro pisos, como los que se ven.
 - **Vehículos estacionados:** los parqueaderos son reales; qué vehículo hay en cada puesto, su color y su placa son inventados. La aceleración, el frenado y el agarre son valores de juego, no de ficha técnica.
 - **Puentes:** los datos dicen qué vías son puente, pero no su altura. La altura se calcula: 5,4 m libres donde cruzan otra vía. Las columnas y escaleras se ponen por código.
 - **Objetos corridos:** los semáforos, paraderos y torres eléctricas que el dato dejaba sobre la calzada se corren al sitio libre más cercano. Tres paraderos sin espacio libre no se dibujan.

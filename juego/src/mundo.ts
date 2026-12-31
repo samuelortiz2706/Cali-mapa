@@ -3,6 +3,7 @@ import datos from './datos/mundo.json';
 import fachadas from './datos/fachadas.json';
 import { Malla, K, C, hex, type Col } from './malla';
 import { matMundo, encadena, U } from './material';
+import { HECHOS, sitio } from './sitios';
 import { barrio, jardin, dibujaJardin } from './jardin';
 export const D: any = datos;
 export const CAT: Record<string, [string, string, string]> = { // fondo, texto, toldo
@@ -40,7 +41,7 @@ export function techoTeja(m: Malla, R: any, al: number, col: Col, vuelo = .55) {
   for (const [s0, t0, s1, t1] of [[-L, -W, L, -W], [L, -W, L, W], [L, W, -L, W], [-L, W, -L, -W]]) m.quad([P(s0, t0, b - .14), P(s1, t1, b - .14), P(s1, t1, b + .02), P(s0, t0, b + .02)]);
 }
 export function edificioSimple(m: Malla, e: Edif) {
-  const s = estilo(e), capa = s.lad ? C.LAD : C.EST;
+  const s = estilo(e), capa = s.lad ? C.LAD : C.EST; if (HECHOS.includes(s.foto)) { for (const _ of sitio(m, e, s.foto, false)); return; }
   if (e.u === 'cubierta' || e.u === 'mio') { // techo sobre columnas
     m.usa(K.LISO, C.ZIN, hex(e.u === 'mio' ? '#9fb4c4' : '#c9cdd0')); const h = Math.max(3.2, Math.min(e.h, 6)); m.plano(e.r, h + .35); m.borde(e.r[0], h, h + .35); m.usa(K.METAL, 0, hex('#7d8588')); const r = e.r[0], n = r.length / 2; for (let i = 0; i < n; i += Math.max(1, Math.floor(n / 10))) { const x = r[i * 2] / 100, y = -r[i * 2 + 1] / 100, a = s.R; const dx = a.cx - x, dy = -a.cy - y, l = Math.hypot(dx, dy) || 1; m.tubo(x + dx / l * .8, 0, y + dy / l * .8, .13, .13, h, 8, false); } return;
   }

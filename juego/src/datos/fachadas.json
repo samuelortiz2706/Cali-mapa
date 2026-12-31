@@ -101,5 +101,195 @@
    }
   ],
   "alto": 4.2
+ },
+ {
+  "nombre": "Smart Fit y Dollarcity",
+  "p": [
+   395,
+   3430
+  ],
+  "tipo": "smart",
+  "lad": false,
+  "color": "#e9e8e4",
+  "alto": 13,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2025"
+   }
+  ]
+ },
+ {
+  "nombre": "Portería de El Parque",
+  "p": [
+   558.7,
+   3398.5
+  ],
+  "tipo": "porteria",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 2.75,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   564.7,
+   3420.5
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   584.2,
+   3419.0
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   596.3,
+   3420.2
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   576.9,
+   3430.3
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   594.1,
+   3401.7
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   617.5,
+   3398.1
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   629.3,
+   3413.6
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
+ },
+ {
+  "nombre": "El Parque, bloque",
+  "p": [
+   633.4,
+   3424.1
+  ],
+  "tipo": "parque",
+  "lad": true,
+  "color": "#9a6450",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Foto de referencia aportada por el autor",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019"
+   }
+  ]
  }
 ]

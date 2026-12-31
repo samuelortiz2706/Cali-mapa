@@ -1,5 +1,6 @@
 import { D } from './mundo';
 import { azar, edif, jardinDe } from './mundo';
+import { ES_SMART, solidos } from './sitios';
 import ante from './datos/antejardines.json';
 import X from './datos/extras.json';
 /** Mundo solido en planta: segmentos (muros, barandas) y circulos (arboles, postes) en una rejilla, mas la altura del suelo. */
@@ -18,11 +19,12 @@ export const enCalzada = (x: number, y: number, m = 0) => (gv.get(K(Math.floor(x
 const EL: number[] = []; // tramos elevados: ax, ay, bx, by, ha, hb, ancho
 const cerca = (m: Map<number, number[]>, x: number, y: number) => m.get(K(Math.floor(x / G), Math.floor(y / G))) ?? [];
 export function construyeFisica() {
-  for (const k in D.ch) for (const id of D.ch[k].e) { const e = D.ed[id], r = e[0][0], n = r.length, h = e[1] / 10; if (e[4] > 0) continue; if (e[2] === 'cubierta' || e[2] === 'mio') { let cx = 0, cy = 0; for (let i = 0; i < n; i += 2) { cx += r[i] / 100; cy += r[i + 1] / 100; } cx /= n / 2; cy /= n / 2; const m = n / 2; for (let i = 0; i < m; i += Math.max(1, Math.floor(m / 10))) { const x = r[i * 2] / 100, y = r[i * 2 + 1] / 100, l = Math.hypot(cx - x, cy - y) || 1; poste(x + (cx - x) / l * .8, y + (cy - y) / l * .8, .15); } continue; } for (const a of e[0]) for (let i = 0; i < a.length; i += 2) { const j = (i + 2) % a.length; muro(a[i] / 100, a[i + 1] / 100, a[j] / 100, a[j + 1] / 100, -2, h); } }
+  for (const k in D.ch) for (const id of D.ch[k].e) { const e = D.ed[id], r = e[0][0], n = r.length, h = e[1] / 10; if (e[4] > 0) continue; if (e[2] === 'cubierta' || e[2] === 'mio') { let cx = 0, cy = 0; for (let i = 0; i < n; i += 2) { cx += r[i] / 100; cy += r[i + 1] / 100; } cx /= n / 2; cy /= n / 2; const m = n / 2; for (let i = 0; i < m; i += Math.max(1, Math.floor(m / 10))) { const x = r[i * 2] / 100, y = r[i * 2 + 1] / 100, l = Math.hypot(cx - x, cy - y) || 1; poste(x + (cx - x) / l * .8, y + (cy - y) / l * .8, .15); } continue; } for (const a of e[0]) for (let i = 0; i < a.length; i += 2) { const j = (i + 2) % a.length; if (id === ES_SMART && i > 2) break; muro(a[i] / 100, a[i + 1] / 100, a[j] / 100, a[j + 1] / 100, -2, h); } }
   D.arb.forEach(([x, y]: any, i: number) => { if (!enVia(x, y, .1)) poste(x, y, .24 + azar(i * 7.7) * .08); }); D.luz.forEach(([x, y]: any) => { if (!enVia(x, y, .1)) poste(x, y, .16); });
   for (const p of D.pun) if ((p.t === 'semaforo' || p.t === 'cruce_semaforo') && p.ux !== undefined && p.q) poste(p.q[0], p.q[1], .12);
   for (const [x, y, ux, uy, a, t, pie] of X.por as number[][]) { if (t === 1) { const w = a / 2 + .3; poste(x + uy * w, y - ux * w, .2); continue; } if (t === 2) continue; const w = (pie ? .75 : a / 2) + .18; for (const s of [-w, w]) poste(x - uy * s, y + ux * s, .2); }
   for (const [x, y] of X.tor as number[][]) for (const a of [-3, 3]) for (const b of [-3, 3]) poste(x + a, y + b, .3);
+  { const { M, Q } = solidos(); for (const q of M) muro(q[0], q[1], q[2], q[3], q[4], q[5]); for (const q of Q) poste(q[0], q[1], q[2], q[3]); }
   for (const k in ante) { const J = jardinDe(edif(+k)); if (!J) continue; for (const [a, f, c, g] of [...J.s, ...(J.G && J.t !== 'abierto' ? [[J.g0, J.d - .05, J.g1, J.d - .05]] : [])]) { const p = J.P(a, f), q = J.P(c, g); muro(p[0], p[1], q[0], q[1], -1, J.alto); } }
   for (const [, p] of D.mur) for (let i = 0; i + 3 < p.length; i += 2) muro(p[i], p[i + 1], p[i + 2], p[i + 3], -1, 2.1);
   for (const v of D.ele) for (let i = 0; i + 1 < v.h.length; i++) { const a = v.a / 2, x0 = v.p[i * 2], y0 = v.p[i * 2 + 1], x1 = v.p[i * 2 + 2], y1 = v.p[i * 2 + 3]; mete(ge, EL.length / 7, Math.min(x0, x1) - a, Math.min(y0, y1) - a, Math.max(x0, x1) + a, Math.max(y0, y1) + a); EL.push(x0, y0, x1, y1, v.h[i], v.h[i + 1], v.a); }

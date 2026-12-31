@@ -1,9 +1,10 @@
 import { Malla, K, C, hex, type Col } from './malla';
 import { dibujaJardin } from './jardin';
+import { HECHOS, sitio } from './sitios';
 import { azar, jardinDe, estilo, techoTeja, edificioSimple, type Edif } from './mundo';
 const BLA = hex('#d9d7d0'), ALU = hex('#3b3f42'), HOR = hex('#b9b5ac'), ACE = ['#a5735f', '#8b9790', '#b89a72', '#7c868e', '#8c7263', '#cfc0a2', '#858a76', '#a7a29a'].map(hex);
 /** Marco local de un tramo de fachada: s a lo largo, h altura, f hacia fuera. */
-class Tramo {
+export class Tramo {
   l: number; ux: number; uz: number; nx: number; nz: number; constructor(public m: Malla, public ax: number, public az: number, bx: number, bz: number) { this.l = Math.hypot(bx - ax, bz - az); this.ux = (bx - ax) / this.l; this.uz = (bz - az) / this.l; this.nx = -this.uz; this.nz = this.ux; }
   p(s: number, h: number, f = 0) { return [this.ax + this.ux * s + this.nx * f, h, this.az + this.uz * s + this.nz * f]; }
   rec(s0: number, s1: number, h0: number, h1: number, f = 0) { if (s1 - s0 > .005 && h1 - h0 > .005) this.m.quad([this.p(s0, h0, f), this.p(s1, h0, f), this.p(s1, h1, f), this.p(s0, h1, f)], s0, h0); }
@@ -71,7 +72,7 @@ function* deFoto(m: Malla, e: Edif, s: ReturnType<typeof estilo>, fino: boolean)
 }
 /** Edificio con volumen real. niv 0: cerca, con marcos, rejas y barandas. niv 1: misma fachada con pocos triangulos. Cede el paso en cada lado para no trabar el juego. */
 export function* edificioDetalle(m: Malla, e: Edif, letr: any[], niv: number): Generator<void> {
-  const s = estilo(e); if (['cubierta', 'mio', 'tanque'].includes(e.u) || e.mn > 0) { edificioSimple(m, e); return; } if (s.foto && s.R) { yield* deFoto(m, e, s, niv === 0); return; } if (s.grande) { yield* grande(m, e, s, niv === 0, letr); return; }
+  const s = estilo(e); if (['cubierta', 'mio', 'tanque'].includes(e.u) || e.mn > 0) { edificioSimple(m, e); return; } if (HECHOS.includes(s.foto)) { yield* sitio(m, e, s.foto, niv === 0); return; } if (s.foto && s.R) { yield* deFoto(m, e, s, niv === 0); return; } if (s.grande) { yield* grande(m, e, s, niv === 0, letr); return; }
   const capa = s.lad ? C.LAD : C.EST, com = COM.includes(e.u) || letr.length > 0, casa = s.casa && !com, cinta = CINTA.includes(e.u), igl = e.u === 'iglesia', muro = () => m.usa(K.LISO, capa, s.col), zoc: Col = [s.col[0] * .62, s.col[1] * .6, s.col[2] * .58], J = jardinDe(e), zo: Col = casa && s.ba.zoc ? s.ba.zoc : zoc, zh = casa && s.ba.zh ? s.ba.zh : .32, mar = azar(e.id * 2.2) < .55 ? ALU : BLA, vb = azar(e.id * 5.3) < .4, H = s.piso, N = s.pisos; let puerta = false; if (J) dibujaJardin(m, e, J, s.ba, azar, niv); const reV = s.ba.reja[Math.floor(azar(e.id * 7.7) * s.ba.reja.length)];
   const ac: Col = s.lad ? hex('#ddd3bf') : ACE[Math.floor(azar(e.id * 6.7) * ACE.length)], conAc = !casa && !igl && azar(e.id * 8.3) < .55, muroA = () => m.usa(K.LISO, C.EST, ac), pAc = 2 + Math.floor(azar(e.id * 1.7) * 3);
   const r = e.r[0], lados = r.length / 2, per = r.reduce((a, _, i) => i % 2 ? a : a + Math.hypot(r[(i + 2) % r.length] - r[i], r[(i + 3) % r.length] - r[i + 1]) / 100, 0), simple = per * N > 1300, muchas = per / s.ancho * N > 170;
