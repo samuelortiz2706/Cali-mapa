@@ -293,6 +293,25 @@
   ]
  },
  {
+  "nombre": "Portería de las torres de ladrillo",
+  "p": [
+   535.0,
+   3394.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a5624c",
+  "alto": 3.3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
   "nombre": "Portón de Asturias",
   "p": [
    421.7,
@@ -502,7 +521,7 @@
   ]
  },
  {
-  "nombre": "Torres de ladrillo de la Calle 18",
+  "nombre": "El Parque II",
   "p": [
    528.1,
    3429.9
@@ -521,7 +540,7 @@
   ]
  },
  {
-  "nombre": "Torres de ladrillo de la Calle 18",
+  "nombre": "El Parque II",
   "p": [
    512.4,
    3411.0
@@ -540,7 +559,7 @@
   ]
  },
  {
-  "nombre": "Torres de ladrillo de la Calle 18",
+  "nombre": "El Parque II",
   "p": [
    489.8,
    3415.4
@@ -1851,7 +1870,7 @@
   ]
  },
  {
-  "nombre": "Acceso de las torres de ladrillo",
+  "nombre": "Acceso de El Parque II",
   "p": [
    501.0,
    3435.8
@@ -1946,15 +1965,15 @@
   ]
  },
  {
-  "nombre": "Portería de las torres de ladrillo",
+  "nombre": "Portería de El Parque II",
   "p": [
-   535.0,
-   3394.8
+   530.7,
+   3403.7
   ],
   "tipo": "cuadra",
   "lad": false,
   "color": "#a5624c",
-  "alto": 3.3,
+  "alto": 3.7,
   "foto": [
    {
     "archivo": "Estilo descrito a ojo desde la calle",

@@ -1,7 +1,7 @@
 import { D } from './mundo';
 import { azar, edif, jardinDe } from './mundo';
 import { ES_SMART, solidos } from './sitios';
-import { solidosCuadras } from './cuadras';
+import { PISOS, solidosCuadras } from './cuadras';
 import ante from './datos/antejardines.json';
 import X from './datos/extras.json';
 /** Mundo solido en planta: segmentos (muros, barandas) y circulos (arboles, postes) en una rejilla, mas la altura del suelo. */
@@ -57,6 +57,7 @@ const HZ = [0, .15, .19, -.55], celda = (i: number, j: number) => { const ci = M
 /** Altura del suelo bajo un punto; z es la altura actual, para distinguir el puente de lo que pasa por debajo. */
 export function suelo(x: number, y: number, z: number) {
   const u = x * RES - .5, v = y * RES - .5, i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, a = HZ[celda(i, j)], b = HZ[celda(i + 1, j)], c = HZ[celda(i, j + 1)], d = HZ[celda(i + 1, j + 1)]; let h = (a * (1 - f) + b * f) * (1 - g) + (c * (1 - f) + d * f) * g;
+  for (const p of PISOS) { const dx = x - p.a, dy = y - p.b, s = dx * p.ux + dy * p.uy, f = dx * p.uy - dy * p.ux; if (s >= -.02 && s <= p.l && f >= p.f0 && f <= p.f1) h = Math.max(h, p.h0 + (p.h1 - p.h0) * Math.max(0, s) / p.l + .01); }
   // donde se cruzan dos rampas manda la que tiene su eje mas cerca, para no saltar de una a otra
   let mj = 9, he = 0, hay = false, bajo = -9; for (const k of cerca(ge, x, y)) { const o = k * 7, [q, t] = pt(x, y, EL[o], EL[o + 1], EL[o + 2], EL[o + 3]), a = EL[o + 6] / 2; if (q > a + .05) continue; const e = EL[o + 4] + (EL[o + 5] - EL[o + 4]) * t; if (e >= z + .75) continue; if (e > z - .9) { if (q / a < mj) { mj = q / a; he = e; hay = true; } } else bajo = Math.max(bajo, e); }
   if (hay) return he > .02 ? he + .03 : h; return bajo > .02 ? Math.max(h, bajo + .03) : h;
