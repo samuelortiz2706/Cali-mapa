@@ -68,3 +68,10 @@ La cuadrícula 0,0 (Calle 16 a Cañaverales, Carrera 66 a Carrera 68) se modeló
 - **Puentes:** los datos dicen qué vías son puente, pero no su altura. La altura se calcula: 5,4 m libres donde cruzan otra vía. Las columnas y escaleras se ponen por código.
 - **Objetos corridos:** los semáforos, paraderos y torres eléctricas que el dato dejaba sobre la calzada se corren al sitio libre más cercano. Tres paraderos sin espacio libre no se dibujan.
 - **Taxi, bus, patrulla, moto de policía y pistola:** diseño propio, sin copiar una marca.
+
+## Animaciones
+
+Caminar y correr se animaron por código en `juego/src/pasos.ts`. Los ángulos de cada pose se midieron a ojo sobre dos videos de referencia; no se descargó ni se incluyó ningún cuadro ni archivo de animación de ellos:
+
+- Correr: "Best Run Cycle Reference for Animation", de Önay Günkut (YouTube).
+- Caminar: "Walk Cycle Animation Reference | Athletic Male", de Endless Reference (YouTube).
