@@ -3,14 +3,15 @@ import { Malla, K, C, hex, type Col } from './malla';
 import { Tramo, poli } from './detalle';
 import { azar, mE, mS, type Edif } from './mundo';
 import { encadena, U } from './material';
+import { cuadra } from './cuadras';
 import S from './datos/sitios.json';
 /** Sitios hechos a medida con las fotos de referencia del autor: la unidad El Parque y el edificio de Smart Fit y Dollarcity. Modelos y letras propios; ninguna foto va dentro del juego. */
 type P2 = number[];
 const LADR = hex('#9a6450'), LAD2 = hex('#875544'), CON = hex('#a39d92'), BLA = hex('#e9e8e4'), NEG = hex('#1d2022'), GRI = hex('#85858a'), GOS = hex('#5f6064'), ALU = hex('#b9bcbc'), AMA = hex('#e0b21c'), VER = hex('#25443a'), VID: Col = [.20, .27, .32], CUB = hex('#7d766c');
-export const HECHOS = ['smart', 'parque', 'porteria'];
+export const HECHOS = ['smart', 'parque', 'porteria', 'cuadra'];
 /** Ladrillo a su tamano real: la textura general trae piezas mas grandes. */
-const menudo = (m: Malla, i0: number) => { for (let i = i0; i < m.p.length / 3; i++) if (m.d[i * 3 + 1] === C.LAD && m.d[i * 3] === K.LISO) { m.u[i * 2] *= 1.9; m.u[i * 2 + 1] *= 1.9; } };
-export function* sitio(m: Malla, e: Edif, t: string, fino: boolean): Generator<void> { let i = m.p.length / 3; for (const _ of t === 'smart' ? smart(m, e, fino) : t === 'parque' ? parque(m, e, fino) : porteria(m, fino)) { menudo(m, i); i = m.p.length / 3; yield; } menudo(m, i); }
+export const menudo = (m: Malla, i0: number) => { for (let i = i0; i < m.p.length / 3; i++) if (m.d[i * 3 + 1] === C.LAD && m.d[i * 3] === K.LISO) { m.u[i * 2] *= 1.9; m.u[i * 2 + 1] *= 1.9; } };
+export function* sitio(m: Malla, e: Edif, t: string, fino: boolean): Generator<void> { let i = m.p.length / 3; for (const _ of t === 'smart' ? smart(m, e, fino) : t === 'parque' ? parque(m, e, fino) : t === 'cuadra' ? cuadra(m, e, fino) : porteria(m, fino)) { menudo(m, i); i = m.p.length / 3; yield; } menudo(m, i); }
 const tr = (m: Malla, a: P2, b: P2) => new Tramo(m, a[0], -a[1], b[0], -b[1]);
 const barras = (m: Malla, t: Tramo, s0: number, s1: number, h0: number, h1: number, f: number, paso: number, r: number) => { const n = Math.max(1, Math.round((s1 - s0) / paso)); for (let i = 0; i <= n; i++) { const c = t.p(s0 + (s1 - s0) * i / n, h0, f); m.tubo(c[0], h0, c[2], r, r, h1 - h0, 3, false); } };
 
@@ -134,10 +135,10 @@ function frenteSmart(m: Malla) {
 const REM = 14.5, AV = RECTA - 17.5, MAT = [2, 7, 12, 19, 25, 30.5, 36, 39.5, 43, 46.5].map(d => Math.min(LT - 1.2, d)), ROJA: P2[] = [[FR[0][0] + 4.8, FR[0][1] - .5], [FR[0][0] + 4.3, FR[0][1] - 5.0]];
 
 /* ---------------------------------------------------------------- Letreros con letra propia */
-function tela(w: number, h: number, f: (g: CanvasRenderingContext2D) => void) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; f(g); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
-const mat = (t: T.Texture, luz: number, alfa: boolean) => encadena(new T.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, roughness: .5, transparent: alfa, depthWrite: !alfa, alphaTest: alfa ? .02 : 0, polygonOffset: alfa, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), q => { q.uniforms.uNoche = U.uNoche; q.fragmentShader = 'uniform float uNoche;\n' + q.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance*=uNoche*${luz.toFixed(2)};`); }, 'sitio' + luz);
+export function tela(w: number, h: number, f: (g: CanvasRenderingContext2D) => void) { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle'; f(g); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
+export const mat = (t: T.Texture, luz: number, alfa: boolean) => encadena(new T.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, roughness: .5, transparent: alfa, depthWrite: !alfa, alphaTest: alfa ? .02 : 0, polygonOffset: alfa, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }), q => { q.uniforms.uNoche = U.uNoche; q.fragmentShader = 'uniform float uNoche;\n' + q.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance*=uNoche*${luz.toFixed(2)};`); }, 'sitio' + luz);
 /** Lamina que sigue una lista de puntos [x, y] entre dos alturas, vista desde afuera (de izquierda a derecha). */
-function lamina(P: P2[], h0: number, h1: number, m: T.Material, dos = false) {
+export function lamina(P: P2[], h0: number, h1: number, m: T.Material, dos = false) {
   const p: number[] = [], n: number[] = [], u: number[] = [], ix: number[] = [], l = [0]; for (let i = 1; i < P.length; i++) l.push(l[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); P.forEach((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], k = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / k, ny = -(b[0] - a[0]) / k; for (const h of [0, 1]) { p.push(q[0], h ? h1 : h0, -q[1]); n.push(nx, 0, -ny); u.push(l[i] / l[l.length - 1], h); } if (i) { const o = i * 2 - 2; ix.push(o, o + 2, o + 3, o, o + 3, o + 1); } });
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setIndex(ix); if (dos) m.side = T.DoubleSide; const o = new T.Mesh(g, m); o.receiveShadow = true; return o;
 }

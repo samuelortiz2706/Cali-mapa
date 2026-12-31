@@ -1,6 +1,7 @@
 import { D } from './mundo';
 import { azar, edif, jardinDe } from './mundo';
 import { ES_SMART, solidos } from './sitios';
+import { solidosCuadras } from './cuadras';
 import ante from './datos/antejardines.json';
 import X from './datos/extras.json';
 /** Mundo solido en planta: segmentos (muros, barandas) y circulos (arboles, postes) en una rejilla, mas la altura del suelo. */
@@ -24,7 +25,7 @@ export function construyeFisica() {
   for (const p of D.pun) if ((p.t === 'semaforo' || p.t === 'cruce_semaforo') && p.ux !== undefined && p.q) poste(p.q[0], p.q[1], .12);
   for (const [x, y, ux, uy, a, t, pie] of X.por as number[][]) { if (t === 1) { const w = a / 2 + .3; poste(x + uy * w, y - ux * w, .2); continue; } if (t === 2) continue; const w = (pie ? .75 : a / 2) + .18; for (const s of [-w, w]) poste(x - uy * s, y + ux * s, .2); }
   for (const [x, y] of X.tor as number[][]) for (const a of [-3, 3]) for (const b of [-3, 3]) poste(x + a, y + b, .3);
-  { const { M, Q } = solidos(); for (const q of M) muro(q[0], q[1], q[2], q[3], q[4], q[5]); for (const q of Q) poste(q[0], q[1], q[2], q[3]); }
+  { const { M, Q } = solidos(); for (const q of [...M, ...solidosCuadras()]) muro(q[0], q[1], q[2], q[3], q[4], q[5]); for (const q of Q) poste(q[0], q[1], q[2], q[3]); }
   for (const k in ante) { const J = jardinDe(edif(+k)); if (!J) continue; for (const [a, f, c, g] of [...J.s, ...(J.G && J.t !== 'abierto' ? [[J.g0, J.d - .05, J.g1, J.d - .05]] : [])]) { const p = J.P(a, f), q = J.P(c, g); muro(p[0], p[1], q[0], q[1], -1, J.alto); } }
   for (const [, p] of D.mur) for (let i = 0; i + 3 < p.length; i += 2) muro(p[i], p[i + 1], p[i + 2], p[i + 3], -1, 2.1);
   for (const v of D.ele) for (let i = 0; i + 1 < v.h.length; i++) { const a = v.a / 2, x0 = v.p[i * 2], y0 = v.p[i * 2 + 1], x1 = v.p[i * 2 + 2], y1 = v.p[i * 2 + 3]; mete(ge, EL.length / 7, Math.min(x0, x1) - a, Math.min(y0, y1) - a, Math.max(x0, x1) + a, Math.max(y0, y1) + a); EL.push(x0, y0, x1, y1, v.h[i], v.h[i + 1], v.a); }

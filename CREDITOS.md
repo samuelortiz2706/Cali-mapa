@@ -45,6 +45,8 @@ El estilo general de los barrios (colores, tejas, rejas, setos, zócalos, garaje
 
 La unidad El Parque y el edificio de Smart Fit y Dollarcity se modelaron por código a partir de dos capturas de Google Street View que aportó el autor del proyecto, usadas como referencia de formas, medidas aproximadas, colores y textos. Las capturas no se incluyen en el repositorio ni en el juego, y ninguna textura sale de ellas. Los nombres se escribieron con letra común, sin copiar los logotipos; las marcas son de sus dueños.
 
+La cuadrícula 0,0 (Calle 16 a Cañaverales, Carrera 66 a Carrera 68) se modeló por código mirando las vistas de calle más recientes de Google Street View como inspiración: Calle 18, Carrera 66 y Carrera 68 de julio de 2019; Calle 16 entre diciembre de 2018 y diciembre de 2022; y algunas vistas de usuarios de 2026. No se descargó ni se incluyó ninguna imagen, y ninguna textura sale de ellas. Los estilos y medidas a ojo están escritos en `tools/18_cuadra_00.py`.
+
 | Edificio | Foto | Autoría | Licencia |
 |---|---|---|---|
 | Coliseo Alberto León Betancur | [Coliseo UV 3.JPG](https://commons.wikimedia.org/wiki/File%3AColiseo_UV_3.JPG) | Sahaquiel9102 | CC BY-SA 3.0 |
@@ -61,6 +63,7 @@ La unidad El Parque y el edificio de Smart Fit y Dollarcity se modelaron por có
 - **Real:** trazado de vías, huella y altura de edificios, nombre y ubicación de negocios, zonas verdes, canchas y su deporte, parqueaderos, porterías, talanqueras, reductores y torres eléctricas.
 - **Aproximado:** los datos no traen fachadas, colores, balcones, ventanas ni interiores. El juego los genera por código según el uso, el tamaño y la altura de cada edificio, salvo los edificios de la tabla anterior, que siguen una foto real. También son genéricos los puestos de cada parqueadero, el color de las canchas duras, las canecas y los cables entre postes. Un local sin letrero es un edificio comercial del que no hay un negocio confirmado.
 - **El Parque y Smart Fit:** el frente sigue las capturas de referencia; las medidas se estimaron a ojo. Los costados y la parte de atrás no se ven en ellas y son aproximados. Los ocho bloques de El Parque se unificaron en cuatro pisos, como los que se ven.
+- **Cuadrícula 0,0:** la planta de los edificios sale de los datos abiertos; pisos, colores, balcones, cerramientos, portones y letreros son aproximados, hechos a ojo. Dos torres de ladrillo de la Calle 18 y el salón comunal de Prados de Mallorca no están en los datos abiertos: su ubicación y su planta se estimaron cruzando vistas. Las fachadas que no dan a la calle son supuestas. Se quitaron las casetas de menos de 3 m que los datos ponían sobre el andén de la Carrera 66, donde solo hay reja.
 - **Vehículos estacionados:** los parqueaderos son reales; qué vehículo hay en cada puesto, su color y su placa son inventados. La aceleración, el frenado y el agarre son valores de juego, no de ficha técnica.
 - **Puentes:** los datos dicen qué vías son puente, pero no su altura. La altura se calcula: 5,4 m libres donde cruzan otra vía. Las columnas y escaleras se ponen por código.
 - **Objetos corridos:** los semáforos, paraderos y torres eléctricas que el dato dejaba sobre la calzada se corren al sitio libre más cercano. Tres paraderos sin espacio libre no se dibujan.

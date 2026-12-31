@@ -291,5 +291,1677 @@
     "fecha": "2019"
    }
   ]
+ },
+ {
+  "nombre": "Portón de Asturias",
+  "p": [
+   421.7,
+   3303.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portón de Asturias",
+  "p": [
+   443.4,
+   3300.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portón de Asturias",
+  "p": [
+   427.7,
+   3292.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portón de Asturias",
+  "p": [
+   428.5,
+   3318.6
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Conjunto de la Calle 16",
+  "p": [
+   430.7,
+   3387.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Prados de Mallorca",
+  "p": [
+   497.4,
+   3279.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.5,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Prados de Mallorca",
+  "p": [
+   502.6,
+   3290.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.5,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Prados de Zaragoza",
+  "p": [
+   479.6,
+   3386.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Prados de Zaragoza",
+  "p": [
+   477.1,
+   3374.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Prados de Zaragoza",
+  "p": [
+   516.7,
+   3372.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 13.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torres de ladrillo de la Calle 18",
+  "p": [
+   528.1,
+   3429.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#9c6a55",
+  "alto": 24.3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torres de ladrillo de la Calle 18",
+  "p": [
+   506.2,
+   3414.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#9c6a55",
+  "alto": 24.3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torres de ladrillo de la Calle 18",
+  "p": [
+   486.6,
+   3414.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#9c6a55",
+  "alto": 24.3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Senderos del Limonar",
+  "p": [
+   650.9,
+   3229.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 24.5,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Edificio de la Carrera 66",
+  "p": [
+   677.9,
+   3354.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#c3ae8e",
+  "alto": 21.5,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   391.0,
+   3587.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 14,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   534.2,
+   3570.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   522.2,
+   3617.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   521.4,
+   3605.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   431.6,
+   3562.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   433.5,
+   3575.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   489.8,
+   3566.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Torremolinos",
+  "p": [
+   490.1,
+   3554.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#d9d1ba",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   577.5,
+   3574.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   614.7,
+   3585.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   586.2,
+   3542.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   616.3,
+   3545.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   656.8,
+   3534.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   666.8,
+   3578.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bloque de ladrillo",
+  "p": [
+   651.2,
+   3414.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#93604e",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bloque de ladrillo",
+  "p": [
+   652.9,
+   3404.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#93604e",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   554.5,
+   3304.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   556.5,
+   3344.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   565.8,
+   3344.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   580.3,
+   3320.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   581.3,
+   3311.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   577.7,
+   3279.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   598.2,
+   3277.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   592.4,
+   3302.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   600.6,
+   3317.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   605.2,
+   3339.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   607.1,
+   3266.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas de franja azul",
+  "p": [
+   551.6,
+   3273.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   629.2,
+   3292.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   650.1,
+   3302.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   650.2,
+   3289.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   670.2,
+   3294.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   676.4,
+   3264.6
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   680.5,
+   3292.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   690.5,
+   3293.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   686.9,
+   3306.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   681.6,
+   3332.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Casas blancas de la Carrera 68",
+  "p": [
+   660.8,
+   3335.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 5.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   413.4,
+   3502.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   445.1,
+   3497.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   476.6,
+   3492.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   520.5,
+   3486.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   538.6,
+   3486.0
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   539.0,
+   3500.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   522.8,
+   3501.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   497.5,
+   3505.6
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   518.0,
+   3513.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   519.7,
+   3530.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   537.7,
+   3527.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   539.1,
+   3516.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   448.0,
+   3513.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   441.6,
+   3527.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   460.8,
+   3539.6
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   465.0,
+   3524.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   414.0,
+   3546.6
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Bosques de la Hacienda",
+  "p": [
+   425.4,
+   3516.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#96624e",
+  "alto": 6.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Salón comunal",
+  "p": [
+   396.6,
+   3321.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#dfdeda",
+  "alto": 6.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Salón comunal",
+  "p": [
+   376.0,
+   3306.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#dfdeda",
+  "alto": 6.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "La Hacienda, frente a la Calle 16",
+  "p": [
+   262.1,
+   3271.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#b5826a",
+  "alto": 14,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "La Hacienda, frente a la Calle 16",
+  "p": [
+   269.7,
+   3314.4
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#b5826a",
+  "alto": 14,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "La Hacienda, frente a la Calle 16",
+  "p": [
+   272.5,
+   3370.6
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#b5826a",
+  "alto": 14,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "La Hacienda, frente a la Calle 16",
+  "p": [
+   273.8,
+   3402.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#b5826a",
+  "alto": 14,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   686.2,
+   3608.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   687.0,
+   3619.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   686.7,
+   3497.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   690.6,
+   3518.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Cañaverales",
+  "p": [
+   691.5,
+   3530.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#ddd3bd",
+  "alto": 10.6,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Acceso de las torres de ladrillo",
+  "p": [
+   501.0,
+   3435.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Salón comunal de Prados de Mallorca",
+  "p": [
+   522.3,
+   3315.7
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#b09a78",
+  "alto": 7.3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Zathura Fútbol 5",
+  "p": [
+   579.1,
+   3513.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 3.7,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portería de Cañaverales",
+  "p": [
+   569.3,
+   3603.5
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 3.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portería de Prados de Zaragoza",
+  "p": [
+   531.2,
+   3351.3
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 3.1,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Muro de Prados de Zaragoza",
+  "p": [
+   528.6,
+   3328.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a8745c",
+  "alto": 3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
  }
 ]
