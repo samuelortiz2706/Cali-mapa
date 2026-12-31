@@ -11,8 +11,6 @@
 
 `data/mapa.json` deriva de OpenStreetMap: si se distribuye la base de datos, debe ir bajo ODbL.
 
-.
-
 ## Modelos y texturas
 
 Texturas PBR de [Poly Haven](https://polyhaven.com), licencia **CC0 1.0**, reducidas a 1024 px:
@@ -33,14 +31,34 @@ Texturas PBR de [Poly Haven](https://polyhaven.com), licencia **CC0 1.0**, reduc
 | [brushed_concrete](https://polyhaven.com/a/brushed_concrete) | Dario Barresi, Dimitrios Savva |
 | [bark_brown_02](https://polyhaven.com/a/bark_brown_02) | Rob Tuytel |
 
-Persona de base, esqueleto y pesos: [MakeHuman](https://github.com/makehumancommunity/makehuman), datos publicados como **CC0 1.0**. El rostro del personaje principal se ajustó a fotos aportadas por la propia persona; las fotos originales no se incluyen. Los puntos de la cara se midieron con [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0), que no forma parte del juego.
+Personaje principal, peatones, conductores y policías. Persona de base, esqueleto y pesos: [MakeHuman](https://github.com/makehumancommunity/makehuman), datos publicados como **CC0 1.0**. El rostro del personaje principal se ajustó a fotos aportadas por la propia persona; las fotos originales no se incluyen. Los puntos de la cara se midieron con [MediaPipe](https://github.com/google-ai-edge/mediapipe) (Apache 2.0), que no forma parte del juego.
 
 Relieve de los cerros: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/AWS). Incluye datos de SRTM y NASADEM (cortesía de USGS y NASA), y ETOPO1 (NOAA).
 
 Motor: [Three.js](https://threejs.org), licencia MIT. Reducción de mallas de las motos lejanas: [meshoptimizer](https://github.com/zeux/meshoptimizer), licencia MIT. Árboles, postes, vehículos, letreros y shaders: hechos para este proyecto por código.
 
+## Fotos de referencia de fachadas
+
+Fotos de Wikimedia Commons con licencia abierta. Se usaron para mirar formas, materiales y colores; ninguna foto va dentro del juego. No se usó Google Maps.
+
+El estilo general de los barrios (colores, tejas, rejas, setos, zócalos, garajes) está inspirado en recorridos a ojo por Google Street View, imágenes de 2019 en su mayoría. No se guardó, copió ni calcó ninguna imagen, y no se anotaron datos de ningún edificio. El espacio de cada antejardín sale del mapa abierto; la reja, el color y el garaje de cada casa son aproximados y no corresponden a la casa real.
+
+| Edificio | Foto | Autoría | Licencia |
+|---|---|---|---|
+| Coliseo Alberto León Betancur | [Coliseo UV 3.JPG](https://commons.wikimedia.org/wiki/File%3AColiseo_UV_3.JPG) | Sahaquiel9102 | CC BY-SA 3.0 |
+| Coliseo Alberto León Betancur | [Coliseo UV 6.JPG](https://commons.wikimedia.org/wiki/File%3AColiseo_UV_6.JPG) | Sahaquiel9102 | CC BY-SA 3.0 |
+| Biblioteca Mario Carvajal | [Biblioteca Mario Carvajal.jpg](https://commons.wikimedia.org/wiki/File%3ABiblioteca_Mario_Carvajal.jpg) | Sahaquiel9102 | CC BY-SA 4.0 |
+| Herbario CUVC | [CUVC 1.jpg](https://commons.wikimedia.org/wiki/File%3ACUVC_1.jpg) | Sahaquiel9102 | CC BY-SA 3.0 |
+| Herbario CUVC | [CUVC 2.jpg](https://commons.wikimedia.org/wiki/File%3ACUVC_2.jpg) | Sahaquiel9102 | CC BY-SA 3.0 |
+| Auditorio 5 | [Auditorio 5.jpg](https://commons.wikimedia.org/wiki/File%3AAuditorio_5.jpg) | Johano Kintero Sanktakruc | CC BY-SA 3.0 |
+| Centro Deportivo Universitario | [Sede CDU 02.JPG](https://commons.wikimedia.org/wiki/File%3ASede_CDU_02.JPG) | Akire gatuna | CC BY-SA 4.0 |
+| Bloques de apartamentos en ladrillo (vigas de concreto a la vista) | [Conjunto Residencias Asturias.jpg](https://commons.wikimedia.org/wiki/File:Conjunto_Residencias_Asturias.jpg) | Mfrancoavellaneda | CC BY-SA 4.0 |
+
 ## Qué es dato real y qué es aproximado
 
 - **Real:** trazado de vías, huella y altura de edificios, nombre y ubicación de negocios, zonas verdes, canchas y su deporte, parqueaderos, porterías, talanqueras, reductores y torres eléctricas.
-- **Aproximado:** los datos no traen fachadas, colores, balcones, ventanas ni interiores. El juego los genera por código según el uso, el tamaño y la altura de cada edificio. También son genéricos los puestos de cada parqueadero, el color de las canchas duras, las canecas y los cables entre postes. Un local sin letrero es un edificio comercial del que no hay un negocio confirmado.
+- **Aproximado:** los datos no traen fachadas, colores, balcones, ventanas ni interiores. El juego los genera por código según el uso, el tamaño y la altura de cada edificio, salvo los edificios de la tabla anterior, que siguen una foto real. También son genéricos los puestos de cada parqueadero, el color de las canchas duras, las canecas y los cables entre postes. Un local sin letrero es un edificio comercial del que no hay un negocio confirmado.
 - **Vehículos estacionados:** los parqueaderos son reales; qué vehículo hay en cada puesto, su color y su placa son inventados. La aceleración, el frenado y el agarre son valores de juego, no de ficha técnica.
+- **Puentes:** los datos dicen qué vías son puente, pero no su altura. La altura se calcula: 5,4 m libres donde cruzan otra vía. Las columnas y escaleras se ponen por código.
+- **Objetos corridos:** los semáforos, paraderos y torres eléctricas que el dato dejaba sobre la calzada se corren al sitio libre más cercano. Tres paraderos sin espacio libre no se dibujan.
+- **Taxi, bus, patrulla, moto de policía y pistola:** diseño propio, sin copiar una marca.

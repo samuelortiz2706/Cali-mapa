@@ -1,0 +1,105 @@
+[
+ {
+  "nombre": "Coliseo Alberto León Betancur",
+  "p": [
+   -305.8,
+   629.6
+  ],
+  "tipo": "coliseo",
+  "lad": false,
+  "color": "#d09a35",
+  "foto": [
+   {
+    "archivo": "File:Coliseo UV 3.JPG",
+    "autor": "Sahaquiel9102",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2012-04-11"
+   },
+   {
+    "archivo": "File:Coliseo UV 6.JPG",
+    "autor": "Sahaquiel9102",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2012-04-11"
+   }
+  ]
+ },
+ {
+  "nombre": "Biblioteca Mario Carvajal",
+  "p": [
+   -381.4,
+   1195.3
+  ],
+  "tipo": "biblioteca",
+  "lad": false,
+  "color": "#9a958a",
+  "foto": [
+   {
+    "archivo": "File:Biblioteca Mario Carvajal.jpg",
+    "autor": "Sahaquiel9102",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "2015-05-05 14:56:03"
+   }
+  ]
+ },
+ {
+  "nombre": "Herbario CUVC",
+  "p": [
+   -382.4,
+   1297.2
+  ],
+  "tipo": "herbario",
+  "lad": false,
+  "color": "#eceeec",
+  "foto": [
+   {
+    "archivo": "File:CUVC 1.jpg",
+    "autor": "Sahaquiel9102",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2011-08-25"
+   },
+   {
+    "archivo": "File:CUVC 2.jpg",
+    "autor": "Sahaquiel9102",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2011-08-25"
+   }
+  ]
+ },
+ {
+  "nombre": "Auditorio 5",
+  "p": [
+   -189.7,
+   1047.9
+  ],
+  "tipo": "auditorio",
+  "lad": true,
+  "color": "#a86a52",
+  "foto": [
+   {
+    "archivo": "File:Auditorio 5.jpg",
+    "autor": "Johano Kintero Sanktakruc",
+    "licencia": "CC BY-SA 3.0",
+    "fecha": "2011-09-20"
+   }
+  ]
+ },
+ {
+  "nombre": "Centro Deportivo Universitario",
+  "p": [
+   -208.8,
+   525.0
+  ],
+  "tipo": "",
+  "lad": true,
+  "color": "#a05a4c",
+  "foto": [
+   {
+    "archivo": "File:Sede CDU 02.JPG",
+    "autor": "Akire gatuna",
+    "licencia": "CC BY-SA 4.0",
+    "fecha": "Taken on 19 January "
+   }
+  ],
+  "alto": 4.2
+ }
+]

@@ -48,13 +48,15 @@ def ani(g, m=.3):
         if q.is_empty or q.area < m: continue
         o.append([[round(c * 100) for p in r.coords[:-1] for c in p[:2]] for r in [q.exterior, *q.interiors] if r is q.exterior or Polygon(r).area > .2])
     return o
-a0, b0, a1, b1 = Z.bounds; ch = {}
+# las vias que salen del limite llevan su suelo y un borde, para que no queden lineas pintadas sobre pasto
+Zs = unary_union([Z] + [v['g'].buffer(v['a'] / 2 + 6) for v in V if not Z.contains(v['g'])]); prepare(Zs)
+a0, b0, a1, b1 = Zs.bounds; ch = {}
 cen = collections.Counter(); arb, luz = [], []
 sep_tot = []
 def bloque(i, j):
     rnd = random.Random(i * 1009 + j); arb = []; cen = collections.Counter()
     if True:
-        B = box(i * T, j * T, i * T + T, j * T + T); L = B.intersection(Z)
+        B = box(i * T, j * T, i * T + T, j * T + T); L = B.intersection(Zs)
         if L.is_empty: return None
         W = B.buffer(30); vs = [motp[k] for k in tv.query(W, 'intersects')]; S = collections.defaultdict(list)
         por = {c: unary_union([v['cin'] for v in vs if clase(v) == c]) for c in ('asfalto', 'concreto', 'tierra')}
@@ -233,6 +235,26 @@ _f = {i for i, _ in fuera}
 for c in ch.values(): c['e'] = [i for i in c['e'] if i not in _f]
 json.dump([dict(id=M['edificios'][i]['id'], motivo=m, area_m2=round(_ed[i].area / 1e4)) for i, m in fuera], open(RAIZ / 'data/edificios_descartados.json', 'w', encoding='utf8'), indent=1, ensure_ascii=False)
 print('huellas descartadas', collections.Counter(m for _, m in fuera))
+# ---------- objetos fuera de la calzada ----------
+_vc = [v['g'].buffer(v['a'] / 2) for v in V if base(v) in PR or v['t'] == 'service']; _tv = STRtree(_vc)
+libre_de = lambda x, y, r: not len(_tv.query(Point(x, y).buffer(r), 'intersects')) and not len(te.query(Point(x, y).buffer(r), 'intersects'))
+_n = len(arb); arb = [a for a in arb if libre_de(a[0], a[1], .35)]; print('arboles quitados de la calzada o de edificios', _n - len(arb)); _sin = collections.Counter()
+_vp = [v for v in V if base(v) in PR]; _tp = STRtree([v['g'] for v in _vp])
+for p in M['puntos']:
+    x, y = p['p']; q = None
+    if p['t'] in ('semaforo', 'cruce_semaforo') and 'ux' in p:
+        s = -1 if p['u'] < 0 else 1; ux, uy = p['ux'] * s, p['uy'] * s # si el nodo esta en el centro del cruce, el poste retrocede por su via hasta la esquina
+        q = min(((b * .5 + o + (3 if l < 0 else 0), [round(x - ux * b + uy * o * l, 2), round(y - uy * b - ux * o * l, 2)]) for b in range(0, 26, 2) for k in range(8) for l in (1, -1) for o in [p['w'] / 2 + .7 + k * .6] if libre_de(x - ux * b + uy * o * l, y - uy * b - ux * o * l, .3)), default=(0, None))[1]
+    elif p['t'] == 'paradero':
+        v = _vp[_tp.nearest(Point(x, y))]; c = v['g'].interpolate(v['g'].project(Point(x, y))); d = math.dist((c.x, c.y), (x, y)); i = v['g'].project(Point(x, y)); a, b = v['g'].interpolate(max(0, i - 1)), v['g'].interpolate(i + 1); l = math.dist((a.x, a.y), (b.x, b.y)) or 1; nx, ny = (b.y - a.y) / l, -(b.x - a.x) / l # derecha de la via
+        if d > .3 and (x - c.x) * nx + (y - c.y) * ny < 0: nx, ny = -nx, -ny
+        for k in range(24):
+            o = max(d, v['a'] / 2 + 1.7) + k * .4
+            if libre_de(c.x + nx * o, c.y + ny * o, 1.25): q = [round(c.x + nx * o, 2), round(c.y + ny * o, 2), round(-nx, 3), round(-ny, 3)]; break
+    else: continue
+    if q: p['q'] = q
+    else: _sin[p['t']] += 1
+print('sin lugar libre, no se dibujan', dict(_sin))
 D = dict(meta=M['meta'], t=T, zona=M['zona'], ch=ch, ed=eds, let=let, dir=dirs, arb=arb, luz=luz,
     pun=[{k: q for k, q in p.items() if k not in ('id', 'e')} for p in M['puntos'] if p['t'] in ('semaforo', 'cruce_semaforo', 'paradero', 'porteria', 'reductor', 'torre_electrica', 'pare', 'camara', 'banca')],
     mur=[[l['t'], l['p']] for l in M['lineas'] if l['t'] in ('muro', 'reja')], bar=[[b['n'], b['r'][0]] for b in M['barrios']], mio=M['mio'],

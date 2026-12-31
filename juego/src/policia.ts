@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { choca, rayo, suelo } from './fisica';
+import { D } from './mundo';
 import { busca, cercanas, desplaza, enArista, POLICIA, tramoDe, type Arista } from './red';
 import type { Flota, Mando, Veh } from './vehiculos';
 import type { Trafico } from './trafico';
@@ -47,13 +48,15 @@ export class Policia {
     if (!u.fuera) { if (this.visto && d < 17 && w < 2 && uj < 1.5 && u.tb < 0) { u.fuera = true; u.tb = 3; Object.assign(u.m, { gas: 0, dir: 0, mano: true }); const a = v.quien; for (const s of v.t.moto ? [1] : [-1, 1]) { const p = this.ge.baja(v, s, v.t.moto ? 12 : 9); p.asp = s < 0 && a ? a.asp : p.asp; p.poli = true; p.est = 'poli'; u.ofi.push(p); } } return; }
     Object.assign(u.m, { gas: 0, dir: 0, mano: true }); const vuelve = !this.nivel || (j.veh && uj > 4 && d > 14) || d > 48; let lis = true; for (let i = u.ofi.length - 1; i >= 0; i--) { const p = u.ofi[i]; if (p.est !== 'poli') { lis = false; continue; } const dj = Math.hypot(j.x - p.x, j.y - p.y); if (vuelve) { if (this.f.dist(v, p.x, p.y) < .9 || (u.tb < -7)) { this.ge.quita(p); u.ofi.splice(i, 1); } else { this.ge.hacia(p, v.x, v.y, 4.6, dt); lis = false; } } else { const db = j.veh ? this.f.dist(j.veh, p.x, p.y) : dj - .45; this.ge.hacia(p, j.x, j.y, db < .45 ? 0 : dj < 2.5 ? 2.8 : 5.0, dt); if (dj < 1.6) p.r += ang(Math.atan2(j.y - p.y, j.x - p.x) - p.r) * Math.min(1, dt * 8); if (db < 1 && Math.abs(p.z - j.z) < 1.2 && (j.veh ? uj < 1.3 : true)) this.ira = 2; } } if (!vuelve) u.tb = 0; if (lis && !u.ofi.length) { u.fuera = false; u.tb = 2; }
   }
-  detiene() { const j = this.j; this.preso = .01; this.detenidos++; void j; }
+  detiene() { this.preso = .01; this.detenidos++; }
+  /** Se quedo sin vida: despierta en la clinica real mas cercana. */
+  herido = false; hiere() { if (this.preso) return; this.herido = true; this.preso = .01; }
   libera() {
-    const j = this.j, v = j.veh; for (const u of [...this.l]) this.baja(u, true); this.calor = this.nivel = this.agarra = 0; this.visto = false; const c = [...POLICIA].sort((a, b) => Math.hypot(a[1] - j.x, a[2] - j.y) - Math.hypot(b[1] - j.x, b[2] - j.y))[0]; if (v) { v.vx = v.vy = v.w = 0; this.j.sale(); }
-    const e = tramoDe(c[1], c[2])?.e; let ok = false; if (e) for (let i = 0; i < 40 && !ok; i++) { const s = Math.min(e.L, i * 2), P = enArista(e, s, e.a / 2 + 1.2); if (!choca(P[0], P[1], .3, .1, 1.7).length && !this.f.cerca(P[0], P[1]).some(q => this.f.dist(q, P[0], P[1]) < .5)) { j.pon(P[0], P[1], P[3]); ok = true; } } if (!ok) j.aCalle(c[1], c[2]); j.z = suelo(j.x, j.y, .5); j.dice(`Quedaste libre junto a: ${c[0]}`);
+    const j = this.j, v = j.veh; for (const u of [...this.l]) this.baja(u, true); this.calor = this.nivel = this.agarra = 0; this.visto = false; const c = [...(this.herido ? CLINICAS : POLICIA)].sort((a, b) => Math.hypot(a[1] - j.x, a[2] - j.y) - Math.hypot(b[1] - j.x, b[2] - j.y))[0]; if (v) { v.vx = v.vy = v.w = 0; this.j.sale(); }
+    const e = tramoDe(c[1], c[2])?.e; let ok = false; if (e) for (let i = 0; i < 40 && !ok; i++) { const s = Math.min(e.L, i * 2), P = enArista(e, s, e.a / 2 + 1.2); if (!choca(P[0], P[1], .3, .1, 1.7).length && !this.f.cerca(P[0], P[1]).some(q => this.f.dist(q, P[0], P[1]) < .5)) { j.pon(P[0], P[1], P[3]); ok = true; } } if (!ok) j.aCalle(c[1], c[2]); j.z = suelo(j.x, j.y, .5); j.dice(this.herido ? `Te atendieron en: ${c[0]}` : `Quedaste libre junto a: ${c[0]}`);
   }
   paso(dt: number, cam: T.Camera) {
-    if (this.preso) { const a = this.preso; this.preso += dt; if (a < 2.2 && this.preso >= 2.2) this.libera(); if (this.preso > 3.4) this.preso = 0; }
+    if (this.preso) { const a = this.preso; this.preso += dt; if (a < 2.2 && this.preso >= 2.2) this.libera(); if (this.preso > 3.4) { this.preso = 0; this.herido = false; } }
     const j = this.j; if (!this.nivel && !this.l.length) return; this.crono -= dt; this.ira = Math.max(0, this.ira - 1);
     if (this.nivel) { const alc = 70 + this.nivel * 12; this.visto = !this.preso && (this.l.some(u => this.ve(u.v.x, u.v.y, u.v.z, alc) || u.ofi.some(p => p.est === 'poli' && this.ve(p.x, p.y, p.z, 50))) || this.tf.l.some(a => a.v.t.k === 'PATRULLA' && this.ve(a.v.x, a.v.y, a.v.z, 60))); this.espera += dt; if (this.visto || this.l.some(u => Math.hypot(u.v.x - this.ux, u.v.y - this.uy) < 45)) this.llego = true; if (this.visto) { this.oculto = 0; this.ux = j.x; this.uy = j.y; } else if (!this.preso && (this.llego || this.espera > 45) && (this.oculto += dt) > this.limite()) { this.calor = this.nivel = 0; }
       const n = [0, 1, 2, 3, 4, 6][this.nivel]; if (this.crono < 0) { this.crono = 1.4; if (this.l.length < n) this.crea(cam); }
@@ -62,3 +65,4 @@ export class Policia {
   }
 }
 const W = new T.Vector3(); void PI;
+const CLINICAS = D.neg.filter((n: any) => n[1] === 'clinica' && !/vet|mascota|est[eé]tic|spa|dental|odont|imagen|laborat/i.test(n[0])).map((n: any) => [n[0], n[2], n[3]]) as [string, number, number][];
