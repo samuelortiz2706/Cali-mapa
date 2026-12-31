@@ -15,35 +15,18 @@ def _dif(a, b):
     return solo(shapely.difference(solo(a), solo(b), grid_size=.01))
 BaseGeometry.difference = _dif
 unary_union = lambda l: shapely.union_all(list(l), grid_size=.01)
+from niveles import niveles
 T = 200; random.seed(66)
 pp = lambda r: list(zip(r[::2], r[1::2]))
 Z = Polygon(pp(M['zona'])); prepare(Z)
 PR = {'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'living_street'}
 base = lambda v: v['t'].replace('_link', '')
+alt, sube, cortes = niveles(M['vias'])
 V = [v for v in M['vias'] if not (v.get('tu') and v['tu'] != 'building_passage' and v.get('ly', -1) < 0)]
 for v in V: v['g'] = LineString(pp(v['p']))
-# ---------- niveles: un puente sube solo si cruza otra via por encima ----------
-mot = [v for v in V if base(v) in PR or v['t'] == 'service']; tm = STRtree([v['g'] for v in mot])
-G = 5.6; PEND = .065; alt = {}; sube = []
-for v in V:
-    if 'br' not in v: continue
-    x = [mot[k] for k in tm.query(v['g'], 'crosses')]; x = [u for u in x if u.get('ly', 0) < v.get('ly', 1) and not set(u['nd']) & set(v['nd'])]
-    if x: sube.append(v); v['sobre'] = [u.get('n', u['t']) for u in x]
-ad = collections.defaultdict(list)
-for v in V:
-    q = pp(v['p'])
-    for i in range(len(q) - 1):
-        d = math.dist(q[i], q[i + 1]); ad[v['nd'][i]].append((v['nd'][i + 1], d, v['t'])); ad[v['nd'][i + 1]].append((v['nd'][i], d, v['t']))
-import heapq
-Q = [(-G * v.get('ly', 1), n) for v in sube for n in v['nd']]; heapq.heapify(Q)
-while Q:
-    h, n = heapq.heappop(Q); h = -h
-    if h <= alt.get(n, 0): continue
-    alt[n] = h
-    for m, d, t in ad[n]:
-        if h - d * PEND > max(.02, alt.get(m, 0)): heapq.heappush(Q, (-(h - d * PEND), m))
+# ---------- niveles ----------
 elev = [v for v in V if any(alt.get(n, 0) > .02 for n in v['nd'])]
-print('puentes que suben', [(v['id'], v.get('n'), v['sobre']) for v in sube], 'vias con rampa', len(elev))
+print('puentes que suben', len(sube), 'vias con rampa', len(elev), 'altura maxima', max(alt.values()), 'cruces malos', cortes)
 # ---------- superficies ----------
 ide = {id(v) for v in elev}; planas = [v for v in V if id(v) not in ide]
 def cinta(v, extra=0): return v['g'].buffer(v['a'] / 2 + extra, cap_style='round', quad_segs=6)
@@ -253,7 +236,7 @@ print('huellas descartadas', collections.Counter(m for _, m in fuera))
 D = dict(meta=M['meta'], t=T, zona=M['zona'], ch=ch, ed=eds, let=let, dir=dirs, arb=arb, luz=luz,
     pun=[{k: q for k, q in p.items() if k not in ('id', 'e')} for p in M['puntos'] if p['t'] in ('semaforo', 'cruce_semaforo', 'paradero', 'porteria', 'reductor', 'torre_electrica', 'pare', 'camara', 'banca')],
     mur=[[l['t'], l['p']] for l in M['lineas'] if l['t'] in ('muro', 'reja')], bar=[[b['n'], b['r'][0]] for b in M['barrios']], mio=M['mio'],
-    ele=[dict(p=v['p'], h=[round(alt.get(n, 0), 2) for n in v['nd']], a=v['a'], c=v.get('c', 1), u=v.get('u', 0), t=v['t'], b=1 if v in sube else 0) for v in elev],
+    ele=[dict(p=v['p'], h=[round(alt.get(n, 0), 2) for n in v['nd']], a=v['a'], c=v.get('c', 1), u=v.get('u', 0), t=v['t'], b=1 if any(v is q for q in sube) else 0, co=v.get('co', [])) for v in elev],
     pue=[[v['p'], v['a']] for v in planas if 'br' in v],
     via=[[v.get('alt') or v.get('n') or '', v['t'], v['a'], v['p'], v.get('u', 0), v.get('c', 0), v['nd']] for v in V if base(v) in PR or v['t'] == 'service'],
     neg=[[n['nombre'], n['categoria'], n['x'], n['y'], n.get('centro_comercial', '')] for n in N])

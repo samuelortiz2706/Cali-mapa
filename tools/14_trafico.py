@@ -1,7 +1,9 @@
 """Red para el trafico -> juego/src/datos/red.json: nodos, tramos, velocidades, giros prohibidos, ruta T31, andenes y policia. Todo sale de OSM."""
 import json, collections, pyproj
 from comun import RAIZ
+from niveles import niveles
 M = json.load(open(RAIZ / 'data/mapa.json', encoding='utf8')); W = json.load(open(RAIZ / 'juego/src/datos/mundo.json', encoding='utf8')); O = json.load(open(RAIZ / 'data/raw/osm.json', encoding='utf8'))['elements']
+niveles(M['vias']) # mismos vertices que en mundo.json
 tr = pyproj.Transformer.from_crs('EPSG:4326', M['meta']['proj'], always_xy=True); tag = {(e['type'], e['id']): e.get('tags', {}) for e in O}
 clave = lambda p: tuple(p); via = {}
 for i, v in enumerate(W['via']): via.setdefault(clave(v[3]), i)

@@ -120,11 +120,14 @@ export function puentes() {
   D.ele.forEach((v: any, k: number) => {
     const pie = ['footway', 'cycleway', 'steps', 'path'].includes(v.t), h = v.h.map((q: number) => q + .03 + (k % 7) * .004), [I, R] = bordes(v.p, v.a, h);
     for (let i = 0; i + 1 < I.length; i++) {
-      const a = R[i], b = R[i + 1], c = I[i + 1], d = I[i], al = Math.max(v.h[i], v.h[i + 1]); m.usa(K.SUELO, pie ? C.ADO : C.ASF, pie ? V.sendero : V.asfalto).quad([a, b, c, d]);
+      const a = R[i], b = R[i + 1], c = I[i + 1], d = I[i], al = Math.max(v.h[i], v.h[i + 1]); const lg = Math.hypot(b[0] - a[0], b[2] - a[2]), sb = b[1] - a[1], esc = pie && Math.abs(sb) / Math.max(.1, lg) > .25;
+      if (esc) { m.usa(K.LISO, C.CON, V.concreto); const ne = Math.max(1, Math.round(Math.abs(sb) / .18)), me = (p: number[], q: number[], t: number, y: number) => [p[0] + (q[0] - p[0]) * t, y, p[2] + (q[2] - p[2]) * t]; for (let e = 0; e < ne; e++) { const t = e / ne, u = (e + 1) / ne, y = a[1] + sb * (sb > 0 ? u : t), yb = a[1] + sb * (sb > 0 ? t : u); m.quad([me(a, b, t, y), me(a, b, u, y), me(d, c, u, y), me(d, c, t, y)]); sb > 0 ? m.quad([me(d, c, t, yb), me(a, b, t, yb), me(a, b, t, y), me(d, c, t, y)]) : m.quad([me(a, b, u, yb), me(d, c, u, yb), me(d, c, u, y), me(a, b, u, y)]); } }
+      else m.usa(K.SUELO, pie ? C.ADO : C.ASF, pie ? V.sendero : V.asfalto).quad([a, b, c, d]);
       if (al < .25) continue; const y = (q: number[], o: number) => [q[0], v.b || pie ? q[1] - o : -.1, q[2]]; m.usa(K.LISO, C.HOR, V.bordillo); m.quad([y(a, .7), y(b, .7), b, a]); m.quad([y(c, .7), y(d, .7), d, c]); if (v.b || pie) { m.quad([y(d, .7), y(c, .7), y(b, .7), y(a, .7)]); }
       if (v.b || pie || al > 1.2) { baranda(a, b); baranda(c, d); }
     }
-    if (v.b || pie) for (let i = 0; i < v.h.length; i++) if (v.h[i] > 2.2) { m.usa(K.LISO, C.HOR, hex('#a5a198')).tubo(v.p[i * 2], 0, -v.p[i * 2 + 1], pie ? .3 : .55, pie ? .3 : .55, v.h[i] - .6, 14, false); }
+    // columnas ya ubicadas por la herramienta, fuera de las vias que pasan por debajo; en puentes anchos van dos con su viga
+    (v.co ?? []).forEach(([x, y, z]: number[]) => { m.usa(K.LISO, C.HOR, hex('#a5a198')); if (pie || v.a < 6) { m.tubo(x, 0, -y, pie ? .28 : .5, pie ? .28 : .5, z - .6, 14, false); return; } let j = 0, md = 1e9; for (let i = 0; i + 1 < v.h.length; i++) { const d = Math.hypot((v.p[i * 2] + v.p[i * 2 + 2]) / 2 - x, (v.p[i * 2 + 1] + v.p[i * 2 + 3]) / 2 - y); if (d < md) { md = d; j = i; } } const dx = v.p[j * 2 + 2] - v.p[j * 2], dy = v.p[j * 2 + 3] - v.p[j * 2 + 1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, w = v.a * .3; for (const q of [-w, w]) m.tubo(x + nx * q, 0, -(y + ny * q), .45, .45, z - 1.2, 14, false); m.caja(x, z - 1.25, -y, nx, -ny, v.a * .9, .6, .9, true); });
   });
   for (const [p, a] of D.pue) { const [I, R] = bordes(p, a + .5, Array(p.length / 2).fill(0)); for (let i = 0; i + 1 < I.length; i++) { baranda(R[i], R[i + 1]); baranda(I[i + 1], I[i]); } }
   for (const [t, p] of D.mur) for (let i = 0; i + 3 < p.length; i += 2) { const l = Math.hypot(p[i + 2] - p[i], p[i + 3] - p[i + 1]); if (l < .1) continue; m.usa(t === 'muro' ? K.LISO : K.METAL, t === 'muro' ? C.LAD : 0, hex(t === 'muro' ? '#b98a68' : '#4a5350')); m.caja((p[i] + p[i + 2]) / 2, 0, -(p[i + 1] + p[i + 3]) / 2, (p[i + 2] - p[i]) / l, -(p[i + 3] - p[i + 1]) / l, l, 2.1, t === 'muro' ? .2 : .05); }
