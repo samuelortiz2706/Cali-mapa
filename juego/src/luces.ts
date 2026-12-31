@@ -24,7 +24,7 @@ export class Luces {
   paso(l: Veh[], px: number, py: number) {
     const no = U.uNoche.value; this.n = 0; let np = 0, nt = 0, nb = 0; for (const v of l) {
       const t = v.t, d = Math.hypot(v.x - px, v.y - py); if (d > 420) continue; const mk = t.mk;
-      if (t.k === 'TAXI' && nt < 40) { M.makeTranslation(-.02, t.techo + .065, 0).premultiply(v.m); this.taxi.setMatrixAt(nt++, M); } if (t.k === 'PATRULLA' && nb < 14) { M.makeTranslation(.12, t.techo + .05, 0).premultiply(v.m); this.bal.setMatrixAt(nb, M); this.bal.instanceColor.setX(nb++, +v.sirena); }
+      if (t.k === 'TAXI' && nt < 40) { M.makeTranslation(-.02, t.techo + .065, 0).premultiply(v.m); this.taxi.setMatrixAt(nt++, M); } if (t.k === 'PATRULLA' && nb < 14) { M.makeTranslation(.12, t.techo + .05, 0).premultiply(v.m); this.bal.setMatrixAt(nb, M); this.bal.instanceColor.setX(nb++, +!!v.sirena); }
       if (v.sirena) { const f = (U.uT.value * 1.9) % 1, b = (U.uT.value * 9.5) % 1 > .5, a = f < .5; if (b) for (const s of [1, -1]) { a ? this.foco(v, .2, (t.techo ?? 1) + .1, .4, s, .3, .8, 6, 2.4) : this.foco(v, .2, (t.techo ?? 1) + .1, -.4, s, 6, .25, .2, 2.4); } }
       if (!v.vivo) continue; const h = t.foco?.[1] ?? .8, zf = t.moto ? 0 : t.an * .72, X0 = t.X0 + .02, X1 = t.X1 - .02, zs = t.moto ? [0] : [zf, -zf], hr = mk === 'BUS' ? 1.18 : t.moto ? .78 : h + .16, lej = d > 16;
       if (no > .05) { if (lej || !v.c) for (const z of zs) this.foco(v, X0, h, z, 1, 3.2 * no, 2.9 * no, 2.4 * no, t.moto ? .75 : .95); if (np < 80 && d < 260) { const L = t.moto ? 11 : 15; M.makeScale(L, 1, t.moto ? 3.6 : 5.4); M2.makeTranslation(t.X0 + L / 2 - .4, .045, 0).multiply(M).premultiply(v.m); this.piso.setMatrixAt(np++, M2); } }

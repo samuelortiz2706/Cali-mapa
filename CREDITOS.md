@@ -35,7 +35,22 @@ Personaje principal, peatones, conductores y policías. Persona de base, esquele
 
 Relieve de los cerros: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen/AWS). Incluye datos de SRTM y NASADEM (cortesía de USGS y NASA), y ETOPO1 (NOAA).
 
-Motor: [Three.js](https://threejs.org), licencia MIT. Reducción de mallas de las motos lejanas: [meshoptimizer](https://github.com/zeux/meshoptimizer), licencia MIT. Árboles, postes, vehículos, letreros y shaders: hechos para este proyecto por código.
+Motor: [Three.js](https://threejs.org), licencia MIT. Reducción y compresión de mallas de los vehículos: [meshoptimizer](https://github.com/zeux/meshoptimizer), licencia MIT. Árboles, postes, letreros, shaders y los vehículos que no están en la tabla siguiente: hechos para este proyecto por código.
+
+## Vehículos
+
+Modelos de Sketchfab con licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), obtenidos del catálogo público [Objaverse 1.0](https://huggingface.co/datasets/allenai/objaverse).
+
+| En el juego | Modelo original | Autoría | Archivo en Objaverse |
+|---|---|---|---|
+| Suzuki Swift | [Suzuki Swift](https://sketchfab.com/3d-models/218c3c0c6afd4d0eb343bd50d8868fd0) | Casacade Models (CasacadeOperations) | `glbs/000-007/218c3c0c6afd4d0eb343bd50d8868fd0.glb` |
+| Toyota Prado y patrulla | [land-cruiser](https://sketchfab.com/3d-models/e229be3bc327491fa4d1ef1a3103b21f) | Andrew.Sardone | `glbs/000-133/e229be3bc327491fa4d1ef1a3103b21f.glb` |
+| AKT NKD 125: motor, chasis, horquilla, manubrio y cadena | [125cc Naked Motorcycle](https://sketchfab.com/3d-models/c8c2a4c00c464c99969b1fc7503b14d2) (basada en la Yamaha YBR 125) | drydoctoregg | `glbs/000-064/c8c2a4c00c464c99969b1fc7503b14d2.glb` |
+| Yamaha Crypton FI: carrocería, motor y ruedas | [Super Cub 125](https://sketchfab.com/3d-models/e7e3055585874a0bb87b45870df2801f) | harish58 | `glbs/000-047/e7e3055585874a0bb87b45870df2801f.glb` |
+
+**Cambios hechos:** se llevaron a medida real, se separaron en piezas, se redujeron, se recolorearon y se les quitaron emblemas y placas de origen. A la Super Cub se le corrigió la proporción a lo largo y se le cambió el sillín. El tanque, el sillín, las ruedas, el exhosto, la farola, los espejos, la pantalla y la placa de la NKD son propios, hechos por código a partir de fotos de la moto real. Los autores no respaldan este proyecto. Los archivos originales no se incluyen en el repositorio: se guardan como `data/raw/modelos/{swift,prado,ybr,cub}/{swift,prado,ybr,cub}.glb` y se convierten con `node tools/19_vehiculos.mjs`.
+
+El Kia Picanto, el taxi, la NMAX, la moto de policía y el bus son modelos propios hechos por código.
 
 ## Fotos de referencia de fachadas
 
@@ -67,7 +82,8 @@ La cuadrícula 0,0 (Calle 16 a Cañaverales, Carrera 66 a Carrera 68) se modeló
 - **Vehículos estacionados:** los parqueaderos son reales; qué vehículo hay en cada puesto, su color y su placa son inventados. La aceleración, el frenado y el agarre son valores de juego, no de ficha técnica.
 - **Puentes:** los datos dicen qué vías son puente, pero no su altura. La altura se calcula: 5,4 m libres donde cruzan otra vía. Las columnas y escaleras se ponen por código.
 - **Objetos corridos:** los semáforos, paraderos y torres eléctricas que el dato dejaba sobre la calzada se corren al sitio libre más cercano. Tres paraderos sin espacio libre no se dibujan.
-- **Taxi, bus, patrulla, moto de policía y pistola:** diseño propio, sin copiar una marca.
+- **Yamaha Crypton FI:** parte de la malla de una Honda Super Cub 125, de la misma clase; no es la forma exacta de la Crypton.
+- **Taxi, bus, moto de policía, pistola y pintura de la patrulla:** diseño propio, sin copiar una marca.
 
 ## Animaciones
 
