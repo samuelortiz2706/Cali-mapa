@@ -300,7 +300,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -319,7 +319,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -338,7 +338,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -352,12 +352,12 @@
  {
   "nombre": "Portón de Asturias",
   "p": [
-   428.5,
-   3318.6
+   408.4,
+   3348.8
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -376,7 +376,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -395,7 +395,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.5,
   "foto": [
    {
@@ -414,7 +414,26 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
+  "alto": 13.5,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Prados de Mallorca",
+  "p": [
+   473.7,
+   3319.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#b57a5e",
   "alto": 13.5,
   "foto": [
    {
@@ -433,7 +452,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -452,7 +471,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -471,7 +490,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 13.4,
   "foto": [
    {
@@ -504,8 +523,8 @@
  {
   "nombre": "Torres de ladrillo de la Calle 18",
   "p": [
-   506.2,
-   3414.1
+   512.4,
+   3411.0
   ],
   "tipo": "cuadra",
   "lad": false,
@@ -523,8 +542,8 @@
  {
   "nombre": "Torres de ladrillo de la Calle 18",
   "p": [
-   486.6,
-   3414.7
+   489.8,
+   3415.4
   ],
   "tipo": "cuadra",
   "lad": false,
@@ -547,7 +566,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 24.5,
   "foto": [
    {
@@ -559,14 +578,33 @@
   ]
  },
  {
-  "nombre": "Edificio de la Carrera 66",
+  "nombre": "Portales del Viento",
+  "p": [
+   591.7,
+   3368.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#dcd9d0",
+  "alto": 17.4,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portales del Viento",
   "p": [
    677.9,
    3354.7
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#c3ae8e",
+  "color": "#dcd9d0",
   "alto": 21.5,
   "foto": [
    {
@@ -903,25 +941,6 @@
  {
   "nombre": "Casas de franja azul",
   "p": [
-   556.5,
-   3344.0
-  ],
-  "tipo": "cuadra",
-  "lad": false,
-  "color": "#e8e6df",
-  "alto": 5.7,
-  "foto": [
-   {
-    "archivo": "Estilo descrito a ojo desde la calle",
-    "autor": "",
-    "licencia": "solo referencia visual",
-    "fecha": "2019-2026"
-   }
-  ]
- },
- {
-  "nombre": "Casas de franja azul",
-  "p": [
    565.8,
    3344.9
   ],
@@ -1057,25 +1076,6 @@
   "p": [
    605.2,
    3339.7
-  ],
-  "tipo": "cuadra",
-  "lad": false,
-  "color": "#e8e6df",
-  "alto": 5.7,
-  "foto": [
-   {
-    "archivo": "Estilo descrito a ojo desde la calle",
-    "autor": "",
-    "licencia": "solo referencia visual",
-    "fecha": "2019-2026"
-   }
-  ]
- },
- {
-  "nombre": "Casas de franja azul",
-  "p": [
-   607.1,
-   3266.2
   ],
   "tipo": "cuadra",
   "lad": false,
@@ -1872,8 +1872,8 @@
  {
   "nombre": "Salón comunal de Prados de Mallorca",
   "p": [
-   522.3,
-   3315.7
+   524.2,
+   3316.2
   ],
   "tipo": "cuadra",
   "lad": false,
@@ -1910,13 +1910,70 @@
  {
   "nombre": "Portería de Cañaverales",
   "p": [
-   569.3,
-   3603.5
+   569.5,
+   3604.4
   ],
   "tipo": "cuadra",
   "lad": false,
   "color": "#e8e6df",
   "alto": 3.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portería de Portales del Viento",
+  "p": [
+   576.2,
+   3370.1
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e9e7e0",
+  "alto": 4.8,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portería de las torres de ladrillo",
+  "p": [
+   535.0,
+   3394.8
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a5624c",
+  "alto": 3.3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2019-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Portería de las casas de franja azul",
+  "p": [
+   607.1,
+   3266.2
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#e8e6df",
+  "alto": 3,
   "foto": [
    {
     "archivo": "Estilo descrito a ojo desde la calle",
@@ -1934,7 +1991,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 3.1,
   "foto": [
    {
@@ -1953,7 +2010,7 @@
   ],
   "tipo": "cuadra",
   "lad": false,
-  "color": "#a8745c",
+  "color": "#b57a5e",
   "alto": 3,
   "foto": [
    {
