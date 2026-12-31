@@ -1,6 +1,6 @@
 import * as T from 'three';
-import J from './datos/persona.json';
-import url from './datos/persona.bin?inline';
+import JP from './datos/persona.json';
+import UP from './datos/persona.bin?inline';
 import cara from './datos/cara.webp?inline';
 import { encadena, U } from './material';
 import { M4, blanda, junta, lamina, liso, textura, type P3, type Pieza } from './geo';
@@ -9,12 +9,12 @@ float h31(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p
 float n31(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float elip(vec2 p,vec2 c,vec2 r){return length((p-c)/r);}
 `;
-export interface Persona { g: T.Group; h: Record<string, T.Bone>; tri: number; anima(dt: number, vel: number, aire?: number): void; monta(p: Montura | null): void }
+export interface Persona { g: T.Group; h: Record<string, T.Bone>; tri: number; anima(dt: number, vel: number, aire?: number): void; monta(p: Montura | null): void; /** pose exacta de un punto del paso, para hornear cuadros */ pose(f: number, v: number, a?: number): void; malla: T.SkinnedMesh }
 /** Puntos de apoyo del conductor en ejes del vehiculo: +x adelante, +z derecha. */
 export interface Montura { cadera: P3; puno: P3; pie: P3; tronco: number; giro?: number; volante?: boolean; mira?: number }
 const tCara = new T.TextureLoader().load(cara); tCara.anisotropy = 8; // relacion de color piel/tono base, sacada de las fotos
 export const MALOH = { camisa: '#ffd21a', pantalon: '#2458b8', zapato: '#e8e6e0', vivo: '#0d3a30', gorra: true };
-export function hacerPersona(ropa = MALOH): Persona {
+export function hacerPersona(ropa = MALOH, J: any = JP, url: string = UP as string): Persona {
   const bin = Uint8Array.from(atob((url as string).split(',')[1]), c => c.charCodeAt(0)), n = J.nv, b = bin.buffer; let o = 0; const p16 = new Int16Array(b, 0, n * 3); o = n * 6; const nn = new Int8Array(b, o, n * 3); o += n * 3; const k = new Uint8Array(b, o, n); o += n; const bi = new Uint8Array(b, o, n * 4); o += n * 4; const bw = new Uint8Array(b, o, n * 4); o += n * 4; o += o % 2; const I = new Uint16Array(b, o, J.ni);
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(Float32Array.from(p16, v => v / 10000), 3)); g.setAttribute('normal', new T.BufferAttribute(nn, 3, true)); g.setAttribute('tip', new T.BufferAttribute(Float32Array.from(k), 1)); g.setAttribute('skinIndex', new T.BufferAttribute(bi, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(bw, 4, true)); g.setIndex(new T.BufferAttribute(I, 1));
   const H0 = (h: string) => (J.huesos as any[]).find(q => q[0] === h)[2] as number[], [oi] = J.ojos, ex = oi[0], ey = oi[1], ez = oi[2], c = (h: string) => { const q = new T.Color(h); return `vec3(${q.r.toFixed(4)},${q.g.toFixed(4)},${q.b.toFixed(4)})`; }, F = (v: number) => v.toFixed(4);
@@ -77,7 +77,7 @@ export function hacerPersona(ropa = MALOH): Persona {
       fija('clav' + s, t2.clone(), t2); const sw = -sn * (.36 + .35 * r) * c * (1 - aire) + aire * .25, co = .22 + .30 * c + 1.15 * r + aire * .3, dl = si * (.17 + .05 * r + aire * .45); const db = V(dl, -Math.cos(sw), Math.sin(sw)), da = V(dl * .35 - si * .12 * r, -Math.cos(sw + co), Math.sin(sw + co)); fija('brazo' + s, ap('brazo' + s, db, si * .5), t2); fija('ante' + s, ap('ante' + s, da, si * .9), abs['brazo' + s]); const dh = V(dl * .1, -Math.cos(sw + co * .9), Math.sin(sw + co * .9)); fija('mano' + s, ap('mano' + s, dh, si * .9), abs['ante' + s]); const eje = new T.Vector3(1, 0, 0), cu = .28 + .5 * r; const lat = rep['mano' + s].clone().cross(new T.Vector3(0, 1, 0)).normalize(); void eje; h['dedos' + s].quaternion.setFromAxisAngle(lat, -cu); h['dedob' + s].quaternion.setFromAxisAngle(lat, -cu * 1.2); }
     h.cadera.position.set(0, H[0][2][1], H[0][2][2]); h.cadera.position.y = H[0][2][1] - (.87 - bajo) * .9 * (1 - aire) - .004 + Math.abs(Math.sin(fase)) * .05 * r; mezcla(dt);
   };
-  anima(0, 0); return { g: G, h, tri, anima, monta(p) { B.forEach((b, i) => foto[i].copy(b.quaternion)); fp.copy(h.cadera.position); mez = 0; silla = p; } };
+  anima(0, 0); return { g: G, h, tri, anima, malla: sm, pose(f, v, a = 0) { fase = f; vs = v; mez = 1; anima(0, v, a); }, monta(p) { B.forEach((b, i) => foto[i].copy(b.quaternion)); fp.copy(h.cadera.position); mez = 0; silla = p; } };
 }
 export const GIRO = { mano: 0, dedos: .95 };
 /** Mechones de pelo: cachumbo bajo la gorra y crespos en la nuca. Se apoyan en la cabeza real leyendo sus vertices. */
@@ -90,7 +90,7 @@ function mechones(g: T.Group, p: ArrayLike<number>, tip: ArrayLike<number>, pel:
   const mech = (c: T.Vector3[], r: number, lado: T.Vector3, fuera: T.Vector3) => { const cu = new T.CatmullRomCurve3(c), n = 5, b = X.length / 3; for (let i = 0; i <= n; i++) { const t = i / n, o = cu.getPoint(t), k = r * (1 - t ** 2.4 * .95); for (let j = -1; j <= 1; j++) { const q = o.clone().addScaledVector(lado, j * k).addScaledVector(fuera, j ? -k * .5 : 0); X.push(q.x, q.y, q.z); } } for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) { const a = b + i * 3 + j; I.push(a, a + 3, a + 1, a + 1, a + 3, a + 4); } };
   for (let i = 0; i < 26; i++) { const u = (i + al()) / 26 * 2 - 1, x = u * .046, y0 = 1.708, L = .022 + .018 * (1 - u * u) * (.4 + .9 * al()), dx = -.006 - .014 * al(), pt = (t: number, s: number) => { const X0 = x + dx * t * t, Y = y0 - L * t; return new T.Vector3(X0, Y, zc(X0, Y) + s); }; mech([pt(0, -.003), pt(.55, .003), pt(1, .002)], .0032 + .0022 * al(), new T.Vector3(1, 0, 0), new T.Vector3(0, 0, 1)); }
   for (let i = 0; i < 66; i++) { const f = Math.PI + ((i + al()) / 66 * 2 - 1) * 1.22, y0 = 1.672 - .045 * al(), L = .060 + .040 * al(), fa = al() * 6.28, am = .5 + al(), pt = (t: number) => { const Y = y0 - L * t, F = f + Math.sin(t * 4.2 + fa) * .07 * am, q = rc(F, Math.max(Y, 1.590)) + .002 + .004 * al() + .010 * t * t * am; return new T.Vector3(Math.sin(F) * q, Y, CZ + Math.cos(F) * q); }; mech([0, .25, .5, .75, 1].map(pt), .0042 + .0026 * al(), new T.Vector3(Math.cos(f), 0, -Math.sin(f)), new T.Vector3(Math.sin(f), 0, Math.cos(f))); }
-  const e = new T.BufferGeometry(); e.setAttribute('position', new T.Float32BufferAttribute(X, 3)); e.setIndex(I); e.computeVertexNormals(); const m = new T.Mesh(e, pel); m.castShadow = m.receiveShadow = true; g.add(m); const by = J.ojos[0][1] - .0745, bo = new T.Mesh(blanda(.040, .012, .010, .6, 5), liso('#1a0a08', .9)); bo.position.set(0, by, zc(0, by) - .0125); g.add(bo); // fondo oscuro de la boca
+  const e = new T.BufferGeometry(); e.setAttribute('position', new T.Float32BufferAttribute(X, 3)); e.setIndex(I); e.computeVertexNormals(); const m = new T.Mesh(e, pel); m.castShadow = m.receiveShadow = true; g.add(m); const by = JP.ojos[0][1] - .0745, bo = new T.Mesh(blanda(.040, .012, .010, .6, 5), liso('#1a0a08', .9)); bo.position.set(0, by, zc(0, by) - .0125); g.add(bo); // fondo oscuro de la boca
 }
 /** Gorra negra de seis paneles con visera curva y parche rojo liso, en coordenadas del cuerpo. */
 function gorra(g: T.Group) {

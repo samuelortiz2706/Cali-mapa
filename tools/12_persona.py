@@ -17,8 +17,11 @@ def tgt(n, w):
 # personaje principal: rostro ancho y lleno, mandibula redonda, sonrisa abierta y cuerpo macizo, segun la foto de referencia
 RASGOS = {'caucasian-male-young': .72, 'african-male-young': .08, 'asian-male-young': .20, 'universal-male-young-averagemuscle-averageweight': .45, 'universal-male-young-averagemuscle-maxweight': .25, 'universal-male-young-maxmuscle-averageweight': .30,
   'neck-scale-horiz-incr': .35}
+NOM = sys.argv[2] if len(sys.argv) > 2 else 'persona' # 'hombre' y 'mujer': cuerpos genericos para los peatones
 # rasgos de la cabeza ajustados por minimos cuadrados a puntos medidos en la foto de frente
-RASGOS.update(json.load(open(RAIZ / 'tools/rostro.json')))
+if NOM == 'mujer': RASGOS = {'caucasian-female-young': .62, 'african-female-young': .18, 'asian-female-young': .20, 'universal-female-young-averagemuscle-averageweight': 1}
+elif NOM == 'hombre': RASGOS = {'caucasian-male-young': .60, 'african-male-young': .22, 'asian-male-young': .18, 'universal-male-young-averagemuscle-averageweight': 1}
+else: RASGOS.update(json.load(open(RAIZ / 'tools/rostro.json')))
 for n, w in RASGOS.items(): tgt(n, w)
 sk = json.load(open(S / 'default.mhskel', encoding='utf8')); W = json.load(open(S / 'default_weights.mhw', encoding='utf8'))['weights']; J = {k: V[v].mean(0) for k, v in sk['joints'].items()}; B = sk['bones']
 H = [('cadera', None, 'spine05'), ('col1', 'cadera', 'spine04'), ('col2', 'col1', 'spine02'), ('cuello', 'col2', 'neck01'), ('cabeza', 'cuello', 'head')]
@@ -65,7 +68,7 @@ def lon(i, a, b): q = pj[ix[b]] - pj[ix[a]]; return ((V[i] - pj[ix[a]]) @ q) / (
 bz = np.array([max(lon(i, 'brazoI', 'anteI'), 0) if V[i, 0] > 0 else max(lon(i, 'brazoD', 'anteD'), 0) for i in range(N0)]); cint = pj[ix['cadera'], 1] + .55; cue = pj[ix['cuello'], 1]
 def region(c): return [f for f in cu if all(c(i) for i in f)]
 camF = region(lambda i: y[i] > cint - 1.45 and ca[i] < .93 and an[i] < .45 and not (br[i] > .5 and bz[i] > .80) and y[i] < cue + .75)
-panF = region(lambda i: y[i] < cint + .15 and y[i] > piso + 5.0 and br[i] + an[i] < .1); zapF = region(lambda i: pi[i] > .25 and y[i] < piso + 1.05)
+panF = region(lambda i: y[i] < cint + .15 and y[i] > piso + (5.0 if NOM == 'persona' else .75) and br[i] + an[i] < .1); zapF = region(lambda i: pi[i] > .25 and y[i] < piso + 1.05)
 idx0 = {i for f in cu for i in f}; cab = pj[ix['cabeza']]; ctop = y[[i for f in cu for i in f]].max(); cz = V[[i for i in range(13380) if y[i] > ctop - 1.6]][:, 2].mean()
 _c = [i for i in idx0 if ca[i] > .8]; _e = max(_c, key=lambda i: V[i, 0]); ore = np.array([V[_e, 1], V[_e, 2]]) # oreja
 def linea_pelo(i): # dm por dentro del borde del pelo; el shader usa la misma funcion en metros
@@ -80,7 +83,7 @@ def pieza(k, f, X, col=None):
 ocu = set()
 tapa = lambda i: (camb(i) or panb(i) or (ca[i] > .6 and linea_pelo(i) > .2) or pi[i] > .55)
 def camb(i): return i in S_c and y[i] > cint - .7 and y[i] < cue - .75 and not (br[i] > .5 and bz[i] > .42)
-def panb(i): return y[i] < cint + .05 and y[i] > piso + 6.3 and br[i] + an[i] < .1
+def panb(i): return y[i] < cint + .05 and y[i] > piso + (6.3 if NOM == 'persona' else 1.25) and br[i] + an[i] < .1
 S_c = {i for q in camF for i in q}
 def interior(f): # caras de piel tapadas por la ropa, con margen en los bordes
     v = {i for q in f for i in q}; b = {i for q in cu if tuple(q) not in S_ for i in q} & v; return v - b
@@ -135,8 +138,11 @@ def reduce_(X, f, meta, quieto=()):
 # parpados y labios se conservan completos
 _o = [V[idx([f for f, q in zip(F, gr) if q == g])].mean(0) for g in ('helper-l-eye', 'helper-r-eye')]; rasgo = [i for i in idx0 if ca[i] > .9 and V[i, 2] > cz + .3 and (min(((V[i, 0] - o[0]) / .24) ** 2 + ((V[i, 1] - o[1]) / .16) ** 2 for o in _o) < 1 or (V[i, 0] / .36) ** 2 + ((V[i, 1] - _o[0][1] + .76) / .16) ** 2 < 1)]; print('fijos', len(rasgo))
 k_, f_, X_, n_, c_ = OUT[0]; OUT[0] = (k_, reduce_(X_, f_, 8300, rasgo), X_, n_, c_)
-C1 = alisa(V, idx(camF), 7) + NB * .11; tor = np.clip(1 - np.abs(y - (cint - .1)) / 1.6, 0, 1)[:, None]; C1 += NB * .09 * tor; C1 += NB * (.06 * np.clip((bz - .1) * 2, 0, 1) * (br > .4))[:, None]
-P1 = alisa(V, idx(panF), 4) + NB * .13; baja = np.clip((cint - 1.2 - y) / 3.2, 0, 1)[:, None]; P1 += NB * .42 * baja * np.array([1, .25, 1])
+C1 = alisa(V, idx(camF), 7) + NB * .11
+if NOM == 'mujer': # la camiseta cae recta sobre el pecho, sin tocar hombros ni mangas
+    lz = (np.clip(1 - br * 5, 0, 1) * np.clip((V[:, 2] - cz + .9) / .5, 0, 1) * np.clip((cue - .75 - y) / .5, 0, 1))[:, None]; C1 = C1 * (1 - lz) + (alisa(V, idx(camF), 60) + NB * .11 + np.array([0, 0, .30])) * lz
+tor = np.clip(1 - np.abs(y - (cint - .1)) / 1.6, 0, 1)[:, None]; C1 += NB * .09 * tor; C1 += NB * (.06 * np.clip((bz - .1) * 2, 0, 1) * (br > .4))[:, None]
+P1 = alisa(V, idx(panF), 4) + NB * .13; baja = np.clip((cint - 1.2 - y) / 3.2, 0, 1)[:, None]; P1 += NB * (.42 if NOM == 'persona' else .16) * baja * np.array([1, .25, 1])
 Z1 = alisa(V, idx(zapF), 22, .6) + NB * .15; Z1[:, 1] = np.maximum(Z1[:, 1], piso + .0)
 pieza('camisa', camF, C1); pieza('pantalon', panF, P1); H1 = alisa(V, idx(pelF), 3) + NB * .13; pieza('pelo', pelF, H1); pieza('ojo', ojos, V); dien = [f for f, q in zip(F, gr) if q in ('helper-upper-teeth', 'helper-lower-teeth')]
 def zapato(s):
@@ -167,8 +173,8 @@ for X, Q, w, tipo in EX:
     for q in Q: a, b, c_, d = [k + o0 for k in (q if sg > 0 else q[::-1])]; I += [a, b, c_, a, c_, d]
 O = np.array([0, piso, 0]); vs = (np.array(vs) - O) * esc; pj = (pj - O) * esc; assert len(vs) < 65536
 b = b''.join([(vs * 10000).round().astype('<i2').tobytes(), (np.array(ns) * 127).round().astype('i1').tobytes(), np.array(ks, 'u1').tobytes(), np.array(bi, 'u1').tobytes(), np.array(bw, 'u1').tobytes()]); b += b'\0' * (len(b) % 2) + np.array(I, '<u2').tobytes()
-R = RAIZ / 'juego/src/datos'; (R / 'persona.bin').write_bytes(b)
-json.dump(dict(nv=len(vs), ni=len(I), huesos=[[h[0], ix[h[1]] if h[1] else -1, [round(float(x), 4) for x in q]] for h, q in zip(H, pj)], oreja=[round(float((ore[0] - piso) * esc), 4), round(float(ore[1] * esc), 4)], cz=round(float(cz * esc), 4), ojo=[round(float(x), 4) for x in (V[[i for f in ojos for i in f]].mean(0) - O) * esc], ojos=[[round(float(x), 4) for x in (V[idx([f for f, q in zip(F, gr) if q == g])].mean(0) - O) * esc] for g in ('helper-l-eye', 'helper-r-eye')]), open(R / 'persona.json', 'w'))
+R = RAIZ / 'juego/src/datos'; (R / f'{NOM}.bin').write_bytes(b)
+json.dump(dict(nv=len(vs), ni=len(I), huesos=[[h[0], ix[h[1]] if h[1] else -1, [round(float(x), 4) for x in q]] for h, q in zip(H, pj)], oreja=[round(float((ore[0] - piso) * esc), 4), round(float(ore[1] * esc), 4)], cz=round(float(cz * esc), 4), ojo=[round(float(x), 4) for x in (V[[i for f in ojos for i in f]].mean(0) - O) * esc], ojos=[[round(float(x), 4) for x in (V[idx([f for f, q in zip(F, gr) if q == g])].mean(0) - O) * esc] for g in ('helper-l-eye', 'helper-r-eye')]), open(R / f'{NOM}.json', 'w'))
 cr = np.concatenate([V[idx(piel)], H1[idx(pelF)]])
 for h in (.0, .02, .04, .06, .08, .10, .12):
     q = cr[np.abs((ctop - cr[:, 1]) * esc - h) < .008]

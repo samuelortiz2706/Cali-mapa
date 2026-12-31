@@ -10,7 +10,7 @@ type Clase = 'vidrio' | 'negro' | 'reja' | 'cromo' | 'faro' | 'stop' | 'blanco' 
 interface Forma { v: 'L' | 'F' | 'A' | 'T'; k: Clase; p: Pol; r?: number; xm?: number; xs?: number; b?: number[][] }
 export interface Modelo {
   nom: string; color: string; techo?: string; X0: number; X1: number; y0: number; fr: Pol; at: Pol; pf: number; pa: number; cf: number; ca: number; cint: Pol; tech: Pol; anc: Pol; ejes: [number, number]; ru: number; al: number; tum: number; cre: number[]; alt: number;
-  formas: Forma[]; man: number[][]; esp: P3; aro: { n: number; w: number; c: string }; int: [number, number, number]; pl: [P3, P3]; dibujo?: string; pli: number[][]; cap: number[]; extra?(add: Add, z: (x: number, y: number) => number): void;
+  formas: Forma[]; man: number[][]; esp: P3; aro: { n: number; w: number; c: string }; int: [number, number, number]; pl: [P3, P3]; dibujo?: string; /** letrero pegado a los costados: texto, x, y, ancho, alto, color */ rotulo?: [string, number, number, number, number, string]; pli: number[][]; cap: number[]; extra?(add: Add, z: (x: number, y: number) => number): void;
 }
 type Add = (l: Pieza[], m: 'pin' | 'neg' | 'cro' | 'gris') => void;
 const suave = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, mz = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -107,6 +107,7 @@ export function hacerCarro(q: Modelo, color = q.color, txt = placaNueva()) {
   const pr: Pieza[] = [], cr: Pieza[] = [], gr: Pieza[] = []; q.extra?.((l, m) => ({ pin: pr, neg: N, cro: cr, gris: gr })[m].push(...l), zEn); add(junta([...E, ...pr]), mr); add(junta([...EV, ...cr]), crom, false); add(junta(N), neg); if (gr.length) add(junta(gr), gris);
   q.pl.forEach((p, i) => { const h = hacerPlaca(txt); h.position.set(...p); h.rotation.y = i ? -Math.PI / 2 : Math.PI / 2; G.add(h); });
   if (q.dibujo) { const [t, x, y, z, w] = q.dibujo.split('|'), m = new T.Mesh(new T.PlaneGeometry(+w, +w / 5), liso('#ffffff', .2, .8, { map: textura(512, 102, (g, a, b) => { g.clearRect(0, 0, a, b); g.fillStyle = '#eceef0'; g.font = '800 88px Arial'; g.textAlign = 'center'; g.fillText(t, a / 2, 83, a); }), transparent: true, depthWrite: false })); m.position.set(+x, +y, +z); m.rotation.y = -Math.PI / 2; m.renderOrder = 3; G.add(m); }
+  if (q.rotulo) { const [t, cx, cy, w, h, c] = q.rotulo, mt = liso('#ffffff', .4, 0, { map: textura(512, Math.round(512 * h / w), (g, a, b) => { g.clearRect(0, 0, a, b); g.fillStyle = c; g.font = `800 ${Math.round(b * .92)}px Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, a / 2, b * .55, a); }), transparent: true, depthWrite: false }); for (const s of [1, -1]) { const e = new T.PlaneGeometry(w, h, 20, 4), p = e.attributes.position; for (let i = 0; i < p.count; i++) { const x = cx + s * p.getX(i), y = cy + p.getY(i); p.setXYZ(i, x, y, s * (zEn(x, y) + .006)); } e.computeVertexNormals(); const m = new T.Mesh(e, mt); m.renderOrder = 3; m.receiveShadow = true; G.add(m); } }
   const { ll, ri, di } = rueda(q), goma = liso('#0f0f10', .88), rin = liso(q.aro.c, .26, .9), dis = liso('#3a3c40', .45, .8), ruedas: T.Group[] = []; for (const e of q.ejes) for (const s of [1, -1]) { const g = new T.Group(), gi = new T.Group(); for (const [a, m] of [[ll, goma], [ri, rin], [di, dis]] as [T.BufferGeometry, T.Material][]) { const w = new T.Mesh(a, m); w.castShadow = w.receiveShadow = true; gi.add(w); } g.add(gi); g.position.set(e, q.ru, s * (W - q.al - .012)); g.name = 'rueda'; if (s < 0) gi.rotation.y = Math.PI; G.add(g); ruedas.push(g); }
   G.add(sombraContacto((q.X0 - q.X1) / 2, W - .24)); const ff = q.formas.find(f => f.k === 'faro')!;
   return { g: G, mod: q, pin, mr, freno, foco: [q.X0 + .1, ff.b![0][1], 0] as P3, tri: triangulos(G), nom: q.nom, placa: txt, cond: [ix + .05, iy + .62, -.36 * iz] as P3 };
@@ -174,3 +175,8 @@ export const PRADO: Modelo = atras({
     add([[blanda(.24, .04, 1.36, .4, 8), M4(-2.16, 1.822, 0, 0, 0, .06)]], 'pin');
   },
 }, .13, 1.12);
+
+/** Altura del techo en x. */
+export const techoDe = (q: Modelo, x: number) => perfil(q.tech, x) + .012;
+/** Patrulla: campero blanco con franja verde y letrero propio, sin escudos. */
+export const PATRULLA: Modelo = { ...PRADO, nom: 'PATRULLA', color: '#eef1ef', techo: '#0b6a3c', dibujo: undefined, rotulo: ['POLICÍA', -.05, .80, 1.15, .19, '#ffffff'], formas: [...PRADO.formas, { v: 'L', k: 'techo', p: [[-3, .69], [3, .69], [3, .92], [-3, .92]], r: .001 }] };

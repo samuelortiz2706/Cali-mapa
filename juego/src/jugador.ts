@@ -6,6 +6,7 @@ import type { Persona } from './persona';
 const PI = Math.PI, ang = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), sua = (k: number, dt: number) => 1 - Math.exp(-k * dt);
 /** Personaje a pie y al volante, con su camara. Angulos r en planta: 0 mira al oriente, PI/2 al norte. */
 export class Jugador {
+  /** se llama al quitarle el vehiculo a alguien */ roba: ((v: Veh) => void) | null = null; gente: ((x: number, y: number) => [number, number, number] | null) | null = null;
   x = 0; y = 0; z = 0; vz = 0; r = 0; vx = 0; vy = 0; aire = 0; veh: Veh | null = null; yaw = 0; pit = -.12; primera = false; dist = 3.2; tMouse = 9; mz = 1; de = { p: new T.Vector3(), q: new T.Quaternion() }; cerca: Veh | null = null; aviso = ''; tAviso = 0; T0 = new T.Vector3(); eng = false; sac = 0; enSuelo = true; velo = 0; medio = false;
   constructor(public p: Persona, public f: Flota, public esc: T.Scene, public cam: T.PerspectiveCamera) { }
   pon(x: number, y: number, r: number, yaw = r - PI / 2) { if (this.veh) { const v = this.veh; Object.assign(v, { x, y, r, z: suelo(x, y, .5), vx: 0, vy: 0, vz: 0, w: 0, cab: 0 }); this.f.ubica(v); } this.x = x; this.y = y; this.r = r; this.z = suelo(x, y, .5); this.vx = this.vy = this.vz = 0; this.enSuelo = true; this.mz = 1; this.yaw = yaw; this.pit = -.12; this.eng = false; if (!this.veh) { this.p.g.position.set(x, this.z, -y); this.p.g.rotation.set(0, r + PI / 2, 0); } }
@@ -15,9 +16,13 @@ export class Jugador {
   mouse(dx: number, dy: number) { this.yaw -= dx * .0022; this.pit = T.MathUtils.clamp(this.pit - dy * .0022, -1.2, 1.1); this.tMouse = 0; }
   /** E: sube al vehiculo cercano o se baja del que maneja. */
   usa() {
-    if (this.veh) { const v = this.veh; if (Math.hypot(v.vx, v.vy) > 2.5) return this.dice('Frena para bajarte'); const c = Math.cos(v.r), s = Math.sin(v.r); let lu: number[] = null; for (const [a, b] of [[.1, v.t.an + .48], [.1, -v.t.an - .48], [v.t.X1 - .5, 0], [v.t.X0 + .5, 0]]) { const x = v.x + c * a - s * b, y = v.y + s * a + c * b; if (!choca(x, y, .27, v.z).length && !this.tapa(x, y, .27, v)) { lu = [x, y]; break; } } if (!lu) return this.dice('No hay espacio para bajarte');
-      v.w = v.vx = v.vy = 0; v.gir = v.t.moto ? .25 : v.gir; if (v.t.moto) { v.mueve = true; v.quieto = 0; } this.f.conduce = null; this.veh = null; this.esc.attach(this.p.g); this.empieza(); this.p.monta(null); [this.x, this.y] = lu; this.z = suelo(this.x, this.y, v.z); this.vz = 0; this.r = v.r; this.vx = this.vy = 0; return; }
-    const v = this.cerca; if (!v || !this.enSuelo) return; if (!v.c) { this.f.conduce = v; this.f.reparte(this.cam); } if (!v.c) { this.f.conduce = null; return; } this.f.conduce = v; this.veh = v; v.mueve = false; v.c.g.updateMatrixWorld(true); v.c.g.attach(this.p.g); this.empieza(); this.p.monta(v.t.pose); this.medio = false; this.tMouse = 9;
+    if (this.veh) { if (Math.hypot(this.veh.vx, this.veh.vy) > 2.5) return this.dice('Frena para bajarte'); return this.sale(); }
+    const v = this.cerca; if (!v || !this.enSuelo) return; if (Math.hypot(v.vx, v.vy) > 4) return this.dice('Va muy rápido'); const ocupado = !!v.auto || (!!v.mando && !v.poli?.fuera); if (!v.c) { this.f.conduce = v; this.f.reparte(this.cam); } if (!v.c) { this.f.conduce = null; return; } if (ocupado || v.poli) this.roba?.(v); v.auto && (v.auto.choque ||= 0); this.f.conduce = v; this.veh = v; v.mueve = false; v.efimero = false; v.vx = v.vy = 0; v.c.g.updateMatrixWorld(true); v.c.g.attach(this.p.g); this.empieza(); this.p.monta(v.t.pose); this.medio = false; this.tMouse = 9;
+  }
+  /** Se baja del vehiculo por el lado que este libre. */
+  sale() {
+    const v = this.veh; const c = Math.cos(v.r), s = Math.sin(v.r); let lu: number[] = null; for (const [a, b] of [[.1, v.t.an + .48], [.1, -v.t.an - .48], [v.t.X1 - .5, 0], [v.t.X0 + .5, 0]]) { const x = v.x + c * a - s * b, y = v.y + s * a + c * b; if (!choca(x, y, .27, v.z).length && !this.tapa(x, y, .27, v)) { lu = [x, y]; break; } } if (!lu) return this.dice('No hay espacio para bajarte');
+      v.w = v.vx = v.vy = 0; v.gir = v.t.moto ? .25 : v.gir; if (v.t.moto) { v.mueve = true; v.quieto = 0; } this.f.conduce = null; this.veh = null; this.esc.attach(this.p.g); this.empieza(); this.p.monta(null); [this.x, this.y] = lu; this.z = suelo(this.x, this.y, v.z); this.vz = 0; this.r = v.r; this.vx = this.vy = 0;
   }
   empieza() { this.de.p.copy(this.p.g.position); this.de.q.copy(this.p.g.quaternion); this.mz = 0; }
   tapa(x: number, y: number, r: number, menos?: Veh) { return this.f.cerca(x, y).some(v => v !== menos && this.f.dist(v, x, y) < r); }

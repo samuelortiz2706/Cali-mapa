@@ -1,0 +1,55 @@
+import * as T from 'three';
+import { D } from './mundo';
+import R from './datos/red.json';
+/** Red vial dirigida sacada de OSM: carriles, sentidos, velocidades, giros prohibidos y semaforos en su sitio. */
+export interface Arista { id: number; tr: number; p: number[]; h: number[] | null; c: number[]; L: number; n: number; base: number; pc: number; a: number; t: string; nom: string; v: number; de: number; al: number; inv: number; bus: boolean; sal: Arista[]; sen: { s: number; g: Grupo; eje: number }[]; r0: number; r1: number; rango: number; par: number[]; lim: [number, number][]; /** termina en el borde del mapa o en una via sin salida */ mu?: boolean }
+export interface Grupo { x: number; y: number; ang: number; des: number; ejes: number }
+const RANGO: Record<string, number> = { service: 0, residential: 1, tertiary_link: 2, tertiary: 3, secondary_link: 3, secondary: 4, primary_link: 4, primary: 5, trunk_link: 5, trunk: 6 };
+export const ARI: Arista[] = [], NODOS: { x: number; y: number; ent: Arista[]; sal: Arista[]; gr: number }[] = Array.from({ length: R.n }, () => ({ x: 0, y: 0, ent: [], sal: [], gr: 0 })), GRUPOS: Grupo[] = [];
+export const POLICIA = R.pol as [string, number, number][], ANDENES = R.pie as [number, number, number[]][];
+/** Cada farola de semaforo: sitio y giro del poste, grupo y eje que obedece. */
+export const SENALES: { x: number; y: number; rot: number; g: Grupo; eje: number }[] = [];
+const ang = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), LC = 100, rej = new Map<number, number[]>(), kc = (x: number, y: number) => Math.floor(x / LC) * 100003 + Math.floor(y / LC);
+export const VERDE = 20, AMAR = 3, TODO = 2, CICLO = 2 * (VERDE + AMAR + TODO);
+/** 0 verde, 1 amarillo, 2 rojo */
+export function luzDe(g: Grupo, eje: number, t: number) { const f = (t + g.des) % CICLO, m = CICLO / 2, q = eje ? f - m : f; return q >= 0 && q < VERDE ? 0 : q >= VERDE && q < VERDE + AMAR ? 1 : 2; }
+export function construyeRed() {
+  const alto = new Map<string, number[]>(); for (const e of D.ele) alto.set(e.p.join(), e.h); const doble: Arista[][] = [];
+  (R.e as number[][]).forEach(([k, a, b, n0, n1, vm, t31], tr) => { const v = D.via[k], pts = v[3].slice(a * 2, b * 2 + 2), h = alto.get(v[3].join())?.slice(a, b + 1) ?? null, uni = !!v[4], c = Math.max(1, v[5] || 1), W = v[2], par: Arista[] = [];
+    for (const s of uni ? [1] : [1, -1]) { const p = s > 0 ? pts : Array.from({ length: pts.length }, (_, i) => pts[pts.length - 2 - (i & ~1) + (i & 1)]), n = uni ? Math.max(1, Math.min(c, Math.floor(W / 2.6))) : Math.max(1, Math.floor(c / 2)), an = uni ? W : W / 2, cu = [0]; for (let i = 2; i < p.length; i += 2) cu.push(cu[cu.length - 1] + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]));
+      const e: Arista = { id: ARI.length, tr, p, h: h && (s > 0 ? h : h.slice().reverse()), c: cu, L: cu[cu.length - 1], n, pc: an / n, base: uni ? -W / 2 + an / n / 2 : an / n / 2, a: W, t: v[1], nom: v[0], v: vm / 3.6, de: s > 0 ? n0 : n1, al: s > 0 ? n1 : n0, inv: -1, bus: !!t31 && v[1] === 'service', sal: [], sen: [], r0: .3, r1: .3, rango: RANGO[v[1]] ?? 1, par: [], lim: [] };
+      for (let i = 2; i + 3 < p.length; i += 2) { const q = Math.abs(ang(Math.atan2(p[i + 3] - p[i + 1], p[i + 2] - p[i]) - Math.atan2(p[i + 1] - p[i - 1], p[i] - p[i - 2]))); if (q > .16) e.lim.push([cu[i / 2], Math.max(3.5, 2.7 / q + 2)]); } ARI.push(e); par.push(e); NODOS[e.de].sal.push(e); NODOS[e.al].ent.push(e); }
+    if (par[1]) { par[0].inv = par[1].id; par[1].inv = par[0].id; } doble.push(par); });
+  for (const e of ARI) { const n = NODOS[e.de]; n.x = e.p[0]; n.y = e.p[1]; const m = NODOS[e.al]; m.x = e.p[e.p.length - 2]; m.y = e.p[e.p.length - 1]; }
+  const no = new Set<string>(), solo = new Map<string, Set<number>>(); for (const [n, f, t, s] of R.g as [number, number[], number[], number][]) for (const a of f) if (s) solo.set(n + ',' + a, new Set(t)); else for (const b of t) no.add(n + ',' + a + ',' + b);
+  for (const n of NODOS) { n.gr = new Set([...n.ent, ...n.sal].filter(e => !e.bus).map(e => e.tr)).size; }
+  for (const e of ARI) { const n = NODOS[e.al], s = solo.get(e.al + ',' + e.tr); e.sal = n.sal.filter(o => o.id !== e.inv && !no.has(e.al + ',' + e.tr + ',' + o.tr) && (!s || s.has(o.tr))); if (!e.sal.length && e.inv >= 0) e.sal = [ARI[e.inv]];
+    const r = (k: number) => { const q = NODOS[k]; if (q.gr < 3) return .3; let m = 0; for (const o of [...q.ent, ...q.sal]) if (o.tr !== e.tr) m = Math.max(m, o.a / 2); return Math.min(m + 1.6, e.L * .42); }; e.r0 = r(e.de); e.r1 = r(e.al); for (let s = 0; s < e.L; s += 50) { const [x, y] = enArista(e, s, 0), k = kc(x, y), l = rej.get(k); l ? l.includes(e.id) || l.push(e.id) : rej.set(k, [e.id]); } }
+  for (let c = true; c;) { c = false; for (const e of ARI) if (!e.mu && !e.sal.some(o => !o.mu && !(e.bus !== o.bus && o.bus))) { e.mu = true; c = true; } }
+  // semaforos: se agrupan por cruce y se reparten en dos ejes
+  const sm = D.pun.filter((p: any) => p.t === 'semaforo' || p.t === 'cruce_semaforo') as any[], gi: Grupo[] = sm.map(() => null); const N = new Map<string, number>(); sm.forEach((p, i) => N.set(p.p.join(), i));
+  const une = (i: number, g: Grupo) => { gi[i] = g; sm.forEach((q, j) => { if (!gi[j] && Math.hypot(q.p[0] - sm[i].p[0], q.p[1] - sm[i].p[1]) < 42) une(j, g); }); }; sm.forEach((p, i) => { if (!gi[i]) { const g = { x: p.p[0], y: p.p[1], ang: p.ux === undefined ? 0 : Math.atan2(p.uy, p.ux), des: (i * 7.3) % CICLO, ejes: 1 }; GRUPOS.push(g); une(i, g); } });
+  const eje = (g: Grupo, a: number) => +(Math.abs(Math.sin(a - g.ang)) > .707);
+  for (const e of ARI) for (let i = 1; i < e.p.length / 2; i++) { const j = N.get(e.p[i * 2] + ',' + e.p[i * 2 + 1]); if (j === undefined) continue; const p = sm[j], a = Math.atan2(e.p[i * 2 + 1] - e.p[i * 2 - 1], e.p[i * 2] - e.p[i * 2 - 2]), s = p.u < 0 ? -1 : 1; if (p.u && p.ux !== undefined && Math.cos(a - Math.atan2(p.uy * s, p.ux * s)) < .3) continue; const q = eje(gi[j], a); if (q) gi[j].ejes = 2; e.sen.push({ s: Math.min(e.c[i] - 2, e.L - e.r1 - .4), g: gi[j], eje: q }); }
+  sm.forEach((p, i) => { if (p.ux === undefined) return; const s = p.u < 0 ? -1 : 1, ux = p.ux * s, uy = p.uy * s, o = p.w / 2 + .7; SENALES.push({ x: p.p[0] + uy * o, y: p.p[1] - ux * o, rot: Math.atan2(-uy, -ux), g: gi[i], eje: eje(gi[i], Math.atan2(uy, ux)) }); });
+  // paraderos: al tramo de su costado derecho
+  for (const p of D.pun) if (p.t === 'paradero') { let b = 14, w: Arista = null, ws = 0; for (const e of cercanas(p.p[0], p.p[1], 60)) { if (e.rango < 2 && !e.bus) continue; const q = proyecta(e, p.p[0], p.p[1]); if (q.d < b && q.lado > 0 && q.s > 12 && q.s < e.L - 12) { b = q.d; w = e; ws = q.s; } } w?.par.push(ws); }
+}
+export const desplaza = (e: Arista, k: number) => e.base + e.pc * k;
+/** Punto a s metros del inicio, corrido off metros a la derecha: x, y, z, rumbo. */
+export function enArista(e: Arista, s: number, off: number): [number, number, number, number] { let i = 0; const c = e.c; while (i < c.length - 2 && s > c[i + 1]) i++; const p = e.p, l = c[i + 1] - c[i] || 1, t = Math.max(0, Math.min(1, (s - c[i]) / l)), ux = (p[i * 2 + 2] - p[i * 2]) / l, uy = (p[i * 2 + 3] - p[i * 2 + 1]) / l; return [p[i * 2] + ux * l * t + uy * off, p[i * 2 + 1] + uy * l * t - ux * off, e.h ? e.h[i] + (e.h[i + 1] - e.h[i]) * t + .03 : 0, Math.atan2(uy, ux)]; }
+export function proyecta(e: Arista, x: number, y: number) { let d = 1e9, s = 0, lado = 0; const p = e.p; for (let i = 0; i + 3 < p.length; i += 2) { const dx = p[i + 2] - p[i], dy = p[i + 3] - p[i + 1], l2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - p[i]) * dx + (y - p[i + 1]) * dy) / l2)), q = Math.hypot(p[i] + dx * t - x, p[i + 1] + dy * t - y); if (q < d) { d = q; s = e.c[i / 2] + Math.sqrt(l2) * t; lado = (x - p[i]) * dy - (y - p[i + 1]) * dx; } } return { d, s, lado }; }
+export function cercanas(x: number, y: number, R2: number) { const o = new Set<number>(), q = Math.ceil(R2 / LC); for (let i = -q; i <= q; i++) for (let j = -q; j <= q; j++) for (const k of rej.get(kc(x + i * LC, y + j * LC)) ?? []) o.add(k); return [...o].map(k => ARI[k]); }
+/** Tramo mas cercano a un punto; con rumbo prefiere el que va para el mismo lado. */
+export function tramoDe(x: number, y: number, r?: number, z = 0) { let b = 1e9, w: Arista = null, s = 0; for (const e of cercanas(x, y, 150)) { if (e.bus) continue; const q = proyecta(e, x, y), a = enArista(e, q.s, 0), m = q.d + (r === undefined ? 0 : (1 - Math.cos(a[3] - r)) * 6) + Math.abs(a[2] - z) * 3; if (m < b) { b = m; w = e; s = q.s; } } return w && { e: w, s, d: b }; }
+/** Ruta mas rapida entre dos tramos (A*). */
+export function busca(a: Arista, b: Arista, max = 1500): Arista[] | null {
+  if (a === b) return [a]; const tx = NODOS[b.de].x, ty = NODOS[b.de].y, g = new Map<number, number>([[a.id, 0]]), de = new Map<number, number>(), h: [number, number][] = [[0, a.id]]; let n = 0; const mete = (f: number, k: number) => { h.push([f, k]); let i = h.length - 1; while (i) { const p = (i - 1) >> 1; if (h[p][0] <= h[i][0]) break; [h[p], h[i]] = [h[i], h[p]]; i = p; } }, saca = () => { const r = h[0], u = h.pop(); if (h.length) { h[0] = u; let i = 0; for (; ;) { let m = i; for (const c of [i * 2 + 1, i * 2 + 2]) if (c < h.length && h[c][0] < h[m][0]) m = c; if (m === i) break; [h[m], h[i]] = [h[i], h[m]]; i = m; } } return r; };
+  const cer = new Set<number>(); while (h.length && n++ < max) { const [, k] = saca(); if (cer.has(k)) continue; cer.add(k); if (k === b.id) { const o = [b]; let q = k; while (de.has(q)) { q = de.get(q); o.unshift(ARI[q]); } return o; } const e = ARI[k], sal = e.inv >= 0 && !e.sal.includes(ARI[e.inv]) ? [...e.sal, ARI[e.inv]] : e.sal; for (const o of sal) { const c = g.get(k) + o.L / o.v + (o.id === e.inv ? 5 : 0); if (c < (g.get(o.id) ?? 1e9)) { g.set(o.id, c); de.set(o.id, k); const m = NODOS[o.al]; mete(c + Math.hypot(m.x - tx, m.y - ty) / 17, o.id); } } } return null;
+}
+/** Bombillos encendidos de los semaforos: uno por cabeza, se mueve segun la fase. */
+export class Semaforos {
+  m: T.InstancedMesh; est: number[] = []; t = 0; col = [new T.Color(.06, 2.6, .5), new T.Color(3, 1.5, .05), new T.Color(3.2, .12, .06)]; M = new T.Matrix4();
+  constructor() { const b = new T.MeshBasicMaterial({ color: 0xffffff }); this.m = new T.InstancedMesh(new T.CylinderGeometry(.092, .092, .03, 14).rotateZ(Math.PI / 2), b, SENALES.length * 2); this.m.frustumCulled = false; for (let i = 0; i < SENALES.length * 2; i++) this.m.setColorAt(i, this.col[2]); this.paso(0); }
+  paso(dt: number) { this.t += dt; let c = false; SENALES.forEach((s, i) => { const e = luzDe(s.g, s.eje, this.t); if (e === this.est[i]) return; this.est[i] = e; c = true; [[-3.5, 4.55], [-.22, 2.6]].forEach(([z, y], j) => { this.M.makeRotationY(s.rot).setPosition(s.x + Math.cos(s.rot) * .175 + Math.sin(s.rot) * z, .1 + y + .1 + [.08, .37, .66][e], -s.y - Math.sin(s.rot) * .175 + Math.cos(s.rot) * z); this.m.setMatrixAt(i * 2 + j, this.M); this.m.setColorAt(i * 2 + j, this.col[e]); }); }); if (c) { this.m.instanceMatrix.needsUpdate = true; this.m.instanceColor.needsUpdate = true; } }
+}

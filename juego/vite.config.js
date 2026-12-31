@@ -1,2 +1,2 @@
 import { viteSingleFile } from 'vite-plugin-singlefile';
-export default { base: './', assetsInclude: ['**/*.bin'], plugins: [viteSingleFile()], build: { minify: process.env.LEGIBLE ? false : 'oxc', target: 'es2022', assetsInlineLimit: 1e9, chunkSizeWarningLimit: 1e6, outDir: '../dist', emptyOutDir: true }, json: { stringify: true } };
+export default { base: './', assetsInclude: ['**/*.bin'], plugins: [{ name: 'fuente', apply: 'build', transformIndexHtml: { order: 'pre', handler: h => h.replace(/<!--fuente-->.*?<!--\/fuente-->/s, '') } }, viteSingleFile()], build: { minify: process.env.LEGIBLE ? false : 'oxc', target: 'es2022', assetsInlineLimit: 1e9, chunkSizeWarningLimit: 1e6, outDir: '../dist', emptyOutDir: true }, json: { stringify: true } };

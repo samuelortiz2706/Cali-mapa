@@ -12,9 +12,9 @@ export function letras(g: CanvasRenderingContext2D, t: string, cx: number, y: nu
   const w = [...t].map(c => c === ' ' ? paso * esp : paso), W = w.reduce((a, b) => a + b, 0) - (paso - ancho); let x = cx - W / 2; g.lineWidth = gr; g.lineCap = 'butt'; g.lineJoin = 'round';
   [...t].forEach((c, i) => { if (L[c]) { const p = new Path2D(); p.addPath(new Path2D(L[c]), new DOMMatrix([ancho / 40, 0, 0, alto / 100, x, y])); g.stroke(p); } x += w[i]; });
 }
-export function texPlaca(txt: string, moto = false, ciudad = 'CALI') {
+export function texPlaca(txt: string, moto = false, ciudad = 'CALI', blanca = false) {
   return textura(moto ? 704 : 990, moto ? 315 : 480, (g, w, h) => {
-    const m = moto ? 12 : 16; g.fillStyle = '#ffc400'; g.fillRect(0, 0, w, h); g.strokeStyle = g.fillStyle = '#0b0b0b'; g.lineWidth = moto ? 7 : 9; g.beginPath(); g.roundRect(m, m, w - 2 * m, h - 2 * m, moto ? 22 : 30); g.stroke();
+    const m = moto ? 12 : 16; g.fillStyle = blanca ? '#f1f1ec' : '#ffc400'; g.fillRect(0, 0, w, h); g.strokeStyle = g.fillStyle = '#0b0b0b'; g.lineWidth = moto ? 7 : 9; g.beginPath(); g.roundRect(m, m, w - 2 * m, h - 2 * m, moto ? 22 : 30); g.stroke();
     // sello en relieve apenas visible en la lamina
     g.globalAlpha = .10; g.lineWidth = 3; for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(w * (.12 + i * .108), moto ? 34 : 46, moto ? 9 : 13, 0, 7); g.stroke(); } g.globalAlpha = 1;
     if (moto) { const al = 178, y = 44; letras(g, txt, w / 2, y, al, txt.length > 6 ? 78 : 92, txt.length > 6 ? 101 : 116, 21, .5); letras(g, ciudad, w / 2, 251, 34, 22, 42, 6.5); }
@@ -27,4 +27,4 @@ const az = () => { sem = (sem * 48271) % 2147483647; return sem / 2147483647; },
 /** Placa inventada con el formato real: carro ABC 123, moto ABC 12D. No se repite. */
 export function placaNueva(moto = false): string { let t: string; do t = `${le()}${le()}${le()} ${nu()}${nu()}${moto ? 'ABCDEFGH'[Math.floor(az() * 8)] : nu()}`; while (usadas.has(t)); usadas.add(t); return t; }
 /** Malla de la placa mirando a +z: carro 33x16 cm, moto 23,5x10,5 cm. */
-export function hacerPlaca(txt: string, moto = false) { const w = moto ? .235 : .33, h = moto ? .105 : .16, q = new T.Mesh(new T.PlaneGeometry(w, h), liso('#ffffff', .42, 0, { map: texPlaca(txt, moto) })); q.receiveShadow = true; const b = new T.Mesh(new T.BoxGeometry(w + .008, h + .008, .004), liso('#17181a', .7)); b.position.z = -.003; const g = new T.Group(); g.add(q, b); g.name = 'placa'; return g; }
+export function hacerPlaca(txt: string, moto = false, blanca = false) { const w = moto ? .235 : .33, h = moto ? .105 : .16, q = new T.Mesh(new T.PlaneGeometry(w, h), liso('#ffffff', .42, 0, { map: texPlaca(txt, moto, 'CALI', blanca) })); q.receiveShadow = true; const b = new T.Mesh(new T.BoxGeometry(w + .008, h + .008, .004), liso('#17181a', .7)); b.position.z = -.003; const g = new T.Group(); g.add(q, b); g.name = 'placa'; return g; }
