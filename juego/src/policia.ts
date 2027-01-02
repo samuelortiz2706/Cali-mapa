@@ -7,7 +7,7 @@ import type { Trafico } from './trafico';
 import type { Gente, Peaton } from './gente';
 import type { Jugador } from './jugador';
 const PI = Math.PI, ang = (a: number) => Math.atan2(Math.sin(a), Math.cos(a)), lim = T.MathUtils.clamp;
-/** Una patrulla o moto que persigue con la misma fisica que el jugador. */
+/** Una patrulla que persigue con la misma fisica que el jugador. */
 interface Unidad { v: Veh; m: Mando; px: number[]; py: number[]; pv: number[]; i: number; tr: number; ofi: Peaton[]; fuera: boolean; atasco: number; rev: number; veces: number; tb: number; lejos: number }
 /** Nivel de busqueda de 1 a 5 estrellas. */
 export class Policia {
@@ -22,7 +22,7 @@ export class Policia {
   }
   ve(x: number, y: number, z: number, alc: number) { const j = this.j; return Math.hypot(j.x - x, j.y - y) < alc && Math.abs(j.z - z) < 6 && rayo(x, y, j.x, j.y, z + 1.3, j.z + 1.1) === 1; }
   crea(cam: T.Camera) {
-    const { x, y } = this.j; cam.getWorldDirection(W); const fx = W.x, fy = -W.z, c = cercanas(x, y, 230).filter(e => !e.bus && e.rango >= 1 && !e.h && e.L > 18); const dest = tramoDe(x, y); if (!dest) return; for (let i = 0; i < 24; i++) { const e = c[Math.floor(this.az() * c.length)]; if (!e) return; const s = e.r0 + 4 + this.az() * (e.L - e.r0 - e.r1 - 8), P = enArista(e, s, desplaza(e, 0)), d = Math.hypot(P[0] - x, P[1] - y), del = (P[0] - x) * fx + (P[1] - y) * fy > 0; if (d > 235 || d < (del ? 140 : 75)) continue; const k = this.nivel >= 2 && this.l.filter(u => u.v.t.k === 'POLIMOTO').length < this.l.length * .4 ? 'POLIMOTO' : 'PATRULLA'; if (this.f.toca(k, P[0], P[1], P[3])) continue; const r = busca(e, dest.e, 900); if (!r || r.reduce((a, b) => a + b.L, 0) > (i < 14 ? 330 : 650)) continue;
+    const { x, y } = this.j; cam.getWorldDirection(W); const fx = W.x, fy = -W.z, c = cercanas(x, y, 230).filter(e => !e.bus && e.rango >= 1 && !e.h && e.L > 18); const dest = tramoDe(x, y); if (!dest) return; for (let i = 0; i < 24; i++) { const e = c[Math.floor(this.az() * c.length)]; if (!e) return; const s = e.r0 + 4 + this.az() * (e.L - e.r0 - e.r1 - 8), P = enArista(e, s, desplaza(e, 0)), d = Math.hypot(P[0] - x, P[1] - y), del = (P[0] - x) * fx + (P[1] - y) * fy > 0; if (d > 235 || d < (del ? 140 : 75)) continue; const k = 'PATRULLA'; if (this.f.toca(k, P[0], P[1], P[3])) continue; const r = busca(e, dest.e, 900); if (!r || r.reduce((a, b) => a + b.L, 0) > (i < 14 ? 330 : 650)) continue;
       const v = this.f.agrega(k, P[0], P[1], P[3]); v.efimero = true; this.alta(v); v.vx = Math.cos(P[3]) * 9; v.vy = Math.sin(P[3]) * 9; return; }
   }
   alta(v: Veh) { const u: Unidad = { v, m: { gas: 0, dir: 0, mano: false }, px: [], py: [], pv: [], i: 0, tr: 0, ofi: [], fuera: false, atasco: 0, rev: 0, veces: 0, tb: 0, lejos: 0 }; v.mando = u.m; v.sirena = true; v.poli = u; this.l.push(u); return u; }

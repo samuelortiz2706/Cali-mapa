@@ -2,7 +2,7 @@ import * as T from 'three';
 import { D } from './mundo';
 import R from './datos/red.json';
 /** Red vial dirigida sacada de OSM: carriles, sentidos, velocidades, giros prohibidos y semaforos en su sitio. */
-export interface Arista { id: number; tr: number; p: number[]; h: number[] | null; c: number[]; L: number; n: number; base: number; pc: number; a: number; t: string; nom: string; v: number; de: number; al: number; inv: number; bus: boolean; sal: Arista[]; sen: { s: number; g: Grupo; eje: number }[]; r0: number; r1: number; rango: number; par: number[]; lim: [number, number][]; /** termina en el borde del mapa o en una via sin salida */ mu?: boolean }
+export interface Arista { id: number; tr: number; p: number[]; h: number[] | null; c: number[]; L: number; n: number; base: number; pc: number; a: number; t: string; nom: string; v: number; de: number; al: number; inv: number; bus: boolean; sal: Arista[]; sen: { s: number; g: Grupo; eje: number }[]; r0: number; r1: number; rango: number; lim: [number, number][]; /** termina en el borde del mapa o en una via sin salida */ mu?: boolean }
 export interface Grupo { x: number; y: number; ang: number; des: number; ejes: number }
 const RANGO: Record<string, number> = { service: 0, residential: 1, tertiary_link: 2, tertiary: 3, secondary_link: 3, secondary: 4, primary_link: 4, primary: 5, trunk_link: 5, trunk: 6 };
 export const ARI: Arista[] = [], NODOS: { x: number; y: number; ent: Arista[]; sal: Arista[]; gr: number }[] = Array.from({ length: R.n }, () => ({ x: 0, y: 0, ent: [], sal: [], gr: 0 })), GRUPOS: Grupo[] = [];
@@ -17,7 +17,7 @@ export function construyeRed() {
   const alto = new Map<string, number[]>(); for (const e of D.ele) alto.set(e.p.join(), e.h); const doble: Arista[][] = [];
   (R.e as number[][]).forEach(([k, a, b, n0, n1, vm, t31], tr) => { const v = D.via[k], pts = v[3].slice(a * 2, b * 2 + 2), h = alto.get(v[3].join())?.slice(a, b + 1) ?? null, uni = !!v[4], c = Math.max(1, v[5] || 1), W = v[2], par: Arista[] = [];
     for (const s of uni ? [1] : [1, -1]) { const p = s > 0 ? pts : Array.from({ length: pts.length }, (_, i) => pts[pts.length - 2 - (i & ~1) + (i & 1)]), n = uni ? Math.max(1, Math.min(c, Math.floor(W / 2.6))) : Math.max(1, Math.floor(c / 2)), an = uni ? W : W / 2, cu = [0]; for (let i = 2; i < p.length; i += 2) cu.push(cu[cu.length - 1] + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]));
-      const e: Arista = { id: ARI.length, tr, p, h: h && (s > 0 ? h : h.slice().reverse()), c: cu, L: cu[cu.length - 1], n, pc: an / n, base: uni ? -W / 2 + an / n / 2 : an / n / 2, a: W, t: v[1], nom: v[0], v: vm / 3.6, de: s > 0 ? n0 : n1, al: s > 0 ? n1 : n0, inv: -1, bus: !!t31 && v[1] === 'service', sal: [], sen: [], r0: .3, r1: .3, rango: RANGO[v[1]] ?? 1, par: [], lim: [] };
+      const e: Arista = { id: ARI.length, tr, p, h: h && (s > 0 ? h : h.slice().reverse()), c: cu, L: cu[cu.length - 1], n, pc: an / n, base: uni ? -W / 2 + an / n / 2 : an / n / 2, a: W, t: v[1], nom: v[0], v: vm / 3.6, de: s > 0 ? n0 : n1, al: s > 0 ? n1 : n0, inv: -1, bus: !!t31 && v[1] === 'service', sal: [], sen: [], r0: .3, r1: .3, rango: RANGO[v[1]] ?? 1, lim: [] };
       for (let i = 2; i + 3 < p.length; i += 2) { const q = Math.abs(ang(Math.atan2(p[i + 3] - p[i + 1], p[i + 2] - p[i]) - Math.atan2(p[i + 1] - p[i - 1], p[i] - p[i - 2]))); if (q > .16) e.lim.push([cu[i / 2], Math.max(3.5, 2.7 / q + 2)]); } ARI.push(e); par.push(e); NODOS[e.de].sal.push(e); NODOS[e.al].ent.push(e); }
     if (par[1]) { par[0].inv = par[1].id; par[1].inv = par[0].id; } doble.push(par); });
   for (const e of ARI) { const n = NODOS[e.de]; n.x = e.p[0]; n.y = e.p[1]; const m = NODOS[e.al]; m.x = e.p[e.p.length - 2]; m.y = e.p[e.p.length - 1]; }
@@ -32,8 +32,6 @@ export function construyeRed() {
   const eje = (g: Grupo, a: number) => +(Math.abs(Math.sin(a - g.ang)) > .707);
   for (const e of ARI) for (let i = 1; i < e.p.length / 2; i++) { const j = N.get(e.p[i * 2] + ',' + e.p[i * 2 + 1]); if (j === undefined) continue; const p = sm[j], a = Math.atan2(e.p[i * 2 + 1] - e.p[i * 2 - 1], e.p[i * 2] - e.p[i * 2 - 2]), s = p.u < 0 ? -1 : 1; if (p.u && p.ux !== undefined && Math.cos(a - Math.atan2(p.uy * s, p.ux * s)) < .3) continue; const q = eje(gi[j], a); if (q) gi[j].ejes = 2; e.sen.push({ s: Math.min(e.c[i] - 2, e.L - e.r1 - .4), g: gi[j], eje: q }); }
   sm.forEach((p, i) => { if (p.ux === undefined || !p.q) return; const s = p.u < 0 ? -1 : 1, ux = p.ux * s, uy = p.uy * s; SENALES.push({ x: p.q[0], y: p.q[1], rot: Math.atan2(-uy, -ux), g: gi[i], eje: eje(gi[i], Math.atan2(uy, ux)) }); });
-  // paraderos: al tramo de su costado derecho
-  for (const p of D.pun) if (p.t === 'paradero') { let b = 14, w: Arista = null, ws = 0; for (const e of cercanas(p.p[0], p.p[1], 60)) { if (e.rango < 2 && !e.bus) continue; const q = proyecta(e, p.p[0], p.p[1]); if (q.d < b && q.lado > 0 && q.s > 12 && q.s < e.L - 12) { b = q.d; w = e; ws = q.s; } } w?.par.push(ws); }
 }
 export const desplaza = (e: Arista, k: number) => e.base + e.pc * k;
 /** Punto a s metros del inicio, corrido off metros a la derecha: x, y, z, rumbo. */

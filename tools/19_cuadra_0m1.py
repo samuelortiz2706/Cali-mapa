@@ -30,6 +30,8 @@ planta(6858, rect(368.8, 3035.6, 426.8, 3058.4, .035), HB); planta(6857, rect(39
 bN = nuevo(rect(362.4, 3079, 410, 3102, .035), HB); bS = nuevo(rect(351, 2995.6, 377, 3018, .03), HB); bP = nuevo(rect(426.2, 3100.6, 430.8, 3104.4, .03), 3)
 cP = nuevo(rect(503, 2977.2, 509.2, 2984.8), 3.9); hS = nuevo(rect(625.6, 3103.2, 685.6, 3115.6, .045), HH); hP = nuevo(rect(688.6, 3101.6, 695, 3107.4, .04), 3.5); hC = nuevo(rect(634.4, 3128.6, 643, 3137, .04), 3.4); sO = nuevo(rect(663.6, 3209.8, 673, 3214.2), 3.3); sE = nuevo(rect(678.8, 3209.4, 688, 3214), 3.3); sC = nuevo(rect(651.6, 3200.4, 666.4, 3209, .03), 4)
 planta(831, [(562, 3082.4), (557, 3008.4), (605.6, 3005.2), (608.8, 3052.2), (614.9, 3051.8), (616.8, 3078.6)], 13.5)
+# Frente de Hacienda Real sobre la Calle 25: tercera torre sobre un piso de locales (foto de octubre de 2026); obra de la clinica sobre la Carrera 69, posicion aproximada
+hE = nuevo(rect(707.8, 3111, 720.4, 3147.2, .034), 32.2); hL = nuevo(rect(707.4, 3101.2, 721.2, 3151.2, .034), 5.5, 'comercio'); lO = nuevo(rect(619, 3070.6, 643, 3088.4, .05), 13.2, 'salud')
 lC, lT = nuevo([(560.4, 3007.8), (560, 2984.3), (596.3, 2981.8), (598, 3005.3)], 11, 'salud'), nuevo([(643.6, 3049.8), (639.4, 2985.4), (663.3, 2983.7), (667.8, 3048.1)], 20, 'salud'); lN, lS = nuevo([(609, 3051.9), (608.6, 3045.8), (642.9, 3043.6), (643.3, 3049.6)], 9, 'salud'), nuevo([(598.3, 3004.9), (598, 3000), (640.2, 2997.1), (640.5, 3002.1)], 4.5, 'salud')
 LR, BL = 'L#ad7059', '#e6e4de'
 CAS = dict(t='balcon', n=7, muro=LR, faja='#e4e2dc', culata=LR, nudo='#e4e2dc', pret=LR, nombre='Castilla Grande'); BAL = dict(t='balcon', n=8, muro='#dcdad3', faja='#d6d4cc', culata='#e2e0da', nudo='#cfc6a6', pret='#dddbd4', bajo='#c9b98d', nombre='Balcones del Limonar III')
@@ -38,7 +40,7 @@ CAB = dict(t='caseta', n=1, muro=BL, base=BL, cinta=BL); E = {}
 def pon(st, h, *pp):
     for i in pp: E[i] = dict(st, alto=h); D['ed'][i][1] = h * 10
 pon(CAS, HC, 6833, 6837, 6838, 6839); pon(BAL, HB, 6858, 6857, bN, bS); pon(HAC, HH, hS); pon(HAC, HH, 8402); pon(SEN, 24.5, 8405, 8399, 8398)
-pon(LIL, 13.5, 831); pon(dict(LIL, modo='ciega'), 11, lC); pon(dict(LIL, modo='torre', n=5), 20, lT); pon(dict(LIL, modo='corredor', n=2), 9, lN); pon(dict(LIL, modo='corredor', n=1), 4.5, lS)
+pon(dict(HAC, n=12), 32.2, hE); pon(dict(t='locales', n=1, muro='#77787a', franja='#c2272b', nombre='Locales de Hacienda Real'), 5.5, hL); pon(dict(t='obra', n=4, muro='#a9a59c', nombre='Obra de la Fundación Valle del Lili'), 13.2, lO); pon(LIL, 13.5, 831); pon(dict(LIL, modo='ciega'), 11, lC); pon(dict(LIL, modo='torre', n=5), 20, lT); pon(dict(LIL, modo='corredor', n=2), 9, lN); pon(dict(LIL, modo='corredor', n=1), 4.5, lS)
 pon(dict(CAB, muro=LR, base=LR, cinta='#eceae4', faldon=1.15, nombre='Portería de Castilla Grande'), 3.9, cP); pon(dict(CAB, ciego=1, nombre='Caseta de Balcones del Limonar III'), 3, bP); pon(dict(CAB, muro='#c4c3bf', base='#c2272b', cinta='#b9b8b3', faldon=.9, nombre='Portería de Hacienda Real'), 3.5, hP)
 pon(dict(CAB, nombre='Salón comunal de Balcones del Limonar III'), 3.4, 6856); pon(dict(CAB, nombre='Cuarto de la piscina de Balcones del Limonar III'), 3.2, 6679); pon(dict(CAB, ciego=1, nombre='Cuarto de Balcones del Limonar III'), 2.8, 6840); pon(dict(CAB, nombre='Salón comunal de Hacienda Real'), 3.4, hC)
 pon(dict(CAB, muro=LR, base=LR, cinta=BL, nombre='Salón comunal de Castilla Grande'), 3.4, 6834); pon(dict(CAB, muro=LR, base=LR, cinta=BL, ciego=1, nombre='Cuarto de la piscina de Castilla Grande'), 3, 6835); pon(dict(CAB, nombre='Caseta de la clínica'), 3, 7022); pon(dict(LIL, modo='ciega', n=1), 4.2, 7023); pon(dict(CAB, muro='L#b57a5e', base='L#b57a5e', cinta='L#b57a5e', nombre='Portería de Senderos del Limonar'), 3.3, sO, sE); pon(dict(CAB, tejado='#8a4a3a', nombre='Salón comunal de Senderos del Limonar'), 4, sC); pon(dict(CAB, ciego=1, nombre='Cuarto de Senderos del Limonar'), 3, 8401)
@@ -52,6 +54,10 @@ for i, s in E.items():
         s['l'].append(0 if not libre else 1 if l >= 9 and (l > mx * .45 or s['t'] == 'hacienda') and not (i in (bS, 6857) and abs(ny) < .5) else 2)
 # lamas solo hacia la Calle 18 (oriente de la calle): los demas lados son cajas casi ciegas
 s = E[831]; a = mt(D['ed'][831][0][0]); s['l'] = [v and (1 if a[k][0] < 563 and a[(k + 1) % len(a)][0] < 563 else 2) for k, v in enumerate(s['l'])]
+# la torre sale del techo de los locales: no se tapan entre si; 3 es la fachada a la Calle 25
+for i, v in ((hE, 3), (hL, 1)):
+    a = mt(D['ed'][i][0][0]); n = len(a); E[i]['l'] = []
+    for k in range(n): (x0, y0), (x1, y1) = a[k], a[(k + 1) % n]; E[i]['l'].append(v if y1 - y0 > 9 else 1 if y0 - y1 > 9 and i == hE else 2)
 # ---------- Cerramientos
 calle = unary_union([Polygon(mt(r[0]), [mt(h) for h in r[1:]]).buffer(0) for k, c in D['ch'].items() if 0 <= int(k.split(',')[0]) < 5 and 13 <= int(k.split(',')[1]) < 17 for n in ('asfalto', 'concreto', 'anden', 'separador') for r in c['s'].get(n) or []]).buffer(.05); PC = prep(calle); macizo = unary_union([q.buffer(-.15) for q in PO.values()]); solido = unary_union([q.buffer(.25) for q in PO.values()])
 def borde(guia, lado, off=.45, tope=16, quita=(), solo=None):
@@ -74,14 +80,14 @@ def borde(guia, lado, off=.45, tope=16, quita=(), solo=None):
     r = [list(z.coords) for z in getattr(q, 'geoms', [q]) if z.length > 1.5]; return [z if lado > 0 else z[::-1] for z in r]
 Q = []
 def cerca(t, h, guia, lado, **k):
-    ex = {z: k.pop(z) for z in ('c', 'pico') if z in k}
+    ex = {z: k.pop(z) for z in ('c', 'pico', 'tela') if z in k}
     for l in borde(guia, lado, **k): Q.append(dict(t=t, h=h, p=W0(l), **ex))
 def une(t, h, *q, **k): # recorta contra los edificios, que tambien hacen de cierre; est=1: lindero estimado, no se ve desde la calle
     g = LineString(q).difference(macizo)
     for z in getattr(g, 'geoms', [g]):
         if z.length > .25: Q.append(dict(t=t, h=h, p=W0(z.coords), **k))
-C16 = [(335, 2998), (338, 3045), (341, 3092)]; CUR = [(341, 3092), (343, 3098), (346, 3103), (349, 3108), (353, 3112), (358, 3115), (363, 3117), (369, 3119), (380, 3118)]; K69 = [(421, 3114), (432, 3114), (529, 3104)]; K69e = [(529, 3104), (561, 3100), (576, 3099), (622, 3095), (698, 3091)]
-C18 = [(521, 2988), (525, 3047), (529, 3104)]; RAMAL = [(544, 2946), (537, 2950), (531, 2957), (526, 2963), (522, 2971), (520, 2979), (521, 2988)]; K70 = [(544, 2946), (553, 2945), (574, 2943), (641, 2938), (655, 2939), (670, 2943), (681, 2947), (698, 2957), (713, 2969), (725, 2983)]
+C16 = [(335, 2998), (338, 3045), (341, 3092)]; CUR = [(341, 3092), (343, 3098), (346, 3103), (349, 3108), (353, 3112), (358, 3115), (363, 3117), (369, 3119), (380, 3118)]; K69 = [(421, 3114), (432, 3114), (529, 3104)]; K69e = [(529, 3104), (561, 3100), (576, 3099), (622, 3095), (698, 3091), (733, 3089)]
+C18 = [(521, 2988), (525, 3047), (529, 3104)]; RAMAL = [(544, 2946), (537, 2950), (531, 2957), (526, 2963), (522, 2971), (520, 2979), (521, 2988)]; K70 = [(544, 2946), (553, 2945), (574, 2943), (641, 2938), (655, 2939), (670, 2943), (681, 2947), (698, 2957), (706, 2963.4)]
 K70s = [(364, 2946), (564, 2929), (619, 2925), (644, 2923), (663, 2919), (681, 2912)]; C16s = [(326, 2856), (328, 2885), (330, 2925)]; fx = lambda y: round(511.5 + .069 * (y - 3020), 2)
 # Balcones del Limonar III
 cerca('picos', 2.5, C16, -1, quita=[box(300, 2900, 360, 2993)]); cerca('picos', 2.5, CUR, -1, quita=[box(371.5, 3090, 400, 3130)])
@@ -94,11 +100,12 @@ esq = [p for q in Q if q['t'] == 'ladrilloseto' for p in par(q['p'])]; oe = min(
 une('ladrilloseto', 2.1, oe, (433.2, 3104.1)) if math.dist(oe, (433.2, 3104.1)) < 9 else None; une('ladrilloseto', 2.1, ne, no); une('ladrilloseto', 2.1, (fx(3066.8), 3066.8), su); une('ladrilloseto', 2.1, (fx(2996.6), 2996.6), (fx(3066.8), 3066.8)); une('tapia', 2.3, (509.6, 2994.2), (fx(2996.6), 2996.6)); une('zinc', 2.6, (509.4, 2991.8), (509.6, 2994.2), c='#25282a')
 une('ladrilloseto', 2.1, (427.6, 2977), (503.2, 2972.9), (509.4, 2973.1)); une('ladrilloseto', 2.1, (509.4, 2973.1), (509.3, 2977.4))
 # Clinica: valla blanca por la Calle 18, la Carrera 69 y la Carrera 70, con sus tres entradas de carro
-cerca('valla', 2.2, C18, -1, quita=[box(520, 3042.4, 545, 3048.4), box(520, 2950, 545, 2990)]); cerca('valla', 2.2, RAMAL, -1); cerca('valla', 2.2, K69e, -1, quita=[box(556.6, 3080, 565.6, 3110), box(613, 3070, 720, 3110)]); cerca('valla', 2.2, K70, 1, quita=[box(548.4, 2935, 557, 2975), box(572, 2935, 636, 2975)]); une('valla', 2.2, (572, 2950.3), (579.5, 2954), (592, 2961.8), (600, 2964), (608, 2962.8), (619, 2956.8), (632, 2949.6), (636, 2947.2))
-une('valla', 2.2, (547.6, 2951.6), (543, 2952)); une('valla', 2.2, (547.6, 2951.6), (548.2, 2954), (549.2, 2958), (549.3, 2968)); une('valla', 2.2, (557, 2953.6), (555.7, 2958), (555.5, 2962)); cerca('zinc', 2.4, K69e, -1, c='#dfe1df', solo=box(613, 3070, 700, 3110))
+cerca('valla', 2.2, C18, -1, quita=[box(520, 3042.4, 545, 3048.4), box(520, 2950, 545, 2990)]); cerca('valla', 2.2, RAMAL, -1); cerca('valla', 2.2, K69e, -1, quita=[box(556.6, 3080, 565.6, 3110), box(613, 3070, 740, 3110)]); cerca('valla', 2.2, K70, 1, quita=[box(548.4, 2935, 557, 2975), box(572, 2935, 636, 2975)]); une('valla', 2.2, (572, 2950.3), (579.5, 2954), (592, 2961.8), (600, 2964), (608, 2962.8), (619, 2956.8), (632, 2949.6), (636, 2947.2))
+une('valla', 2.2, (547.6, 2951.6), (543, 2952)); une('valla', 2.2, (547.6, 2951.6), (548.2, 2954), (549.2, 2958), (549.3, 2968)); une('valla', 2.2, (557, 2953.6), (555.7, 2958), (555.5, 2962)); cerca('zinc', 2.4, K69e, -1, c='#dfe1df', tela='#1f9fb5', solo=box(613, 3070, 716, 3110))
+pz = [p for q in Q if q['t'] == 'zinc' for p in par(q['p']) if p[0] > 690]; eN = max(pz); eS = max((p for q in Q if q['t'] == 'valla' for p in par(q['p']) if 2940 < p[1] < 2990), key=lambda p: p[0]); une('valla', 2.2, eS, (709.6, 2988), (711.4, 3004), (713.8, 3040), eN) # Calle 25
 # Hacienda Real y Senderos del Limonar
 une('barras', 2.3, (623.2, 3100.6), (688.8, 3097.7), (688.9, 3101.8)); une('barras', 2.3, (695.2, 3105.9), (696.2, 3105.8)); une('barras', 2.3, (701.2, 3105.4), (704.6, 3105.2)); une('mallaseto', 2.1, (626.2, 3164.4), (624.4, 3140), (623.2, 3100.6), est=1); une('muro', 2.3, (704.6, 3105.2), (706.4, 3160.6), est=1); une('muro', 2.3, (706.4, 3160.6), (626.2, 3164.4), est=1)
-une('barras', 2.3, (632.8, 3236.6), (629.6, 3214), (627.4, 3170.4), est=1); une('barras', 2.3, (627.4, 3170.4), (668, 3166.6), (724, 3164.7), est=1)
+une('barras', 2.3, (632.8, 3236.6), (629.6, 3214), (627.4, 3170.4), est=1); une('barras', 2.3, (627.4, 3170.4), (668, 3166.6), est=1); une('panel', 2.1, (668, 3166.6), (724, 3164.7)); une('panel', 2.1, (707.4, 3163), (707.2, 3152.2))
 K68 = [(686, 3246), (700, 3244.6), (727, 3242)]; C25 = [(737.6, 3232), (736.4, 3210), (734.6, 3180), (733, 3150)]; vc = sorted((math.dist(p, (736, 3200)), par(v[3])) for v in D['via'] if len(v[3]) > 3 for p in [LineString(par(v[3])).interpolate(LineString(par(v[3])).project(Point(736, 3200))).coords[0]])[0][1]; C25 = [p for p in LineString(vc).segmentize(5).coords if 3160 < p[1] < 3236]; C25 = C25 if C25[0][1] > C25[-1][1] else C25[::-1]
 n = len(Q); cerca('ladrilloseto', 1.9, K68, -1, solo=box(692, 3226, 729, 3245)); a = [p for q in Q[n:] for p in par(q['p'])]; n = len(Q); cerca('panel', 2.1, C25, -1, solo=box(700, 3164, 740, 3232)); b = [p for q in Q[n:] for p in par(q['p'])]; assert a and b, (a, b, C25)
 une('ladrilloseto', 1.9, (693.6, 3228), min(a)); une('ladrilloseto', 1.9, max(a), max(b, key=lambda p: p[1])); une('barras', 2.3, (724, 3164.7), min(b, key=lambda p: p[1])); une('barras', 2.3, (687.6, 3213.6), (694, 3213.3)); une('tapia', 2.2, (662.4, 3212), (664, 3212))
@@ -125,6 +132,14 @@ C('resalto', (510.9, 2985.6, 511.2, 2991.6)); C('flecha', (516.6, 2990.4, 512.4,
 C('mata', (428, 2963.6, 441, 2962.6, 449, 2966)); C('mata', (494, 2964.4, 505, 2963.4)); C('mata', (415, 2967.4, 425, 2972)); C('mata', (685, 3096.2, 694, 3095.8))
 for p in ((462, 2967.6, 464, 2967.45), (474, 2966.6, 476, 2966.45), (484, 2965.8, 486, 2965.65), (395, 2972.4, 397, 2972.3), (371, 3168, 372, 3166.2), (381, 3151, 383, 3149.8), (468, 3176.6, 469.6, 3175.4), (500, 3129.2, 502, 3129.4)): C('banca', p)
 C('paradero', (351.6, 3206, 351.1, 3200.4)); C('juegos', (505, 3190, 506.4, 3189.9)); C('resorte', (501.4, 3186.6)); C('resorte', (509, 3194)); ps('concreto', (497, 3182), (513, 3181), (513.8, 3197), (497.8, 3198))
+# Calle 25: parqueadero de los locales, jardineras y piso de la obra con su campamento
+ps('asfalto', (721.3, 3100.6), (727.4, 3100.4), (729.4, 3163.4), (708.4, 3163.8), (708.6, 3151.6), (723, 3151.1)); ps('adopasto', (727.4, 3104), (730.2, 3103.9), (732.4, 3158), (729.3, 3158.2))
+ps('concreto', (704.8, 3097.9), (721.6, 3096.6), (722, 3100.9), (705, 3101.6)); ps('cesped', (722, 3095.6), (729.4, 3095.3), (730.2, 3103.9), (722.2, 3100.2)); ps('cesped', (727.9, 3137), (731.2, 3136.9), (731.4, 3141.4), (728.1, 3141.5)); ps('cesped', (725.6, 3158.4), (732.2, 3158.1), (732.4, 3163.2), (725.8, 3163.4))
+C('bahia', (722.5, 3104, 724, 3149.6), w=4.8); C('bahia', (724.6, 3163, 709.4, 3163.6), w=4.8); C('cebra', (712, 3154.6, 716, 3154.5), w=2.2, c='#2f7fc4')
+for q in ((722.2, 3095.9, 729.2, 3095.6, 730, 3103.6), (722.3, 3100, 729.6, 3103.4), (728, 3137.1, 731, 3137, 731.2, 3141.2, 728.2, 3141.3, 728, 3137.1), (725.8, 3158.6, 732, 3158.3, 732.2, 3163, 726, 3163.2, 725.8, 3158.6), (709, 3097.4, 720, 3096.8)): C('mata', q)
+ps('asfalto', (690, 3047.6), (686, 2986), (697, 2985.4), (700.6, 3046.8)); ps('tierra', (643.6, 3054), (668, 3051.6), (700.8, 3048), (697.4, 2990), (708.8, 2990), (713, 3040), (715, 3084.6), (643.6, 3088.6))
+C('bahia', (697.2, 2990, 700, 3040), w=-4.6)
+for a, b, w_, h_, c_ in (((660, 3080), (690, 3078.6), 5.2, 3, '#c9ccca'), ((647.4, 3083), (652, 3082.8), 4, 2.7, '#d5d6d2'), ((650, 3069.4), (682.4, 3064.8), 5.6, 3, '#bfc2c0'), ((697, 3080.4), (705.6, 3080), 3.2, 2.6, '#d9dad6'), ((703, 3067), (711, 3067.4), 2.5, 2.6, '#d9dad6'), ((703, 3071), (711.4, 3071.4), 2.5, 2.6, '#9fb0b8'), ((702.6, 3050.6), (709.6, 3050.8), 3, 2.6, '#d9dad6'), ((702.6, 3042), (708.4, 3042.2), 3, 2.6, '#2f6f9f'), ((701.6, 3031), (709, 3031.3), 2.6, 2.6, '#c8642c')): C('conte', (*a, *b), w=w_, h=h_, c=c_)
 for p in ((400, 2972), (440, 2970), (480, 2963), (430, 3196), (376, 3176), (478, 3158), (566, 3166), (590, 3140), (584, 3200)): C('poste', p, h=9)
 for p in ((478, 3034), (492, 3012), (474, 3008), (380, 3080.4), (400, 3074.6)): C('globo', p)
 for c in CO:
@@ -148,9 +163,9 @@ for c in CO:
     elif c['t'] == 'cobertizo': piso(LineString([c['p'][:2], c['p'][2:]]).buffer(c['w'] / 2, cap_style=2), (), 'patio')
 for i in (bN, bS, bP, cP, hS, hP, hC, sC): piso(PO[i].buffer(1.6, join_style=2), (), 'patio')
 # ---------- Arboles: por donde la vista aerea los muestra; cada pie exacto es aproximado
-OCUPA = prep(unary_union([Polygon(par(c['p'])).buffer(.8) for c in CO if c['t'] in ('piso', 'piscina')] + [LineString([c['p'][:2], c['p'][2:]]).buffer(c['w'] / 2 + .5) for c in CO if c['t'] == 'cobertizo'] + [LineString([g['p'][:2], g['p'][2:]]).buffer(4) for g in G] + [LineString(par(q['p'])).buffer(.7) for q in Q]))
-VIAS = prep(unary_union([LineString(par(v[3])).buffer(v[2] / 2 + .4) for v in D['via'] if len(v[3]) > 3 and any(X0 - 60 < v[3][k] < X1 + 60 and Y0 - 90 < v[3][k + 1] < Y1 + 60 for k in range(0, len(v[3]), 2))] + [Polygon(mt(r[0])).buffer(.3) for c in D['ch'].values() for r in c['s'].get('sendero') or [] if 280 < r[0][0] / 100 < 740 and 2800 < r[0][1] / 100 < 3240]).difference(sep))
-D['arb'] = [a for a in D['arb'] if not (dentro(*a[:2]) and (OCUPA.contains(Point(a[:2])) or solido.contains(Point(a[:2]))))]; REJ = {}
+OCUPA = prep(unary_union([Polygon(par(c['p'])).buffer(.8) for c in CO if c['t'] in ('piso', 'piscina')] + [LineString([c['p'][:2], c['p'][2:]]).buffer(c['w'] / 2 + .5) for c in CO if c['t'] == 'cobertizo'] + [LineString([g['p'][:2], g['p'][2:]]).buffer(4) for g in G] + [LineString(par(c['p'])).buffer(5.5) for c in CO if c['t'] == 'conte'] + [LineString(par(q['p'])).buffer(.7) for q in Q]))
+VIAS = prep(unary_union([LineString(par(v[3])).buffer(v[2] / 2 + .4) for v in D['via'] if len(v[3]) > 3 and any(X0 - 60 < v[3][k] < X1 + 60 and Y0 - 90 < v[3][k + 1] < Y1 + 60 for k in range(0, len(v[3]), 2))] + [Polygon(mt(r[0])).buffer(.3) for c in D['ch'].values() for r in c['s'].get('sendero') or [] if 280 < r[0][0] / 100 < 790 and 2800 < r[0][1] / 100 < 3240]).difference(sep))
+D['arb'] = [a for a in D['arb'] if not (X0 <= a[0] <= 740 and Y0 <= a[1] <= Y1 and (OCUPA.contains(Point(a[:2])) or solido.contains(Point(a[:2]))))]; REJ = {}
 for a in D['arb']: REJ.setdefault((a[0] // 12, a[1] // 12), []).append(a)
 def cercano(x, y, r): return any(math.dist(a[:2], (x, y)) < r for i in (-1, 0, 1) for j in (-1, 0, 1) for a in REJ.get((x // 12 + i, y // 12 + j), []))
 def arbol(x, y, t, ya=False, r=3):
@@ -174,12 +189,20 @@ bosque([(360, 3127), (527, 3112), (534, 3200), (533, 3222), (430, 3222), (360, 3
 bosque([(531.6, 3057), (553, 3056), (556, 3094), (535, 3097)], 9.4, 'mma'); bosque([(529, 2966), (548, 2958), (549, 3000), (551, 3040), (531, 3041)], 9, 'mmo'); bosque([(558, 2955), (700, 2962), (702, 3000), (690, 3080), (694, 3040), (690, 2986), (660, 2980), (557, 2978)], 9, 'mma')
 bosque([(352, 2990.6), (424, 2988), (428, 2976), (424, 2964), (380, 2966), (352, 2978)], 8.5, 'mma'); bosque([(430, 2974), (504, 2970.6), (508, 2960), (440, 2963)], 9, 'mma'); bosque([(464, 3000), (495, 2998), (497, 3056), (466, 3057)], 10.5, 'mmp'); bosque([(462, 2978), (498, 2976), (496, 2998), (464, 3000)], 9, 'mma')
 for a, b, t in (((346.5, 2996), (348.5, 3040), 'a'), ((341.3, 3000), (347, 3088), 'm'), ((645, 2947.6), (676, 2951), 'p'), ((352, 3122), (366, 3126), 'a'), ((347.6, 3062), (349.6, 3092), 'a'), ((627, 3099.2), (686, 3096.6), 'p'), ((726.4, 3170), (728, 3228), 'p')): fila(a, b, 7.5, t, False)
+# Calle 25: arboles por fuera y por dentro de la valla de la clinica, palmas de los locales y el separador con la Autopista
+bosque([(713, 2990), (722.6, 2990), (726, 3034), (729, 3082), (717, 3084), (714.4, 3040)], 6.4, 'mmao'); bosque([(700, 2972), (709, 2990), (697, 2986), (690, 2966)], 7, 'mmp'); arbol(692, 3074.6, 'm', True)
+for x, y, t in ((726.6, 3098.4, 'm'), (724.4, 3097.6, 'p'), (729.8, 3139.2, 'p'), (729.2, 3160.8, 'p'), (716, 3097, 'p'), (711, 3097.3, 'p'), (664, 3090.2, 'p'), (680, 3089.5, 'p'), (700, 3088.4, 'p')): arbol(x, y, t, True, 2)
+bosque([(738.5, 3012), (744, 3008), (751, 3080), (757, 3140), (760, 3205), (742, 3205), (737.5, 3090)], 7.4, 'mmma'); bosque([(700, 2922), (722, 2922), (731, 2984), (716, 2966), (698, 2950)], 8, 'mmma')
 # ---------- Salida
 N_ = [['Condominio Hacienda Real', 'conjunto_residencial', 697, 3098, '']]; D['neg'] = [n for n in D['neg'] if n[0] not in {q[0] for q in N_}] + N_
-for i in E:
-    p = PO[i].representative_point(); s = E[i]; F = [f for f in F if not (f['tipo'] == 'cuadra' and PO[i].contains(Point(f['p'])))]; F.append(dict(nombre=s['nombre'], p=[round(p.x, 1), round(p.y, 1)], tipo='cuadra', lad=False, color=s['muro'].lstrip('L'), alto=s['alto'], foto=[dict(archivo='Estilo descrito a ojo desde la calle', autor='', licencia='solo referencia visual', fecha='2013-2026')]))
+F = [f for f in F if not (f['tipo'] == 'cuadra' and any(PO[i].contains(Point(f['p'])) for i in E))]
+for i in sorted(E, key=lambda i: i == hL):
+    p = PO[i].representative_point(); s = E[i]; p = PO[hL].difference(PO[hE]).representative_point() if i == hL else p; F.append(dict(nombre=s['nombre'], p=[round(p.x, 1), round(p.y, 1)], tipo='cuadra', lad=False, color=s['muro'].lstrip('L'), alto=s['alto'], foto=[dict(archivo='Estilo descrito a ojo desde la calle', autor='', licencia='solo referencia visual', fecha='2013-2026')]))
 w = lambda n, o: (R / n).write_text(json.dumps(o, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 K['0,0']['ed']['8404']['culata'] = '#e3dfd4' # mismo conjunto, mitad norte: sus culatas son blancas
+N_ = [['StartFit', 'gimnasio', 722, 3126, ''], ['Kuty', 'panaderia', 722.8, 3140, ''], ['IPUC', 'iglesia', 721.6, 3106, '']]; D['neg'] = [n for n in D['neg'] if n[0] not in {q[0] for q in N_} or not (700 < n[2] < 740)] + N_
+f_ = lambda y0, y1: [round(722.35 + .034 * (y0 - 3101), 2), y0, round(722.35 + .034 * (y1 - 3101), 2), y1]
+TX += [dict(s='IPUC', p=f_(3104, 3109), h=[3.16, 3.84], f='', c='#f2f2ee', a=1), dict(s='START FIT', p=f_(3124, 3130), h=[3.16, 3.84], f='#5d1c22', c='#f2f2ee', a=1), dict(s='KUTY', p=f_(3138.4, 3142), h=[3.16, 3.84], f='#2a1715', c='#f2f2ee', a=1)]
 K['0,-1'] = dict(ed={str(i): {k: v for k, v in s.items() if k not in ('nombre', 'alto')} for i, s in E.items()}, cercas=Q, portones=G, textos=TX, cosas=CO, centros={str(i): [round(v, 2) for v in CE[i]] for i in E}); w('cuadras.json', K); w('mundo.json', D); w('extras.json', X); (R / 'fachadas.json').write_text(json.dumps(F, ensure_ascii=False, indent=1), encoding='utf8')
 m = Counter()
 for q in Q: m[q['t']] += round(LineString(par(q['p'])).length)

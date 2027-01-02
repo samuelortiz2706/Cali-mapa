@@ -2288,6 +2288,44 @@
   ]
  },
  {
+  "nombre": "Hacienda Real",
+  "p": [
+   714.7,
+   3128.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#c4c3bf",
+  "alto": 32.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2013-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Obra de la Fundación Valle del Lili",
+  "p": [
+   631.4,
+   3078.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#a9a59c",
+  "alto": 13.2,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2013-2026"
+   }
+  ]
+ },
+ {
   "nombre": "Fundación Valle del Lili - Sede Limonar",
   "p": [
    582.9,
@@ -2658,6 +2696,25 @@
   "lad": false,
   "color": "#e6e4de",
   "alto": 3,
+  "foto": [
+   {
+    "archivo": "Estilo descrito a ojo desde la calle",
+    "autor": "",
+    "licencia": "solo referencia visual",
+    "fecha": "2013-2026"
+   }
+  ]
+ },
+ {
+  "nombre": "Locales de Hacienda Real",
+  "p": [
+   721.6,
+   3128.9
+  ],
+  "tipo": "cuadra",
+  "lad": false,
+  "color": "#77787a",
+  "alto": 5.5,
   "foto": [
    {
     "archivo": "Estilo descrito a ojo desde la calle",
